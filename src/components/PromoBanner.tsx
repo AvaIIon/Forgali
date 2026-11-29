@@ -2,11 +2,11 @@ import { Link } from "@/i18n/router";
 import { useLocale } from "@/i18n/LocaleContext";
 import { Button } from "@/components/ui/button";
 
-// Black Friday 2026 (Nov 18–30): the band carries the in-stock / before-Christmas
-// message with the risk-reversal (free shipping, 5-year warranty). No prices,
-// no lead times and no counts in this copy by Daniel's rule. The previous
-// "every dining piece is on sale" claim was true for only 55 of 86 dining
-// products by Nov 16, so it should not come back as-is after the sale.
+// Holiday 2026: the band carries the in-stock / before-Christmas message with
+// the risk-reversal (free shipping, 5-year warranty). No prices, no lead times
+// and no counts in this copy by Daniel's rule. The earlier "every dining piece
+// is on sale" claim was true for only 55 of 86 dining products by Nov 16, so
+// it should not come back as-is.
 const BANNER_IMG =
   "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/2872mc1008-150__1.jpg";
 
