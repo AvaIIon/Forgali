@@ -165,10 +165,17 @@ export const Header = () => {
     <header className="w-full">
       {/* Top banner — the universal risk-reversal (applies to the bed traffic
           that actually lands here). */}
-      <div className="bg-primary text-primary-foreground text-center py-2.5 text-xs sm:text-sm font-medium px-4">
-        <span className="whitespace-nowrap">{t("common.freeShipping")}</span>
+      {/* Cyber Monday: brass bar, larger text, sale line links to /smart-deals.
+          Revert = back to bg-primary text-xs sm:text-sm font-medium, drop the
+          sale link (keep middleware.ts fg-bar in step). */}
+      <div className="bg-brand-accent text-white text-center py-2.5 text-sm sm:text-base font-semibold px-4">
+        <Link to="/smart-deals" className="whitespace-nowrap underline-offset-4 hover:underline">{t("common.cyberSale")}</Link>
         {" · "}
-        <span className="whitespace-nowrap">{t("common.returns30")}</span>
+        <span className="whitespace-nowrap">{t("common.freeShipping")}</span>
+        <span className="hidden sm:inline">
+          {" · "}
+          <span className="whitespace-nowrap">{t("common.returns30")}</span>
+        </span>
       </div>
 
       {/* Main header */}
