@@ -999,8 +999,8 @@ function homeBody(): string {
     (g) => `<li style="margin:6px 0;"><a href="/guides/${esc(g.slug)}" style="text-decoration:underline;">${esc(g.h1)}</a></li>`
   ).join("");
 
-  // Stand-in for Header.tsx at its rendered heights (36+73px on phones,
-  // 40+84+41px from md up), so the hero sits where the hydrated one will and
+  // Stand-in for Header.tsx at its rendered heights (40+73px on phones,
+  // 44+84+41px from md up), so the hero sits where the hydrated one will and
   // nothing jumps when React swaps it in. The desktop row carries the same
   // top-level menu links.
   const nav = [
@@ -1012,8 +1012,8 @@ function homeBody(): string {
 
   return [
     // 600px tall on phones, 700px from md up — Hero.tsx's h-[600px] md:h-[700px].
-    `<style>.fg-hero{height:600px}.fg-hero-text{left:32px}.fg-bar{height:36px}.fg-logo{height:73px}.fg-nav{display:none}.fg-h1{font-size:1.875rem}.fg-lead{font-size:1rem}@media (min-width:768px){.fg-h1{font-size:2.25rem}.fg-lead{font-size:1.125rem}.fg-hero{height:700px}.fg-hero-text{left:64px}.fg-bar{height:40px}.fg-logo{height:84px}.fg-nav{display:flex}}</style>`,
-    `<div class="fg-bar" style="display:flex;align-items:center;justify-content:center;background:#281f26;color:#fff;font:12px Manrope,system-ui,sans-serif;">${esc(EN["common.freeShipping"])} · ${esc(EN["common.returns30"])}</div>`,
+    `<style>.fg-hero{height:600px}.fg-hero-text{left:32px}.fg-bar{height:40px;font-size:14px}.fg-bar-ret{display:none}.fg-logo{height:73px}.fg-nav{display:none}.fg-h1{font-size:1.875rem}.fg-lead{font-size:1rem}@media (min-width:768px){.fg-h1{font-size:2.25rem}.fg-lead{font-size:1.125rem}.fg-hero{height:700px}.fg-hero-text{left:64px}.fg-bar{height:44px;font-size:16px}.fg-bar-ret{display:inline}.fg-logo{height:84px}.fg-nav{display:flex}}</style>`,
+    `<div class="fg-bar" style="display:flex;align-items:center;justify-content:center;background:hsl(33 72% 36%);color:#fff;font-family:Manrope,system-ui,sans-serif;font-weight:600;white-space:nowrap;">${esc(EN["common.cyberSale"])} · ${esc(EN["common.freeShipping"])}<span class="fg-bar-ret"> · ${esc(EN["common.returns30"])}</span></div>`,
     `<div class="fg-logo" style="display:flex;align-items:center;justify-content:center;background:#fff;"><a href="/"><img src="/forgali-logo-dark.png" alt="Forgali" width="140" height="28" style="display:block;height:28px;width:auto;"/></a></div>`,
     `<div class="fg-nav" style="height:41px;align-items:center;justify-content:center;background:#fff;font:14px Manrope,system-ui,sans-serif;">${nav}</div>`,
     `<div class="fg-hero" style="position:relative;width:100%;overflow:hidden;background:#3b3b3b;">`,
