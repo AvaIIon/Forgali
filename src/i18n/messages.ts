@@ -70,7 +70,7 @@ const en = {
   "nav.storage.shopAll": "Shop All Storage & Accessories →",
   "nav.storage.shop": "Shop Storage & Accessories →",
   "nav.storage.alt": "Shop Storage & Accessories",
-  "nav.smartDeals": "Smart Deals",
+  "nav.smartDeals": "Cyber Monday",
   "nav.diningTables": "Dining Tables",
   "nav.diningChairs": "Dining Chairs",
   "nav.diningBenches": "Dining Benches",
@@ -290,9 +290,9 @@ const en = {
   "search.tryOther": "Try a different word, or browse a category:",
 
   // --- smart deals --------------------------------------------------------
-  "deals.title": "Smart Deals",
+  "deals.title": "Cyber Monday Sale",
   "deals.lead":
-    "Save on solid wood furniture for every room, dining, living, and bedroom. Sale prices with free shipping.",
+    "Cyber Monday sale prices on solid wood furniture for every room: dining, living and bedroom, with free shipping.",
   "deals.loading": "Loading deals...",
   "deals.all": "All Deals",
   "deals.countOne": "{count} deal",
@@ -755,7 +755,7 @@ const fr: Record<keyof typeof en, string> = {
   "nav.storage.shopAll": "Voir tout le rangement et les accessoires →",
   "nav.storage.shop": "Magasiner le rangement et les accessoires →",
   "nav.storage.alt": "Magasiner le rangement et les accessoires",
-  "nav.smartDeals": "Aubaines",
+  "nav.smartDeals": "Cyberlundi",
   "nav.diningTables": "Tables de salle à manger",
   "nav.diningChairs": "Chaises de salle à manger",
   "nav.diningBenches": "Bancs de salle à manger",
@@ -975,9 +975,9 @@ const fr: Record<keyof typeof en, string> = {
   "search.tryOther": "Essayez un autre mot ou parcourez une catégorie :",
 
   // --- smart deals --------------------------------------------------------
-  "deals.title": "Aubaines",
+  "deals.title": "Soldes du Cyberlundi",
   "deals.lead":
-    "Économisez sur des meubles en bois massif pour chaque pièce : salle à manger, salon et chambre. Prix réduits et livraison gratuite.",
+    "Prix du Cyberlundi sur des meubles en bois massif pour chaque pièce : salle à manger, salon et chambre, avec livraison gratuite.",
   "deals.loading": "Chargement des aubaines...",
   "deals.all": "Toutes les aubaines",
   "deals.countOne": "{count} aubaine",

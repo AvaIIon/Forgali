@@ -133,12 +133,12 @@ export const STATIC_PAGE_SEO = {
     ],
   },
   "/smart-deals": {
-    title: "Smart Deals – Solid Wood Furniture on Sale | Forgali",
+    title: "Cyber Monday Sale: Solid Wood Furniture | Forgali",
     description:
-      "Save on solid wood bunk beds, loft beds, and furniture for every room. Sale prices with free shipping.",
+      "Cyber Monday sale prices on solid wood bunk beds, loft beds, and furniture for every room, with free shipping.",
     path: "/smart-deals",
-    h1: "Smart Deals",
-    lead: "Current sale prices on solid wood beds and furniture, with free shipping.",
+    h1: "Cyber Monday Sale",
+    lead: "Cyber Monday sale prices on solid wood beds and furniture, with free shipping.",
   },
   "/privacy": {
     title: "Privacy Policy | Forgali",
