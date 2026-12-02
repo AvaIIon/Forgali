@@ -5,19 +5,25 @@
 @layer base {
   :root {
     /* House palette -- the only place these values live. */
-    --brand: 314 13% 14%;
-    --brand-hover: 314 9% 23%;
-    --brand-tint: 314 13% 95%;
-    --brand-tint-hover: 314 13% 90%;
-    --brand-accent: 33 72% 36%;
+    /* Christmas 2026: evergreen, cranberry and gold. The regular house
+       palette is ink 314 13% 14% / hover 314 9% 23% / tint 314 13% 95% and
+       90% / brass 33 72% 36% (hover 33 74% 28%) / light 33 60% 70% and
+       33 62% 78%. Put those back to undo the theme. */
+    --brand: 152 38% 15%;
+    --brand-hover: 152 30% 22%;
+    --brand-tint: 140 22% 95%;
+    --brand-tint-hover: 140 22% 90%;
+    --brand-accent: 354 64% 36%;
     --brand-positive: 162 51% 36%;
     --brand-positive-hover: 159 53% 30%;
-    --brand-accent-hover: 33 74% 28%;
+    --brand-accent-hover: 354 66% 29%;
     /* Brass is too dark to sit on a photograph -- 2.3:1 against the promo
        banner's walnut scrim. Same hue, lifted into a range that carries
        text and buttons over dark imagery. */
-    --brand-accent-light: 33 60% 70%;
-    --brand-accent-light-hover: 33 62% 78%;
+    --brand-accent-light: 42 72% 68%;
+    --brand-accent-light-hover: 42 74% 76%;
+    /* Review stars stay gold while the accent is cranberry. */
+    --brand-star: 40 80% 46%;
 
     --background: 0 0% 100%;
     --foreground: 0 0% 15%;
@@ -113,7 +119,7 @@
 
 /* Star rating styles */
 .star-filled {
-  color: hsl(var(--kidkraft-pink));
+  color: hsl(var(--brand-star));
 }
 
 .star-empty {
@@ -156,4 +162,67 @@
 
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
+}
+
+/* Christmas 2026: light snowfall over the hero. Three dot layers drift down at
+   different speeds; pointer-events off so it never blocks a click, and it
+   stands still for visitors who ask for reduced motion. Remove with the
+   <Snowfall /> component. */
+.snowfall {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowfall::before,
+.snowfall::after,
+.snowfall > span {
+  content: "";
+  position: absolute;
+  inset: -400px 0 0 0;
+  background-repeat: repeat;
+  animation: snowfall-drift linear infinite;
+}
+
+.snowfall::before {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.9) 0 2px, transparent 2.5px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.7) 0 1.5px, transparent 2px);
+  background-size: 190px 200px, 130px 200px;
+  background-position: 20px 30px, 90px 140px;
+  animation-duration: 14s;
+}
+
+.snowfall::after {
+  background-image:
+    radial-gradient(circle, rgba(255, 255, 255, 0.8) 0 3px, transparent 3.5px),
+    radial-gradient(circle, rgba(255, 255, 255, 0.55) 0 2px, transparent 2.5px);
+  background-size: 310px 400px, 230px 400px;
+  background-position: 150px 60px, 40px 260px;
+  animation-duration: 22s;
+}
+
+.snowfall > span {
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.5) 0 1px, transparent 1.5px);
+  background-size: 90px 100px;
+  background-position: 45px 10px;
+  animation-duration: 9s;
+}
+
+@keyframes snowfall-drift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 400px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snowfall::before,
+  .snowfall::after,
+  .snowfall > span {
+    animation: none;
+  }
 }
