@@ -1,6 +1,6 @@
 import { Link } from "@/i18n/router";
 import { useLocale } from "@/i18n/LocaleContext";
-import { Snowfall } from "@/components/Snowfall";
+import { HolidayGarland } from "@/components/HolidayLights";
 import {
   HERO_DESKTOP as heroDining,
   HERO_MOBILE as heroDiningMobile,
@@ -27,7 +27,7 @@ export const Hero = () => {
           the bottom for the buttons and the full-width mobile layout. */}
       <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
-      <Snowfall />
+      <HolidayGarland />
       <div className="absolute bottom-16 left-8 md:left-16 max-w-xl">
         <span className="inline-block bg-brand-accent text-white text-xs font-semibold tracking-wider px-3 py-1 rounded mb-2">
           {t("hero.kicker")}
