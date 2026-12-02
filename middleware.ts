@@ -1013,7 +1013,7 @@ function homeBody(): string {
   return [
     // 600px tall on phones, 700px from md up — Hero.tsx's h-[600px] md:h-[700px].
     `<style>.fg-hero{height:600px}.fg-hero-text{left:32px}.fg-bar{height:40px;font-size:14px}.fg-bar-ret{display:none}.fg-logo{height:73px}.fg-nav{display:none}.fg-h1{font-size:1.875rem}.fg-lead{font-size:1rem}@media (min-width:768px){.fg-h1{font-size:2.25rem}.fg-lead{font-size:1.125rem}.fg-hero{height:700px}.fg-hero-text{left:64px}.fg-bar{height:44px;font-size:16px}.fg-bar-ret{display:inline}.fg-logo{height:84px}.fg-nav{display:flex}}</style>`,
-    `<div class="fg-bar" style="display:flex;align-items:center;justify-content:center;background:hsl(33 72% 36%);color:#fff;font-family:Manrope,system-ui,sans-serif;font-weight:600;white-space:nowrap;">${esc(EN["common.cyberSale"])}<span class="fg-bar-ret"> · ${esc(EN["common.freeShipping"])} · ${esc(EN["common.returns30"])}</span></div>`,
+    `<div class="fg-bar" style="display:flex;align-items:center;justify-content:center;background:hsl(354 64% 36%);border-bottom:2px solid hsl(42 72% 68%);box-sizing:border-box;color:#fff;font-family:Manrope,system-ui,sans-serif;font-weight:600;white-space:nowrap;">${esc(EN["common.holidaySale"])}<span class="fg-bar-ret"> · ${esc(EN["common.freeShipping"])} · ${esc(EN["common.returns30"])}</span></div>`,
     `<div class="fg-logo" style="display:flex;align-items:center;justify-content:center;background:#fff;"><a href="/"><img src="/forgali-logo-dark.png" alt="Forgali" width="140" height="28" style="display:block;height:28px;width:auto;"/></a></div>`,
     `<div class="fg-nav" style="height:41px;align-items:center;justify-content:center;background:#fff;font:14px Manrope,system-ui,sans-serif;">${nav}</div>`,
     `<div class="fg-hero" style="position:relative;width:100%;overflow:hidden;background:#3b3b3b;">`,
@@ -1022,11 +1022,11 @@ function homeBody(): string {
     `<div style="position:absolute;inset:0;background:linear-gradient(to right,rgba(0,0,0,.6),rgba(0,0,0,.3),rgba(0,0,0,0));"></div>`,
     `<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5),rgba(0,0,0,0) 50%);"></div>`,
     `<div class="fg-hero-text" style="position:absolute;bottom:64px;right:32px;max-width:576px;color:#fff;font-family:Manrope,system-ui,sans-serif;">`,
-    `<p style="display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:4px;background:#1f2937;font-size:12px;font-weight:600;">${esc(EN["hero.kicker"])}</p>`,
+    `<p style="display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:4px;background:hsl(354 64% 36%);font-size:12px;font-weight:600;letter-spacing:.05em;">${esc(EN["hero.kicker"])}</p>`,
     `<h1 class="fg-h1" style="line-height:1.2;font-weight:700;margin:0 0 12px;">${esc(EN["hero.title"])}</h1>`,
     `<p class="fg-lead" style="line-height:1.5;margin:0 0 24px;text-shadow:0 1px 8px rgba(0,0,0,.5);">${esc(EN["hero.lead"])}</p>`,
-    `<a href="/category/dining" style="${PILL}background:#1f2937;color:#fff;">${esc(EN["hero.ctaDining"])}</a>`,
-    `<a href="/category/bedroom" style="${PILL}background:#fff;color:#1f2937;border:1px solid #1f2937;">${esc(EN["hero.ctaBeds"])}</a>`,
+    `<a href="/category/dining" style="${PILL}background:hsl(354 64% 36%);color:#fff;">${esc(EN["hero.ctaDining"])}</a>`,
+    `<a href="/category/bedroom" style="${PILL}background:#fff;color:hsl(152 38% 15%);">${esc(EN["hero.ctaBeds"])}</a>`,
     `</div>`,
     `</div>`,
     `<div style="max-width:1100px;margin:0 auto;padding:32px 16px;font-family:system-ui,sans-serif;">`,

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Search, User, ShoppingCart, Menu, ChevronDown, LogOut } from "lucide-react";
+import { Search, User, ShoppingCart, Menu, ChevronDown, LogOut, Snowflake } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Link, useNavigate } from "@/i18n/router";
 import { useLocale } from "@/i18n/LocaleContext";
@@ -165,12 +165,14 @@ export const Header = () => {
     <header className="w-full">
       {/* Top banner — the universal risk-reversal (applies to the bed traffic
           that actually lands here). */}
-      {/* Cyber Monday: brass bar, larger text, sale line links to /smart-deals
-          (40% off: Beryl bar stool singles + MCM side table 23", Nov 30).
-          Revert = back to bg-primary text-xs sm:text-sm font-medium, drop the
-          sale link (keep middleware.ts fg-bar in step). */}
-      <div className="bg-brand-accent text-white text-center py-2.5 text-sm sm:text-base font-semibold px-4">
-        <Link to="/smart-deals" className="underline-offset-4 hover:underline">{t("common.cyberSale")}</Link>
+      {/* Christmas 2026: cranberry bar with a gold rule, sale line links to
+          /smart-deals (40% off: Beryl bar stool singles + MCM side table 23",
+          since Nov 30). Revert = back to bg-primary text-xs sm:text-sm
+          font-medium, drop the sale link and the snowflakes (keep
+          middleware.ts fg-bar in step). */}
+      <div className="bg-brand-accent text-white text-center py-2.5 text-sm sm:text-base font-semibold px-4 border-b-2 border-brand-accent-light">
+        <Snowflake className="inline-block w-4 h-4 mr-2 -mt-0.5 text-brand-accent-light" aria-hidden="true" />
+        <Link to="/smart-deals" className="underline-offset-4 hover:underline">{t("common.holidaySale")}</Link>
         <span className="hidden sm:inline">
           {" · "}
           <span className="whitespace-nowrap">{t("common.freeShipping")}</span>
@@ -179,6 +181,7 @@ export const Header = () => {
           {" · "}
           <span className="whitespace-nowrap">{t("common.returns30")}</span>
         </span>
+        <Snowflake className="inline-block w-4 h-4 ml-2 -mt-0.5 text-brand-accent-light" aria-hidden="true" />
       </div>
 
       {/* Main header */}
