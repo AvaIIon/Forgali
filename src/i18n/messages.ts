@@ -146,6 +146,8 @@ const en = {
   "home.seoDescription":
     "Solid wood furniture families trust: bunk and loft beds, dining tables and chairs, and living-room pieces. Free shipping.",
   "home.featured": "Featured Furniture",
+  "home.featuredKicker": "FESTIVE FAVOURITES",
+  "home.featuredLead": "The solid wood pieces our customers choose most.",
   "home.loadError": "We couldn't load products right now.",
   "home.browseDining": "Browse the Dining collection",
   "home.loadErrorTail": " instead.",
@@ -841,6 +843,8 @@ const fr: Record<keyof typeof en, string> = {
   "home.seoDescription":
     "Des meubles en bois massif auxquels les familles font confiance : lits superposés et lits mezzanine, tables et chaises de salle à manger, meubles de salon. Livraison gratuite.",
   "home.featured": "Meubles en vedette",
+  "home.featuredKicker": "COUPS DE CŒUR DES FÊTES",
+  "home.featuredLead": "Les meubles en bois massif que nos clients choisissent le plus.",
   "home.loadError": "Impossible de charger les produits pour le moment.",
   "home.browseDining": "Parcourez plutôt la collection Salle à manger",
   "home.loadErrorTail": ".",
