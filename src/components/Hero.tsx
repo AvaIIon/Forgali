@@ -1,5 +1,6 @@
 import { Link } from "@/i18n/router";
 import { useLocale } from "@/i18n/LocaleContext";
+import { Snowfall } from "@/components/Snowfall";
 import {
   HERO_DESKTOP as heroDining,
   HERO_MOBILE as heroDiningMobile,
@@ -26,8 +27,9 @@ export const Hero = () => {
           the bottom for the buttons and the full-width mobile layout. */}
       <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+      <Snowfall />
       <div className="absolute bottom-16 left-8 md:left-16 max-w-xl">
-        <span className="inline-block bg-primary text-primary-foreground text-xs font-semibold px-3 py-1 rounded mb-2">
+        <span className="inline-block bg-brand-accent text-white text-xs font-semibold tracking-wider px-3 py-1 rounded mb-2">
           {t("hero.kicker")}
         </span>
         {/* The page's one H1. The homepage had none at all (every section
@@ -41,13 +43,13 @@ export const Hero = () => {
         <div className="flex flex-wrap gap-3">
           <Link
             to="/category/dining"
-            className="bg-foreground text-white px-6 py-2.5 rounded-full text-sm font-medium hover:bg-foreground/90 transition-colors"
+            className="bg-brand-accent text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-accent-hover transition-colors"
           >
             {t("hero.ctaDining")}
           </Link>
           <Link
             to="/category/bedroom"
-            className="bg-brand-tint text-foreground px-6 py-2.5 rounded-full text-sm font-medium border border-foreground hover:bg-brand-tint-hover transition-colors"
+            className="bg-white text-brand px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-tint transition-colors"
           >
             {t("hero.ctaBeds")}
           </Link>
