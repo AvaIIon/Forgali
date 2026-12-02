@@ -4,39 +4,56 @@ import { Gift, ArrowRight } from "lucide-react";
 import { HolidayDivider } from "@/components/HolidayLights";
 import type { MessageKey } from "@/i18n/messages";
 import { cdnImage, cdnSrcSet, CARD_SIZES } from "@/lib/imageProxy";
+import { useShopifyProducts } from "@/hooks/useShopifyProducts";
 
 // Mirrors the top-nav category structure: Dining · Living · Bedroom ·
 // Storage & Accessories. Bedroom is the aggregate category (bunk/loft/single
 // have tabs on its category page). All imagery on Forgali's own Shopify CDN.
-const categories: Array<{ name: MessageKey; href: string; sub: MessageKey[]; image: string }> = [
+// `match` lists the product categories each card covers, the same grouping
+// the category pages use (Bedroom aggregates the three bed categories).
+const categories: Array<{ name: MessageKey; href: string; match: string[]; sub: MessageKey[]; image: string }> = [
   {
     name: "nav.dining",
     href: "/category/dining",
+    match: ["dining"],
     sub: ["nav.diningTables", "nav.diningChairs", "nav.diningBenches"],
     image: "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/3400388400-155__1.jpg?v=1783608444",
   },
   {
     name: "nav.living",
     href: "/category/living",
+    match: ["living"],
     sub: ["nav.coffeeTables", "nav.consoleTables", "nav.sideboards"],
     image: "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/2600567600-016__1.jpg?v=1783608423",
   },
   {
     name: "nav.bedroom",
     href: "/category/bedroom",
+    match: ["bunk-beds", "loft-beds", "single-beds"],
     sub: ["nav.bunkBeds", "nav.loftBeds", "nav.singleBeds"],
     image: "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/88ebbdad-195271-181__2.jpg?v=1773962026",
   },
   {
     name: "nav.storage",
     href: "/category/accessories",
+    match: ["accessories"],
     sub: ["nav.dressersStorage", "nav.nightstands", "nav.desks"],
     image: "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/99a332ac-solid-wood-max-and-lily-6-drawer-dresser-in-white-finish.jpg?v=1773961846",
   },
 ];
 
 export const FeaturedCategories = () => {
-  const { t } = useLocale();
+  const { t, money } = useLocale();
+  const { products } = useShopifyProducts();
+  // Lowest live price in each category, straight from the shared catalog.
+  // Undefined until the catalog loads (or if it fails), and then the "From"
+  // line is simply left out: no hardcoded fallback price.
+  const fromPrice = (match: string[]) => {
+    const prices = products
+      .filter((p) => match.includes(p.category) && p.price > 0)
+      .map((p) => p.price);
+    return prices.length ? Math.min(...prices) : undefined;
+  };
   return (
     <section className="py-16 px-4">
       <div className="max-w-rail mx-auto">
@@ -52,7 +69,9 @@ export const FeaturedCategories = () => {
           {t("home.categoryLead")}
         </p>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
-          {categories.map((category) => (
+          {categories.map((category) => {
+            const from = fromPrice(category.match);
+            return (
             <Link
               key={category.name}
               to={category.href}
@@ -72,6 +91,11 @@ export const FeaturedCategories = () => {
                 </span>
                 <div className="absolute bottom-3 left-4 right-4">
                   <h3 className="text-white font-bold text-lg md:text-xl leading-tight">{t(category.name)}</h3>
+                  {from !== undefined && (
+                    <p className="mt-0.5 text-sm font-semibold text-brand-accent-light">
+                      {t("from")}{money(from)}
+                    </p>
+                  )}
                 </div>
               </div>
               <div className="flex items-center justify-between gap-2 px-2 pt-3 pb-2">
@@ -88,7 +112,8 @@ export const FeaturedCategories = () => {
                 </span>
               </div>
             </Link>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>
