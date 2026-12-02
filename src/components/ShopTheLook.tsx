@@ -280,8 +280,9 @@ export const ShopTheLook = () => {
                   {live && (
                     <span className="absolute left-3 top-3 flex h-[104px] w-[104px] flex-col items-center justify-center rounded-full bg-brand-accent p-2.5 text-center text-white shadow-lg outline outline-2 -outline-offset-[5px] outline-brand-accent-light">
                       <span className="text-[17px] font-bold leading-tight">{money(live.price)}</span>
-                      <span className="mt-0.5 line-clamp-3 text-[9.5px] leading-tight">
-                        {live.name.replace(/^Plank\s?[&+]\s?Beam\s+/i, "")}
+                      <span className="mt-0.5 line-clamp-4 text-[9.5px] leading-tight">
+                        {/* Brand name removed wherever it sits: French names carry it mid-name. */}
+                        {live.name.replace(/\s*Plank\s?[&+]\s?Beam\s*/i, " ").trim()}
                       </span>
                     </span>
                   )}
