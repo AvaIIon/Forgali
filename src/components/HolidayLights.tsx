@@ -6,6 +6,10 @@ import { Star } from "lucide-react";
 // String lights along the top edge of a dark `relative` band.
 export const HolidayLights = () => <div className="holiday-lights" aria-hidden="true" />;
 
+// Pine garland with berries along the top edge of a `relative` photo section
+// (the homepage hero).
+export const HolidayGarland = () => <div className="holiday-garland" aria-hidden="true" />;
+
 // White snow-drift edge along the bottom of a dark `relative` band.
 export const SnowDrift = () => <div className="snow-drift" aria-hidden="true" />;
 
