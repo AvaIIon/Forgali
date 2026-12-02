@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { useLocale } from "@/i18n/LocaleContext";
 import { Link } from "@/i18n/router";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -72,12 +73,34 @@ const HotspotPopover = ({
   image: string;
 }) => {
   const { t, money } = useLocale();
+  // The card opens on hover as well as on tap or click (Daniel, 2026-12-02).
+  // Leaving the dot starts a short timer so the pointer can travel onto the
+  // card; entering the card cancels it. A click only ever opens: without the
+  // preventDefault the trigger would toggle, and a click on a dot that hover
+  // had already opened would close it.
+  const [open, setOpen] = useState(false);
+  const closeTimer = useRef<number | undefined>(undefined);
+  const show = () => {
+    window.clearTimeout(closeTimer.current);
+    setOpen(true);
+  };
+  const hideSoon = () => {
+    window.clearTimeout(closeTimer.current);
+    closeTimer.current = window.setTimeout(() => setOpen(false), 180);
+  };
+  useEffect(() => () => window.clearTimeout(closeTimer.current), []);
   return (
-    <Popover>
+    <Popover open={open} onOpenChange={(next) => (next ? show() : setOpen(false))}>
       <PopoverTrigger asChild>
         <button
           aria-label={t("look.shopItem", { title })}
           style={{ top: coords.top, left: coords.left }}
+          onMouseEnter={show}
+          onMouseLeave={hideSoon}
+          onClick={(e) => {
+            e.preventDefault();
+            show();
+          }}
           // after:-inset-2.5 expands the tap target to ~48px (mobile guideline)
           // while the visible dot stays 28px
           className="absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[13px] font-semibold text-foreground shadow-md ring-2 ring-black/5 transition-all duration-200 after:absolute after:-inset-2.5 after:rounded-full after:content-[''] hover:scale-110 data-[state=open]:bg-brand data-[state=open]:text-white"
@@ -87,7 +110,14 @@ const HotspotPopover = ({
           {spot.number}
         </button>
       </PopoverTrigger>
-      <PopoverContent side="top" className="w-64 p-3">
+      <PopoverContent
+        side="top"
+        className="w-64 p-3"
+        onMouseEnter={show}
+        onMouseLeave={hideSoon}
+        // Hover must not pull keyboard focus off the page.
+        onOpenAutoFocus={(e) => e.preventDefault()}
+      >
         <div className="flex gap-3">
           <Link to={`/product/${spot.handle}`} className="shrink-0">
             <img
