@@ -6,6 +6,7 @@ import { useShopifyProducts, getProductByHandle } from "@/hooks/useShopifyProduc
 import { useCart } from "@/context/CartContext";
 import { fetchShopifyProductByHandle, convertShopifyProduct } from "@/services/shopifyService";
 import { cdnImage, getProxiedImage } from "@/lib/imageProxy";
+import { HolidayDivider, HolidayLights } from "@/components/HolidayLights";
 // The look photo is cropped by Shopify's CDN (crop=region) straight from the
 // Risa Banquette's own product image, so no copy lives in src/assets.
 // Hotspot positions are percentages of these exact crops — if either crop
@@ -81,6 +82,8 @@ const HotspotPopover = ({
           // while the visible dot stays 28px
           className="absolute flex h-7 w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white text-[13px] font-semibold text-foreground shadow-md ring-2 ring-black/5 transition-all duration-200 after:absolute after:-inset-2.5 after:rounded-full after:content-[''] hover:scale-110 data-[state=open]:bg-brand data-[state=open]:text-white"
         >
+          {/* Soft pulse so the dots read as tappable; still under reduced motion. */}
+          <span className="absolute inset-0 -z-10 rounded-full bg-white/80 motion-safe:animate-ping" aria-hidden="true" />
           {spot.number}
         </button>
       </PopoverTrigger>
@@ -198,12 +201,22 @@ export const ShopTheLook = () => {
   };
 
   return (
-    <section aria-label={t("look.aria")} className="py-16">
-      <div className="mx-auto mb-10 max-w-rail px-4 text-center">
-        <h2 className="text-3xl font-bold">{t("look.title")}</h2>
+    // Christmas 2026: evergreen section with string lights, a kicker, lead,
+    // framed photo and piece cards. The regular section was white ("py-16"),
+    // an h2 alone, a full-bleed photo and two plain text links.
+    <section aria-label={t("look.aria")} className="relative overflow-hidden bg-brand pt-20 pb-16 text-white">
+      <HolidayLights />
+      <div className="mx-auto mb-8 max-w-rail px-4 text-center">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-brand-accent-light">
+          {t("look.aria")}
+        </p>
+        <h2 className="text-3xl font-bold md:text-4xl">{t("look.title")}</h2>
+        <HolidayDivider onDark className="mt-3" />
+        <p className="mx-auto mt-4 max-w-xl text-white/80">{t("look.lead")}</p>
       </div>
 
-      <div className="relative w-full overflow-hidden aspect-[2/3] md:aspect-[16/5]">
+      <div className="mx-auto max-w-rail px-4">
+      <div className="relative w-full overflow-hidden rounded-2xl shadow-2xl ring-1 ring-brand-accent-light/50 aspect-[2/3] md:aspect-[16/5]">
         <picture>
           <source media="(max-width: 767px)" srcSet={lookMobile} />
           <img
@@ -225,19 +238,31 @@ export const ShopTheLook = () => {
           ))}
         </div>
       </div>
+      </div>
 
-      <div className="mx-auto mt-6 flex w-fit max-w-full flex-col items-start gap-y-2 px-4 md:w-auto md:max-w-rail md:flex-row md:flex-wrap md:items-center md:justify-center md:gap-x-8">
-        {resolved.map(({ spot, title, price }) => (
+      <div className="mx-auto mt-6 flex max-w-rail flex-col items-stretch gap-3 px-4 md:flex-row md:flex-wrap md:items-center md:justify-center md:gap-4">
+        {resolved.map(({ spot, title, price, image }) => (
           <Link
             key={spot.handle}
             to={`/product/${spot.handle}`}
-            className="group inline-flex items-start gap-2 text-left text-sm"
+            className="group flex items-center gap-3 rounded-xl bg-white p-2 pr-5 text-left text-foreground shadow-md transition-transform duration-200 hover:-translate-y-0.5"
           >
-            <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand text-[11px] font-semibold text-white">
-              {spot.number}
+            <span className="relative shrink-0">
+              <img
+                src={cdnImage(getProxiedImage(image), 200)}
+                alt=""
+                loading="lazy"
+                className="h-14 w-14 rounded-lg bg-brand-tint object-cover"
+              />
+              <span className="absolute -left-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-brand-accent text-[11px] font-semibold text-white">
+                {spot.number}
+              </span>
             </span>
-            <span className="text-muted-foreground group-hover:text-foreground group-hover:underline">
-              {title} · {spot.fromPrice ? t("from") : ""}{money(price)}
+            <span className="min-w-0">
+              <span className="block text-sm font-medium leading-snug group-hover:underline">{title}</span>
+              <span className="block text-sm font-bold text-brand-accent">
+                {spot.fromPrice ? t("from") : ""}{money(price)}
+              </span>
             </span>
           </Link>
         ))}
@@ -248,7 +273,7 @@ export const ShopTheLook = () => {
           type="button"
           onClick={addTheLook}
           disabled={lookState !== "idle" && lookState !== "error"}
-          className="rounded-full bg-brand px-8 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-hover disabled:opacity-70"
+          className="rounded-full bg-brand-accent px-8 py-3 text-sm font-semibold text-white shadow-lg transition-colors hover:bg-brand-accent-hover disabled:opacity-70"
         >
           {lookState === "adding"
             ? t("look.adding")
@@ -258,16 +283,16 @@ export const ShopTheLook = () => {
                 ? t("look.partial", { added: HOTSPOTS.length - missingPieces.length, total: HOTSPOTS.length })
                 : t("look.addAll", { total: money(lookTotal) })}
         </button>
-        <p className="mt-2 text-xs text-muted-foreground">
+        <p className="mt-3 text-xs text-white/70">
           {t("look.note")}
         </p>
         {lookState === "partial" && (
-          <p role="status" className="mt-2 text-sm text-muted-foreground">
+          <p role="status" className="mt-2 text-sm text-white/80">
             {t("look.partialNote", { pieces: missingPieces.join(", ") })}
           </p>
         )}
         {lookState === "error" && (
-          <p role="alert" className="mt-2 text-sm text-red-500">
+          <p role="alert" className="mt-2 text-sm text-red-200">
             {t("look.error")}
           </p>
         )}
