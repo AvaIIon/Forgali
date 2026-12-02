@@ -4,6 +4,7 @@ import { Loader2 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CategoryProductCard } from "@/components/CategoryProductCard";
+import { CategoryHeader } from "@/components/CategoryHeader";
 import { useShopifyProducts } from "@/hooks/useShopifyProducts";
 import { Seo } from "@/components/Seo";
 import { seoProps } from "@/lib/staticPageSeo";
@@ -92,16 +93,8 @@ const SmartDealsPage = () => {
       />
       <Header />
 
-      <div className="bg-gradient-to-b from-brand-tint to-white py-12 px-4">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-4">
-            {t("deals.title")}
-          </h1>
-          <p className="text-muted-foreground text-base md:text-lg max-w-2xl mx-auto">
-            {t("deals.lead")}
-          </p>
-        </div>
-      </div>
+      {/* Christmas 2026: shares the festive category banner. */}
+      <CategoryHeader title={t("deals.title")} description={t("deals.lead")} />
 
       <section className="py-8 px-4">
         <div className="max-w-rail mx-auto">
