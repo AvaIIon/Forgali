@@ -226,3 +226,66 @@
     animation: none;
   }
 }
+
+
+/* Christmas 2026: string lights along the top of a dark band (category banner,
+   deals banner, newsletter band). Two bulb sets twinkle in turn; they hold
+   still under reduced motion. Remove with <HolidayLights />. */
+.holiday-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  pointer-events: none;
+}
+
+.holiday-lights::before,
+.holiday-lights::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat-x;
+  background-position: center top;
+  background-size: 160px 30px;
+  animation: holiday-twinkle 2.4s ease-in-out infinite;
+}
+
+.holiday-lights::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='30' viewBox='0 0 160 30'%3E%3Cpath d='M0 3 Q40 22 80 3 T160 3' fill='none' stroke='%23ffffff' stroke-opacity='.4' stroke-width='1.2'/%3E%3Crect x='18.5' y='9.5' width='3' height='3' fill='%23d9d2c0'/%3E%3Cellipse cx='20' cy='16.5' rx='3.2' ry='4.6' fill='%23d43a4a'/%3E%3Crect x='58.5' y='9.5' width='3' height='3' fill='%23d9d2c0'/%3E%3Cellipse cx='60' cy='16.5' rx='3.2' ry='4.6' fill='%233fa36c'/%3E%3Crect x='118.5' y='12' width='3' height='3' fill='%23d9d2c0'/%3E%3Cellipse cx='120' cy='19' rx='3.2' ry='4.6' fill='%23d43a4a'/%3E%3C/svg%3E");
+}
+
+.holiday-lights::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='30' viewBox='0 0 160 30'%3E%3Crect x='38.5' y='12' width='3' height='3' fill='%23d9d2c0'/%3E%3Cellipse cx='40' cy='19' rx='3.2' ry='4.6' fill='%23f0c75e'/%3E%3Crect x='98.5' y='9.5' width='3' height='3' fill='%23d9d2c0'/%3E%3Cellipse cx='100' cy='16.5' rx='3.2' ry='4.6' fill='%23fff3d1'/%3E%3Crect x='138.5' y='9.5' width='3' height='3' fill='%23d9d2c0'/%3E%3Cellipse cx='140' cy='16.5' rx='3.2' ry='4.6' fill='%23f0c75e'/%3E%3C/svg%3E");
+  animation-delay: -1.2s;
+}
+
+@keyframes holiday-twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+/* Snow drift: a soft white edge where a dark Christmas banner meets the page. */
+.snow-drift {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 24px;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='24' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24 V14 Q30 2 60 12 T120 12 T180 10 T240 14 V24 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 240px 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holiday-lights::before,
+  .holiday-lights::after {
+    animation: none;
+  }
+}

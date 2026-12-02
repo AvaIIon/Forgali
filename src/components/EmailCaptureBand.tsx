@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Loader2, Mail } from "lucide-react";
 import { subscribeEmail } from "@/services/shopifyService";
 import { useLocale } from "@/i18n/LocaleContext";
+import { HolidayDivider, HolidayLights } from "@/components/HolidayLights";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -37,11 +38,13 @@ export const EmailCaptureBand = () => {
   };
 
   return (
-    <section aria-label={t("newsletter.aria")} className="bg-brand px-4 py-14 text-white">
-      <div className="mx-auto max-w-2xl text-center">
+    <section aria-label={t("newsletter.aria")} className="relative overflow-hidden bg-brand px-4 pt-16 pb-14 text-white">
+      <HolidayLights />
+      <div className="relative mx-auto max-w-2xl text-center">
         <h2 className="text-2xl font-bold md:text-3xl">
           {t("newsletter.title")}
         </h2>
+        <HolidayDivider onDark className="mt-3" />
         <p className="mx-auto mt-3 max-w-xl text-white/85">
           {t("newsletter.lead")}
         </p>
