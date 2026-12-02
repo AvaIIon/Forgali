@@ -1,6 +1,7 @@
 import { Link } from "@/i18n/router";
 import { useLocale } from "@/i18n/LocaleContext";
 import { Button } from "@/components/ui/button";
+import { Snowfall } from "@/components/Snowfall";
 
 // Holiday 2026: the band carries the in-stock / before-Christmas message with
 // the risk-reversal (free shipping, 5-year warranty). No prices, no lead times
@@ -29,7 +30,8 @@ export const PromoBanner = () => {
           carrying white text on the left. The accents below are house brass, not
           amber: the pill takes it at full strength, the headline word and the CTA
           take the light step, because brass itself only manages 2.3:1 here. */}
-      <div className="absolute inset-0 bg-gradient-to-r from-[#33210f]/85 via-[#33210f]/45 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-[#10281c]/90 via-[#10281c]/50 to-transparent" />
+      <Snowfall />
       <div className="relative h-full max-w-rail mx-auto px-4 flex items-center">
         <div className="max-w-lg text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
           <span className="text-sm font-semibold uppercase tracking-wider text-white bg-brand-accent px-3 py-1 rounded-full [text-shadow:none]">
