@@ -383,6 +383,9 @@ const PRODUCT_BY_HANDLE_QUERY = `
             }
             availableForSale
             quantityAvailable
+            quickShip: metafield(namespace: "custom", key: "quick_ship") {
+              value
+            }
             image {
               url
               altText
@@ -663,6 +666,9 @@ export interface ShopifyVariant {
   compareAtPrice?: { amount: string } | null;
   availableForSale: boolean;
   quantityAvailable?: number;
+  // custom.quick_ship variant metafield: "true" while the variant sits in our
+  // warehouse (same list as the fast-delivery shipping profile at checkout).
+  quickShip?: { value: string } | null;
   image?: ShopifyImage | null;
   selectedOptions: Array<{ name: string; value: string }>;
 }
@@ -1107,6 +1113,7 @@ export interface ConvertedProduct {
     price: number;
     compareAtPrice?: number;
     availableForSale: boolean;
+    quickShip?: boolean;
     image?: string;
     options: Array<{ name: string; value: string }>;
   }>;
@@ -1234,6 +1241,7 @@ export const convertShopifyProduct = (shopifyProduct: ShopifyProduct): Converted
     price: parseFloat(v.price.amount),
     compareAtPrice: v.compareAtPrice?.amount ? parseFloat(v.compareAtPrice.amount) : undefined,
     availableForSale: v.availableForSale,
+    quickShip: v.quickShip?.value === "true",
     image: v.image?.url,
     options: v.selectedOptions,
   }));
