@@ -35,6 +35,9 @@ const CheckoutPage = () => {
 
   const subtotal = getTotalPrice();
 
+  const buyableLines = items.filter(i => !i.unavailable);
+  const allQuickShip = buyableLines.length > 0 && buyableLines.every(i => i.quickShip === true);
+
   if (items.length === 0) {
     return (
       <div className="min-h-screen bg-background">
@@ -174,7 +177,7 @@ const CheckoutPage = () => {
                     </span>
                     <span className="text-brand-positive font-medium">{t("checkout.free")}</span>
                   </div>
-                  <p className="pl-6 text-xs text-muted-foreground">{t("checkout.arrives")}</p>
+                  <p className="pl-6 text-xs text-muted-foreground">{t(allQuickShip ? "checkout.arrivesQuick" : "checkout.arrives")}</p>
                 </div>
                 <div className="flex justify-between text-sm">
                   <span>{t("checkout.tax")}</span>
