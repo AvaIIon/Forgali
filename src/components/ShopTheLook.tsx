@@ -254,7 +254,7 @@ export const ShopTheLook = () => {
             <h2 className="text-3xl font-bold leading-tight md:text-4xl">{t("look.title")}</h2>
             <HolidayDivider onDark className="mt-3 !justify-start" />
             <p className="mt-4 mb-5 text-white/80">{t("look.lead")}</p>
-            {resolved.map(({ spot, title, price, image }) => (
+            {resolved.map(({ spot, title, price, originalPrice, image }) => (
               <Link
                 key={spot.handle}
                 to={`/product/${spot.handle}`}
@@ -275,6 +275,11 @@ export const ShopTheLook = () => {
                   <span className="block text-sm font-medium leading-snug group-hover:underline">{title}</span>
                   <span className="block text-sm font-bold text-brand-accent">
                     {spot.fromPrice ? t("from") : ""}{money(price)}
+                    {originalPrice && (
+                      <span className="ml-2 text-xs font-normal text-muted-foreground line-through">
+                        {money(originalPrice)}
+                      </span>
+                    )}
                   </span>
                 </span>
               </Link>
