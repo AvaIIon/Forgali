@@ -628,17 +628,11 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
             {canPurchase && resolvedVariant?.quickShip ? (
               <div
                 role="status"
-                className="flex items-center gap-3 rounded-lg border-2 border-brand-positive bg-brand-positive/10 px-4 py-3"
+                className="border-l-[5px] border-[hsl(42_90%_58%)] bg-[hsl(156_62%_22%)] px-4 py-3 text-white"
               >
-                <span
-                  aria-hidden="true"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-positive text-xl font-extrabold leading-none text-white"
-                >
-                  !
-                </span>
-                <p className="leading-snug text-brand-positive">
+                <p className="leading-snug">
                   <span className="block text-lg font-bold">{t("pdp.quickShipTitle")}</span>
-                  <span className="block text-sm font-medium">{t("pdp.quickShipNote")}</span>
+                  <span className="block text-sm font-medium text-white/80">{t("pdp.quickShipNote")}</span>
                 </p>
               </div>
             ) : null}
