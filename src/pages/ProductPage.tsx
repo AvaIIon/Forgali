@@ -735,7 +735,7 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
           to sit in the right rail: it holds the manufacturer's dimension table
           and per-product highlights, which are far too wide to read squeezed
           beside the buy box. */}
-      <ProductInfoTabs product={product} />
+      <ProductInfoTabs product={product} quickShip={canPurchase && resolvedVariant?.quickShip === true} />
 
       {/* Buying guides — the sizing, finish and care guides behind this piece.
           Also the product pages' only inbound links to /guides (Search

@@ -22,6 +22,10 @@ export interface CartItem {
   // Set by revalidation when Shopify reports the variant gone/unsellable;
   // the drawer flags the line and checkout blocks until it is removed.
   unavailable?: boolean;
+  // True while the variant is in our warehouse (custom.quick_ship). Set at
+  // add time and refreshed by revalidation, so the drawer's delivery note
+  // follows stock instead of what was true when the line was added.
+  quickShip?: boolean;
 }
 
 interface CartContextType {
@@ -147,8 +151,9 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
     // headline price (they differ across finishes/set sizes).
     const resolvedVariantId = variantId || product.variants?.[0]?.id;
     if (!resolvedVariantId) return; // nothing purchasable to add
-    const unitPrice =
-      product.variants.find(v => v.id === resolvedVariantId)?.price ?? product.price;
+    const addedVariant = product.variants.find(v => v.id === resolvedVariantId);
+    const unitPrice = addedVariant?.price ?? product.price;
+    const quickShip = addedVariant?.quickShip === true;
     setItems((prev) => {
       const existingItem = prev.find((item) => item.variantId === resolvedVariantId);
 
@@ -157,12 +162,12 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
           item.variantId === resolvedVariantId
             // refresh unitPrice too — re-adding after a price change must not
             // keep charging the display at the stale price
-            ? { ...item, quantity: item.quantity + quantity, unitPrice, unavailable: undefined }
+            ? { ...item, quantity: item.quantity + quantity, unitPrice, quickShip, unavailable: undefined }
             : item
         );
       }
 
-      return [...prev, { product, quantity, selectedFinish, variantId: resolvedVariantId, unitPrice }];
+      return [...prev, { product, quantity, selectedFinish, variantId: resolvedVariantId, unitPrice, quickShip }];
     });
     setIsCartOpen(true);
     trackPinterest("addtocart", {
@@ -232,8 +237,17 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
         prev.map(item => {
           const live = states.get(item.variantId);
           if (!live) return { ...item, unavailable: true };
-          if (live.price !== item.unitPrice || item.unavailable !== !live.availableForSale) {
-            return { ...item, unitPrice: live.price, unavailable: live.availableForSale ? undefined : true };
+          if (
+            live.price !== item.unitPrice ||
+            item.unavailable !== !live.availableForSale ||
+            (item.quickShip === true) !== live.quickShip
+          ) {
+            return {
+              ...item,
+              unitPrice: live.price,
+              unavailable: live.availableForSale ? undefined : true,
+              quickShip: live.quickShip,
+            };
           }
           return item;
         })

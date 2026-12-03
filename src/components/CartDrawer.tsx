@@ -33,6 +33,10 @@ export const CartDrawer = () => {
 
   // "Complete the room" cross-sells: curated related products of what's in
   // the cart (custom.related_products), minus anything already added.
+  // Fast note only when every purchasable line is in our warehouse; one
+  // made-to-order line and the whole order waits on it (same rule as checkout).
+  const buyableLines = items.filter(i => !i.unavailable);
+  const allQuickShip = buyableLines.length > 0 && buyableLines.every(i => i.quickShip === true);
   const inCart = new Set(items.map(i => i.product.handle));
   const crossSells = items
     .flatMap(i => i.product.relatedProducts ?? [])
@@ -246,7 +250,7 @@ export const CartDrawer = () => {
                     reads before the payment page and has to carry them. */}
                 <div className="space-y-1">
                   <p className="text-sm text-muted-foreground">
-                    {t("cart.shippingNote")}
+                    {t(allQuickShip ? "cart.shippingNoteQuick" : "cart.shippingNote")}
                   </p>
                   <p className="text-xs text-muted-foreground">
                     {t("cart.afterpay")}

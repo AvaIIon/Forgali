@@ -21,9 +21,12 @@ import { ConvertedProduct } from "@/services/shopifyService";
 
 interface Props {
   product: ConvertedProduct;
+  // Selected variant is in our warehouse: the shipping tab states the fast
+  // ship time instead of the standard delivery window.
+  quickShip?: boolean;
 }
 
-export const ProductInfoTabs = ({ product }: Props) => {
+export const ProductInfoTabs = ({ product, quickShip = false }: Props) => {
   const { t, locale } = useLocale();
   const specs = product.specs || {};
 
@@ -133,7 +136,9 @@ export const ProductInfoTabs = ({ product }: Props) => {
                 <div>
                   <p className="text-sm font-semibold">{t("pdp.freeShippingTitle")}</p>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    {t("pdp.freeShippingBody", { window: t("pdp.deliveryWindow") })}
+                    {quickShip
+                      ? t("pdp.freeShippingBodyQuick")
+                      : t("pdp.freeShippingBody", { window: t("pdp.deliveryWindow") })}
                   </p>
                 </div>
               </div>
