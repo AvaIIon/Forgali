@@ -96,13 +96,13 @@ export const CategoryProductCard = ({ product }: CategoryProductCardProps) => {
       )}
       
       {/* Price — cheapest variant; "From" when the product spans price points.
-          Strikethrough only when the pairing is unambiguous (single price
-          point), never borrowed from a different variant. */}
+          The strikethrough is that same variant's compare-at (paired in
+          shopifyService), never borrowed from a different variant. */}
       <div className="flex items-center gap-2">
         <span className="text-brand-accent font-bold">
           {product.fromPrice ? t("from") : ""}{money(product.price)}
         </span>
-        {product.originalPrice && !product.fromPrice && (
+        {product.originalPrice && (
           <span className="text-muted-foreground line-through text-sm">
             {money(product.originalPrice)}
           </span>
