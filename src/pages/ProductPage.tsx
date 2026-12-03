@@ -622,6 +622,27 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
               );
             })}
 
+            {/* In-warehouse callout: only on the selected finish/option when
+                that exact variant is on the fast-delivery list. Other variants
+                show nothing here. */}
+            {canPurchase && resolvedVariant?.quickShip ? (
+              <div
+                role="status"
+                className="flex items-center gap-3 rounded-lg border-2 border-brand-positive bg-brand-positive/10 px-4 py-3"
+              >
+                <span
+                  aria-hidden="true"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-positive text-xl font-extrabold leading-none text-white"
+                >
+                  !
+                </span>
+                <p className="leading-snug text-brand-positive">
+                  <span className="block text-lg font-bold">{t("pdp.quickShipTitle")}</span>
+                  <span className="block text-sm font-medium">{t("pdp.quickShipNote")}</span>
+                </p>
+              </div>
+            ) : null}
+
             {/* Quantity & Add to Cart */}
             <div className="flex items-center gap-4">
               <div className="flex items-center border border-border rounded-lg">
