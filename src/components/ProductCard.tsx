@@ -61,7 +61,7 @@ export const ProductCard = ({
         <span className="text-brand-accent font-bold">
           {fromPrice ? t("from") : ""}{money(price)}
         </span>
-        {originalPrice && !fromPrice && (
+        {originalPrice && (
           <span className="text-muted-foreground line-through text-sm">
             {money(originalPrice)}
           </span>
