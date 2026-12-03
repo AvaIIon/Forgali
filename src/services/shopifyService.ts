@@ -1410,12 +1410,12 @@ export const getVariantImages = (
 // what the hosted checkout will actually charge, and variants can be deleted).
 export const fetchVariantStates = async (
   variantIds: string[]
-): Promise<Map<string, { price: number; availableForSale: boolean; title: string }>> => {
-  const out = new Map<string, { price: number; availableForSale: boolean; title: string }>();
+): Promise<Map<string, { price: number; availableForSale: boolean; title: string; quickShip: boolean }>> => {
+  const out = new Map<string, { price: number; availableForSale: boolean; title: string; quickShip: boolean }>();
   if (variantIds.length === 0) return out;
   const data = await shopifyFetch<{
     nodes: Array<
-      | { id: string; price: { amount: string }; availableForSale: boolean; product: { title: string } }
+      | { id: string; price: { amount: string }; availableForSale: boolean; quickShip?: { value: string } | null; product: { title: string } }
       | null
     >;
   }>(
@@ -1425,6 +1425,7 @@ export const fetchVariantStates = async (
           id
           availableForSale
           price { amount }
+          quickShip: metafield(namespace: "custom", key: "quick_ship") { value }
           product { title }
         }
       }
@@ -1437,6 +1438,7 @@ export const fetchVariantStates = async (
         price: parseFloat(node.price.amount),
         availableForSale: node.availableForSale,
         title: node.product?.title ?? '',
+        quickShip: node.quickShip?.value === "true",
       });
     }
   }
