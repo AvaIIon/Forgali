@@ -167,23 +167,17 @@ export const Header = () => {
           that actually lands here). */}
       {/* Christmas 2026: cranberry bar with a gold rule, sale line links to
           /smart-deals (40% off: Beryl bar stool singles + MCM side table 23",
-          since Nov 30). Dec 5-13: the line also carries code NOEL (extra 10%,
-          Shopify code ends Dec 13 23:59 EST); short wording below md. After
-          Dec 13 drop the NOEL wording from common.holidaySale(Short) and
-          hero.lead. Revert = back to bg-primary text-xs sm:text-sm
+          since Nov 30). Revert = back to bg-primary text-xs sm:text-sm
           font-medium, drop the sale link and the snowflakes (keep
           middleware.ts fg-bar in step). */}
       <div className="bg-brand-accent text-white text-center py-2.5 text-sm sm:text-base font-semibold px-4 border-b-2 border-brand-accent-light">
         <Snowflake className="inline-block w-4 h-4 mr-2 -mt-0.5 text-brand-accent-light" aria-hidden="true" />
-        <Link to="/smart-deals" className="underline-offset-4 hover:underline">
-          <span className="md:hidden">{t("common.holidaySaleShort")}</span>
-          <span className="hidden md:inline">{t("common.holidaySale")}</span>
-        </Link>
-        <span className="hidden lg:inline">
+        <Link to="/smart-deals" className="underline-offset-4 hover:underline">{t("common.holidaySale")}</Link>
+        <span className="hidden sm:inline">
           {" · "}
           <span className="whitespace-nowrap">{t("common.freeShipping")}</span>
         </span>
-        <span className="hidden xl:inline">
+        <span className="hidden md:inline">
           {" · "}
           <span className="whitespace-nowrap">{t("common.returns30")}</span>
         </span>
