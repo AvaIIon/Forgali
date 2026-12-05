@@ -331,7 +331,7 @@ const en = {
   "checkout.step1": "Review your order summary on this page.",
   "checkout.step2": "Continue to our secure checkout to enter your contact details and shipping address.",
   "checkout.step3":
-    "Pay by credit card, PayPal, Apple Pay, or Google Pay, taxes are calculated there from your address.",
+    "Pay by credit card, Apple Pay, or Google Pay, taxes are calculated there from your address.",
   "checkout.step4":
     "Want to spread it out? Choose Afterpay at the payment step to split your total into 4 interest-free payments.",
   "checkout.pci": "Payments are processed on our encrypted, PCI-compliant checkout.",
@@ -1033,7 +1033,7 @@ const fr: Record<keyof typeof en, string> = {
   "checkout.step1": "Vérifiez le récapitulatif de votre commande sur cette page.",
   "checkout.step2": "Passez à notre caisse sécurisée pour entrer vos coordonnées et votre adresse de livraison.",
   "checkout.step3":
-    "Payez par carte de crédit, PayPal, Apple Pay ou Google Pay; les taxes y sont calculées selon votre adresse.",
+    "Payez par carte de crédit, Apple Pay ou Google Pay; les taxes y sont calculées selon votre adresse.",
   "checkout.step4":
     "Vous voulez étaler le paiement? Choisissez Afterpay à l'étape du paiement pour diviser le total en 4 versements sans intérêts.",
   "checkout.pci": "Les paiements sont traités sur notre caisse chiffrée et conforme à la norme PCI.",
