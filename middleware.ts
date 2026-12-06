@@ -62,6 +62,7 @@ import {
   type BlogArticle,
 } from "./src/lib/blog";
 import {
+  ABOUT_PAGE_JSONLD,
   STATIC_PAGE_SEO,
   type StaticPagePath,
 } from "./src/lib/staticPageSeo";
@@ -723,7 +724,9 @@ function staticHead(path: StaticPagePath): Head {
     jsonLd:
       path === "/faqs"
         ? [faqPageJsonLd(SITE_FAQS.map((f) => ({ q: f.question, a: f.answer })))]
-        : undefined,
+        : path === "/about"
+          ? ABOUT_PAGE_JSONLD
+          : undefined,
   };
 }
 
@@ -738,6 +741,70 @@ function staticBody(path: StaticPagePath): string | null {
         `<p style="margin:0;line-height:1.6;">${esc(f.answer)}</p>`
       );
     }
+  } else if (path === "/about") {
+    // The real page, section for section, from the same dictionary strings
+    // AboutPage.tsx renders. The old five-bullet summary never mentioned
+    // Forgali Design Centre, so the one page that tells that story did not
+    // tell it to crawlers.
+    const M = EN_MESSAGES;
+    const h2 = (s: string) =>
+      `<h2 style="font-size:1.35rem;font-weight:700;margin:32px 0 8px;">${esc(s)}</h2>`;
+    const h3 = (s: string) =>
+      `<h3 style="font-size:1.05rem;font-weight:700;margin:16px 0 4px;">${esc(s)}</h3>`;
+    const para = (html: string) => `<p style="margin:0 0 12px;line-height:1.6;">${html}</p>`;
+    const link = (href: string, label: string) =>
+      `<a href="${href}" style="text-decoration:underline;">${esc(label)}</a>`;
+    blocks.push(
+      h2(M["about.storyTitle"]),
+      para(`${esc(M["about.story1a"])} <strong>Forgali Design Centre</strong>${esc(M["about.story1b"])}`),
+      para(esc(M["about.story2"])),
+      para(esc(M["about.story3"])),
+      h2(M["about.carryTitle"]),
+      para(esc(M["about.carryLead"]))
+    );
+    const carry = [
+      ["about.carry1Title", "about.carry1Body", "/category/bunk-beds", "about.carry1Cta"],
+      ["about.carry2Title", "about.carry2Body", "/category/dining", "about.carry2Cta"],
+      ["about.carry3Title", "about.carry3Body", "/category/accessories", "about.carry3Cta"],
+    ] as const;
+    for (const [title, body, href, cta] of carry) {
+      blocks.push(h3(M[title]), para(`${esc(M[body])} ${link(href, M[cta])}`));
+    }
+    blocks.push(h2(M["about.buildTitle"]), para(esc(M["about.buildLead"])));
+    for (const n of [1, 2, 3, 4, 5, 6] as const) {
+      blocks.push(h3(M[`about.spec${n}Title`]), para(esc(M[`about.spec${n}Body`])));
+    }
+    blocks.push(
+      para(
+        `${esc(M["about.safetyMore1"])} ${link("/safety-standards", M["footer.safetyStandards"])}${esc(M["about.safetyMore2"])}`
+      ),
+      h2(M["about.howTitle"]),
+      para(esc(M["about.howLead"]))
+    );
+    const how = [
+      [1, "/shipping"],
+      [2, "/shipping"],
+      [3, "/assembly"],
+      [4, "/returns"],
+      [5, "/warranty"],
+    ] as const;
+    for (const [n, href] of how) {
+      blocks.push(
+        h3(M[`about.how${n}Title`]),
+        para(`${esc(M[`about.how${n}Body`])} ${link(href, M[`about.how${n}Link`])}`)
+      );
+    }
+    blocks.push(
+      h2(M["about.findTitle"]),
+      para(esc(M["about.findBody"])),
+      para(
+        `<a href="mailto:support@forgali.com" style="text-decoration:underline;">support@forgali.com</a>. ${esc(M["about.respond"])} ${link("/contact", "Contact Forgali")}`
+      ),
+      h3(M["about.noteTitle"]),
+      para(
+        `${esc(M["about.noteBody"])} <a href="mailto:support@forgali.com" style="text-decoration:underline;">support@forgali.com</a>.`
+      )
+    );
   } else if (p.facts?.length) {
     blocks.push(`<ul style="list-style:disc;padding-left:20px;margin:0 0 24px;">`);
     for (const fact of p.facts) {
