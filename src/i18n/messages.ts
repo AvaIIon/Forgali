@@ -632,8 +632,8 @@ const en = {
   // --- about page ---------------------------------------------------------
   "about.title": "About Forgali",
   "about.lead":
-    "An online-only Canadian furniture store. Solid wood beds, dining and living pieces, over 300 of them, shipped free to your door.",
-  "about.storyTitle": "Our Story",
+    "Formerly Forgali Design Centre, now an online-only Canadian furniture store. Solid wood beds, dining and living pieces, shipped free to your door.",
+  "about.storyTitle": "Our Story: From Forgali Design Centre to Today",
   "about.story1a": "Forgali started in furniture the long way around, as",
   "about.story1b":
     ", a custom-furniture showroom in the Greater Toronto Area. Years of building rooms for families taught us the same lesson over and over: the pieces people regret are almost never the ones made of real wood.",
@@ -1338,8 +1338,8 @@ const fr: Record<keyof typeof en, string> = {
   // --- about page ---------------------------------------------------------
   "about.title": "À propos de Forgali",
   "about.lead":
-    "Une boutique de meubles canadienne, en ligne seulement. Des lits, des meubles de salle à manger et de salon en bois massif (plus de 300) livrés gratuitement à votre porte.",
-  "about.storyTitle": "Notre histoire",
+    "Autrefois Forgali Design Centre, aujourd'hui une boutique de meubles canadienne, en ligne seulement. Des lits, des meubles de salle à manger et de salon en bois massif, livrés gratuitement à votre porte.",
+  "about.storyTitle": "Notre histoire : de Forgali Design Centre à aujourd'hui",
   "about.story1a": "Forgali est arrivée au meuble par le chemin le plus long : d'abord sous le nom de",
   "about.story1b":
     ", une salle de montre de meubles sur mesure dans la région du Grand Toronto. Des années à aménager des pièces pour des familles nous ont appris la même leçon encore et encore : les meubles que les gens regrettent ne sont presque jamais ceux en vrai bois.",
