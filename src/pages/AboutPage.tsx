@@ -3,7 +3,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { GuaranteeStrip } from "@/components/GuaranteeStrip";
 import { Seo } from "@/components/Seo";
-import { seoProps } from "@/lib/staticPageSeo";
+import { ABOUT_PAGE_JSONLD, seoProps } from "@/lib/staticPageSeo";
 import {
   TreePine,
   ShieldCheck,
@@ -84,19 +84,7 @@ const AboutPage = () => {
     <div className="min-h-screen bg-background">
       <Seo
         {...seoProps("/about")}
-        jsonLd={{
-          "@context": "https://schema.org",
-          "@type": "AboutPage",
-          "@id": "https://www.forgali.com/about#webpage",
-          url: "https://www.forgali.com/about",
-          name: "About Forgali",
-          description:
-            "Forgali is an online-only Canadian retailer of solid wood beds and Plank & Beam dining and living furniture, shipping free.",
-          isPartOf: { "@id": "https://www.forgali.com/#website" },
-          // References the Organization declared once in index.html rather than
-          // redeclaring it — same @id, so the graph merges instead of conflicting.
-          about: { "@id": "https://www.forgali.com/#organization" },
-        }}
+        jsonLd={ABOUT_PAGE_JSONLD}
       />
       <Header />
 
