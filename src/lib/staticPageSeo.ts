@@ -80,19 +80,19 @@ export const STATIC_PAGE_SEO = {
     // Body comes from SITE_FAQS — the real Q&A, not a summary of it.
   },
   "/about": {
-    title: "About Forgali – Canadian Solid Wood Furniture, Online Only",
+    // "Forgali Design Centre" is the name people still search for (Search
+    // Console: brand queries "forgali design centre" / "forgali furniture").
+    // The rendered page tells that story in Our Story, but the title, the
+    // description and the pre-hydration body never said it, so crawlers that
+    // don't run JavaScript could not connect the old name to this page.
+    title: "About Forgali | Formerly Forgali Design Centre",
     description:
-      "Forgali is an online-only Canadian furniture store: solid wood bunk beds, loft beds and Plank & Beam dining and living furniture, shipped free with 30-day returns and a 5-year warranty.",
+      "Forgali began as Forgali Design Centre, a custom furniture showroom near Toronto. Today we sell solid wood beds, dining and living furniture online, shipped free.",
     path: "/about",
     h1: "About Forgali",
-    lead: "A Canadian online store for solid wood furniture: beds and Plank & Beam dining and living.",
-    facts: [
-      "Forgali sells solid wood furniture online across Canada.",
-      "The bedroom range covers bunk beds, loft beds and single beds, including a wide selection of Max & Lily.",
-      "We also carry the Plank & Beam collection of dining and living room furniture.",
-      "Shipping is free, returns are handled locally within 30 days, and orders carry a 5-year limited warranty.",
-      "Forgali operates entirely online. There is no retail showroom. The phone number is (365) 387-2345.",
-    ],
+    lead: "Formerly Forgali Design Centre, now an online-only Canadian store for solid wood beds and Plank & Beam dining and living furniture.",
+    // No `facts`: middleware.ts renders the full About copy (Our Story
+    // onward) from the about.* dictionary strings instead of a summary.
   },
   "/warranty": {
     title: "Warranty – Coverage & Claims | Forgali",
@@ -159,6 +159,33 @@ export const STATIC_PAGE_SEO = {
 } satisfies Record<string, StaticPageSeo>;
 
 export type StaticPagePath = keyof typeof STATIC_PAGE_SEO;
+
+// AboutPage structured data, shared by AboutPage.tsx (hydrated) and
+// middleware.ts (initial HTML) so both emit the same block. It points at the
+// Organization declared once in index.html (same @id, so the graph merges);
+// that node carries alternateName "Forgali Design Centre".
+export const ABOUT_PAGE_JSONLD: Record<string, unknown>[] = [
+  {
+    "@context": "https://schema.org",
+    "@type": "AboutPage",
+    "@id": "https://www.forgali.com/about#webpage",
+    url: "https://www.forgali.com/about",
+    name: "About Forgali, formerly Forgali Design Centre",
+    description:
+      "Forgali began as Forgali Design Centre, a custom furniture showroom in the Greater Toronto Area, and is now an online-only Canadian retailer of solid wood beds and Plank & Beam dining and living furniture.",
+    isPartOf: { "@id": "https://www.forgali.com/#website" },
+    about: { "@id": "https://www.forgali.com/#organization" },
+    mainEntity: { "@id": "https://www.forgali.com/#organization" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: "https://www.forgali.com/" },
+      { "@type": "ListItem", position: 2, name: "About Forgali", item: "https://www.forgali.com/about" },
+    ],
+  },
+];
 
 /** The subset <Seo> accepts — pages spread this so the two can't drift. */
 export const seoProps = (path: StaticPagePath) => {
