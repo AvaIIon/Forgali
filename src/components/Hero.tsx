@@ -41,9 +41,20 @@ export const Hero = () => {
           {t("hero.lead")}
         </p>
         <div className="flex flex-wrap gap-3">
+          {/* Desktop and tablet: the sale leads. Contentsquare (Nov 7 to
+              Dec 6, 2026) showed desktop visitors skipping both room buttons
+              and clicking the sale link in the nav, so the sale gets the
+              accent button here and Dining & Living turns white beside it.
+              Phones keep the original two buttons. */}
+          <Link
+            to="/smart-deals"
+            className="hidden md:inline-block bg-brand-accent text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-accent-hover transition-colors"
+          >
+            {t("nav.smartDeals")}
+          </Link>
           <Link
             to="/category/dining"
-            className="bg-brand-accent text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-accent-hover transition-colors"
+            className="bg-brand-accent text-white md:bg-white md:text-brand px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-accent-hover md:hover:bg-brand-tint transition-colors"
           >
             {t("hero.ctaDining")}
           </Link>

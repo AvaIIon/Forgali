@@ -7,6 +7,7 @@ import { FeaturedCategories } from "@/components/FeaturedCategories";
 import { ShopTheLook } from "@/components/ShopTheLook";
 import { PromoBanner } from "@/components/PromoBanner";
 import { GuaranteeStrip } from "@/components/GuaranteeStrip";
+import { HomeDeals } from "@/components/HomeDeals";
 import { EmailCaptureBand } from "@/components/EmailCaptureBand";
 import { Seo } from "@/components/Seo";
 import { useLocale } from "@/i18n/LocaleContext";
@@ -24,6 +25,7 @@ const Index = () => {
       <main>
         <Hero />
         <GuaranteeStrip />
+        <HomeDeals />
         <FeaturedCategories />
         <ShopTheLook />
         {/* Brand block separates the two full-bleed image sections and tells
