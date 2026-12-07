@@ -97,14 +97,17 @@ export const CategoryFilters = ({
   const currentBedSizeLabel = bedSizes.find(s => s.value === filters.bedSize)?.label;
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-4 py-6 px-4 max-w-rail mx-auto border-b border-border">
-      <div className="flex flex-wrap items-center gap-2">
+    // Phones: one row that scrolls sideways, like the subcategory tabs above
+    // it. The chips used to wrap onto two rows (92px) and push the products
+    // further down. From md up the bar wraps as before.
+    <div className="flex flex-nowrap md:flex-wrap items-center justify-between gap-2 md:gap-4 py-3 md:py-6 px-4 max-w-rail mx-auto border-b border-border overflow-x-auto md:overflow-visible scrollbar-hide">
+      <div className="flex flex-nowrap md:flex-wrap items-center gap-2 shrink-0 md:shrink">
         {/* Price Filter */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button 
               variant="outline" 
-              className={`rounded-full px-4 py-2 h-auto text-sm font-normal ${filters.priceRange ? 'bg-brand text-white border-brand' : ''}`}
+              className={`shrink-0 rounded-full px-4 py-2 h-auto text-sm font-normal ${filters.priceRange ? 'bg-brand text-white border-brand' : ''}`}
             >
               {currentPriceLabel ? t(currentPriceLabel) : t('filter.price')}
               <ChevronDown className="w-4 h-4 ml-1.5" />
@@ -129,7 +132,7 @@ export const CategoryFilters = ({
           <DropdownMenuTrigger asChild>
             <Button 
               variant="outline" 
-              className={`rounded-full px-4 py-2 h-auto text-sm font-normal ${filters.bedSize ? 'bg-brand text-white border-brand' : ''}`}
+              className={`shrink-0 rounded-full px-4 py-2 h-auto text-sm font-normal ${filters.bedSize ? 'bg-brand text-white border-brand' : ''}`}
             >
               {currentBedSizeLabel ? t(currentBedSizeLabel) : t('filter.bedSize')}
               <ChevronDown className="w-4 h-4 ml-1.5" />
@@ -155,7 +158,7 @@ export const CategoryFilters = ({
             <DropdownMenuTrigger asChild>
               <Button 
                 variant="outline" 
-                className={`rounded-full px-4 py-2 h-auto text-sm font-normal ${filters.finish ? 'bg-brand text-white border-brand' : ''}`}
+                className={`shrink-0 rounded-full px-4 py-2 h-auto text-sm font-normal ${filters.finish ? 'bg-brand text-white border-brand' : ''}`}
               >
                 {filters.finish || t('filter.finish')}
                 <ChevronDown className="w-4 h-4 ml-1.5" />
@@ -181,7 +184,7 @@ export const CategoryFilters = ({
             variant="ghost" 
             size="sm"
             onClick={clearFilters}
-            className="rounded-full px-3 py-1 h-auto text-sm text-muted-foreground hover:text-foreground"
+            className="shrink-0 rounded-full px-3 py-1 h-auto text-sm text-muted-foreground hover:text-foreground"
           >
             <X className="w-4 h-4 mr-1" />
             {t('filter.clear')}
@@ -192,7 +195,7 @@ export const CategoryFilters = ({
       {/* Sort Dropdown */}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
-          <Button variant="outline" className="rounded-full px-4 py-2 h-auto text-sm font-normal">
+          <Button variant="outline" className="shrink-0 rounded-full px-4 py-2 h-auto text-sm font-normal">
             {currentSortLabel}
             <ChevronDown className="w-4 h-4 ml-1.5" />
           </Button>
