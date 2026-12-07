@@ -19,6 +19,7 @@ import { trackPinterest } from "@/lib/pinterest";
 import { trackMeta } from "@/lib/meta";
 import { OFFER_TERMS_JSONLD } from "@/lib/merchantPolicy";
 import { guidesForProduct } from "@/lib/guides";
+import { ssrBodyFor } from "@/lib/ssrSnapshot";
 
 const MAX_QUANTITY = 10;
 
@@ -45,6 +46,30 @@ const ProductPage = () => {
           <Loader2 className="w-8 h-8 animate-spin text-brand" />
           <p className="text-muted-foreground">{t("pdp.loading")}</p>
         </div>
+        <Footer />
+      </div>
+    );
+  }
+
+  // The Storefront request failed, but the product is not confirmed missing.
+  // Show the product content the server already rendered and render NO <Seo>,
+  // so the server head (title, canonical, Product JSON-LD) stays as it is.
+  // This used to fall through to the noindex view below, and one failed
+  // request during a Google render took a live product out of the index.
+  const serverBody = error && !notFound && !product ? ssrBodyFor(window.location.pathname) : null;
+  if (serverBody) {
+    return (
+      <div className="min-h-screen bg-background">
+        <Header />
+        <div className="max-w-[800px] mx-auto px-4 pt-6">
+          <div className="rounded-md border border-border bg-muted/40 px-4 py-3 flex flex-wrap items-center gap-3">
+            <p className="text-sm flex-1 min-w-[200px]">{t("pdp.liveLoadFailed")}</p>
+            <Button variant="outline" size="sm" onClick={() => window.location.reload()}>
+              {t("pdp.reloadPage")}
+            </Button>
+          </div>
+        </div>
+        <div dangerouslySetInnerHTML={{ __html: serverBody }} />
         <Footer />
       </div>
     );

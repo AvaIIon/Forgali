@@ -251,6 +251,9 @@ const en = {
   "pdp.notFoundBody":
     "It may have been renamed or is no longer available, but the rest of the collection is right here.",
   "pdp.errorBody": "Please try again in a moment.",
+  "pdp.liveLoadFailed":
+    "We couldn't load the finish options and cart for this piece. Please reload the page to order.",
+  "pdp.reloadPage": "Reload page",
   "pdp.seoDescriptionFallback": "{name}: solid wood furniture with free shipping from Forgali.",
   "pdp.home": "Home",
   "pdp.prevImage": "Previous image",
@@ -956,6 +959,9 @@ const fr: Record<keyof typeof en, string> = {
   "pdp.notFoundBody":
     "Il a peut-être été renommé ou n'est plus offert, mais le reste de la collection est juste ici.",
   "pdp.errorBody": "Veuillez réessayer dans un instant.",
+  "pdp.liveLoadFailed":
+    "Nous n'avons pas pu charger les finis et le panier pour cet article. Veuillez recharger la page pour commander.",
+  "pdp.reloadPage": "Recharger la page",
   "pdp.seoDescriptionFallback": "{name} : meuble en bois massif avec livraison gratuite, par Forgali.",
   "pdp.home": "Accueil",
   "pdp.prevImage": "Image précédente",
