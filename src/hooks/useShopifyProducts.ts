@@ -74,6 +74,9 @@ export const useShopifyProducts = () => {
   return { products, loading, error, refetch };
 };
 
+// Waits before the 2nd and 3rd try of a failed product request.
+const PRODUCT_FETCH_RETRY_DELAYS_MS = [400, 1200];
+
 // Hook for fetching a single product by handle or ID
 export const useShopifyProduct = (identifier: string | undefined) => {
   const [product, setProduct] = useState<ConvertedProduct | null>(null);
@@ -126,8 +129,21 @@ export const useShopifyProduct = (identifier: string | undefined) => {
           }
         }
 
-        // Fetch from API by handle (full detail: sku, up to 250 images, specs)
-        const shopifyProduct = await fetchShopifyProductByHandle(identifier);
+        // Fetch from API by handle (full detail: sku, up to 250 images, specs).
+        // A failed request is retried twice before it counts as an error: one
+        // dropped Storefront call should not put the page in its error state.
+        let shopifyProduct: Awaited<ReturnType<typeof fetchShopifyProductByHandle>> = null;
+        for (let attempt = 0; ; attempt++) {
+          try {
+            shopifyProduct = await fetchShopifyProductByHandle(identifier);
+            break;
+          } catch (err) {
+            if (cancelled) return;
+            if (attempt >= PRODUCT_FETCH_RETRY_DELAYS_MS.length) throw err;
+            await new Promise((resolve) => setTimeout(resolve, PRODUCT_FETCH_RETRY_DELAYS_MS[attempt]));
+            if (cancelled) return;
+          }
+        }
         if (cancelled) return;
         if (shopifyProduct) {
           setProduct(convertShopifyProduct(shopifyProduct));
