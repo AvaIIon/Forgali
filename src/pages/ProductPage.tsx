@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect } from "react";
+import { useState, useMemo, useEffect, useRef } from "react";
 import { useLocale } from "@/i18n/LocaleContext";
 import { categoryName, optionNameLabel, optionValueLabel, subcategoryName } from "@/i18n/messages";
 import { useParams, Link, useSearchParams } from "@/i18n/router";
@@ -106,6 +106,21 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
   const [selectedImage, setSelectedImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [imageErrors, setImageErrors] = useState<Set<number>>(new Set());
+
+  // Phone buy bar. Contentsquare (Nov 7 to Dec 6, 2026): on phones only 55% of
+  // product-page visitors scroll to the price and 45% to the Add to Cart row,
+  // because the gallery fills the first screen. The bar below pins the price
+  // and Add to Cart to the bottom of the screen whenever the real row is out
+  // of view (before it and after it), and slides away while the row shows.
+  const buyRowRef = useRef<HTMLDivElement>(null);
+  const [buyRowVisible, setBuyRowVisible] = useState(true);
+  useEffect(() => {
+    const el = buyRowRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver(([entry]) => setBuyRowVisible(entry.isIntersecting));
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // Pinterest 'pagevisit' — once per product (this view is keyed by product.id).
   // Priced like the feed: the variant the page auto-selects on load.
@@ -367,6 +382,15 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
 
   const canPurchase = !!resolvedVariant && resolvedVariant.availableForSale;
 
+  // "Blonde / Set of 4": the full selected variant, used for the cart line
+  // label and the phone buy bar.
+  const selectionLabel = resolvedVariant
+    ? resolvedVariant.options
+        .filter(o => o.value !== "Default Title")
+        .map(o => valueLabel(o.name, o.value))
+        .join(" / ")
+    : "";
+
   const handleAddToCart = () => {
     if (product && resolvedVariant && canPurchase) {
       // Label the cart line with the FULL variant (e.g. "Blonde / Set of 4"),
@@ -375,10 +399,7 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
       // option values (which is exactly what Shopify's variant title is) so the
       // French line goes through the same label overrides as the selectors
       // instead of showing Shopify's raw "Expresso".
-      const variantLabel = resolvedVariant.options
-        .filter(o => o.value !== "Default Title")
-        .map(o => valueLabel(o.name, o.value))
-        .join(" / ");
+      const variantLabel = selectionLabel;
       const label =
         resolvedVariant.title && resolvedVariant.title !== "Default Title"
           ? variantLabel || resolvedVariant.title
@@ -637,8 +658,8 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
               </div>
             ) : null}
 
-            {/* Quantity & Add to Cart */}
-            <div className="flex items-center gap-4">
+            {/* Quantity & Add to Cart (watched by the phone buy bar) */}
+            <div ref={buyRowRef} className="flex items-center gap-4">
               <div className="flex items-center border border-border rounded-lg">
                 <button
                   onClick={() => setQuantity(Math.max(1, quantity - 1))}
@@ -830,7 +851,40 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
         </section>
       )}
 
+      {/* Phone buy bar (see buyRowRef). Phones only; hidden when the variant
+          can't be bought, so it never offers a dead button. Adds the selected
+          variant at the chosen quantity, exactly like the main button. */}
+      {canPurchase && (
+        <div
+          aria-hidden={buyRowVisible}
+          className={`md:hidden fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-4px_16px_rgba(0,0,0,0.08)] transition-transform duration-200 ${
+            buyRowVisible ? "translate-y-full pointer-events-none" : "translate-y-0"
+          }`}
+        >
+          <div className="flex items-center gap-3">
+            <div className="min-w-0 flex-1">
+              <p className="text-xs text-muted-foreground truncate">{selectionLabel || product.name}</p>
+              <p className="flex items-baseline gap-2">
+                <span className="text-lg font-bold text-brand-accent">{money(displayPrice)}</span>
+                {displayCompareAt && displayCompareAt > displayPrice && (
+                  <span className="text-sm text-muted-foreground line-through">{money(displayCompareAt)}</span>
+                )}
+              </p>
+            </div>
+            <Button
+              onClick={handleAddToCart}
+              tabIndex={buyRowVisible ? -1 : 0}
+              className="shrink-0 px-6 py-6 text-base font-semibold rounded-lg bg-brand-positive hover:bg-brand-positive-hover text-white"
+            >
+              {t("pdp.addToCart")}
+            </Button>
+          </div>
+        </div>
+      )}
+
       <Footer />
+      {/* Room under the footer so the phone buy bar never covers its last lines */}
+      {canPurchase && <div className="h-24 md:hidden" aria-hidden="true" />}
     </div>
   );
 };
