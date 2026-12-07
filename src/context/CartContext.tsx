@@ -2,6 +2,7 @@ import { createContext, useContext, useState, useEffect, useCallback, useRef, Re
 import { ConvertedProduct, fetchVariantStates, fetchCartStatus, isShopifyConfigured } from "@/services/shopifyService";
 import { trackPinterest } from "@/lib/pinterest";
 import { trackMeta } from "@/lib/meta";
+import { trackGa } from "@/lib/ga";
 import { setSpendRewardClaimed } from "@/lib/spendReward";
 
 const CART_STORAGE_KEY = "forgali_cart";
@@ -191,6 +192,18 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
       contents: [{ id: product.handle, quantity, item_price: unitPrice }],
       content_name: product.name,
       content_category: product.productType,
+    });
+    trackGa("add_to_cart", {
+      currency: "CAD",
+      value: Math.round(unitPrice * quantity * 100) / 100,
+      items: [{
+        item_id: product.handle,
+        item_name: product.name,
+        item_variant: selectedFinish,
+        item_category: product.productType,
+        price: unitPrice,
+        quantity,
+      }],
     });
   };
 
