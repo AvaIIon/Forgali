@@ -193,7 +193,7 @@ const CategoryPage = () => {
         category={validCategory}
       />
       
-      <section className="py-8 px-4">
+      <section className="pt-5 pb-8 md:py-8 px-4">
         <div className="max-w-rail mx-auto">
           {/* Loading state */}
           {loading && (
