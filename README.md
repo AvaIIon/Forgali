@@ -43,6 +43,7 @@ exposes them (`useLocale()` → `locale`, `lp()` for paths, `t()` for UI strings
   budget, fail-open to the plain shell) and renders head + body for crawlers;
   only Shopify's own "no such article" answer becomes a real 404.
 - `scripts/generate-sitemap.mjs` lists `/blog` and every published post on each
-  deploy; the `/blog` page links them regardless.
+  deploy; the `/blog` page links them regardless. A post published after a deploy
+  enters the sitemap on the next one.
 - Post dates come from each article's Shopify visibility date (past dates are accepted). The sitemap only picks up new posts on the next deploy, so redeploy after publishing. The same goes for product descriptions edited in Shopify: product-page meta descriptions refresh on the next deploy.
 - The Google product feed (`/google-feed.xml`) is also built at deploy time, so redeploy after changing prices in Shopify.
