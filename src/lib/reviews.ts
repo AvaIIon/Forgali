@@ -178,3 +178,32 @@ export function formatReviewDate(iso: string, locale: "en" | "fr"): string {
     timeZone: "UTC",
   });
 }
+
+// Rating line for a product's meta description (the grey text under a search
+// result). Plain text, not structured data, so it may count the Plank & Beam
+// reviews: it states what the page itself shows. Only used when there are
+// enough reviews for the number to mean something and the average is good;
+// otherwise the description stays as authored.
+const SNIPPET_MIN_REVIEWS = 5;
+const SNIPPET_MIN_AVERAGE = 4;
+const META_DESCRIPTION_MAX = 160;
+
+export function ratingForSnippet(handle: string): { average: string; count: number } | null {
+  const s = displaySummary(handle);
+  if (s.count < SNIPPET_MIN_REVIEWS || s.average < SNIPPET_MIN_AVERAGE) return null;
+  return { average: formatAverage(s.average), count: s.count };
+}
+
+/** `lead` first, then as much of `description` as fits in a meta description,
+ *  cut at a sentence end when one is near, else at a word. */
+export function leadDescription(lead: string, description: string): string {
+  const room = META_DESCRIPTION_MAX - lead.length - 1;
+  const text = description.trim();
+  if (!text || room < 30) return lead;
+  if (text.length <= room) return `${lead} ${text}`;
+  const cut = text.slice(0, room);
+  const sentence = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+  if (sentence > room * 0.5) return `${lead} ${cut.slice(0, sentence + 1)}`;
+  const word = cut.lastIndexOf(" ");
+  return `${lead} ${(word > 0 ? cut.slice(0, word) : cut).replace(/[,;:\s]+$/, "")}…`;
+}
