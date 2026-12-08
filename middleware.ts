@@ -74,6 +74,8 @@ import {
   formatAverage,
   formatReviewDate,
   isValidReview,
+  leadDescription,
+  ratingForSnippet,
   reviewJsonLd,
   reviewsFor,
   type ProductReview,
@@ -380,11 +382,17 @@ function renderHead(h: Head, locale: Locale): string {
 // rating markup at all, and the Plank & Beam reviews shown on the page are
 // never marked up (src/lib/reviews.ts explains why).
 function productHead(handle: string, m: ProductMeta): Head {
-  const description =
+  const baseDescription =
     m.sd ||
     (m.d
       ? m.d.slice(0, 160)
       : `${m.t}: solid wood furniture with free shipping from Forgali.`);
+  // Led by the rating when the product has enough reviews (ProductPage.tsx
+  // builds the same string).
+  const snippetRating = ratingForSnippet(handle);
+  const description = snippetRating
+    ? leadDescription(interpolate(EN_MESSAGES["reviews.metaLead"], snippetRating), baseDescription)
+    : baseDescription;
   const jsonLd: Record<string, unknown> = {
     "@context": "https://schema.org/",
     "@type": "Product",
