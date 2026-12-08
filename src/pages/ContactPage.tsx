@@ -5,6 +5,7 @@ import { Mail, Phone, Clock, Globe, Building2, Check, Copy, ExternalLink, ArrowL
 import { Seo } from "@/components/Seo";
 import { seoProps } from "@/lib/staticPageSeo";
 import { useLocale } from "@/i18n/LocaleContext";
+import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from "@/lib/web3forms";
 
 const RECIPIENT = "support@forgali.com";
 const PHONE_DISPLAY = "(365) 387-2345";
@@ -12,16 +13,9 @@ const PHONE_DISPLAY = "(365) 387-2345";
 // resolve it; the display string stays formatted for people.
 const PHONE_E164 = "+13653872345";
 
-// Web3Forms posts the submission to the mailbox its access key was issued for.
-// The key below was issued for daniel@forgali.com; to deliver form submissions
-// to RECIPIENT instead, request a new key for that address at web3forms.com
-// and paste it here. The key is public by design — it names the destination
-// mailbox and grants nothing else — which is why it belongs in the source
-// rather than a Vercel env var.
-// While it is empty the form falls back to the mail-client handoff below, so
-// an unconfigured build still reaches a human.
-const WEB3FORMS_ACCESS_KEY: string = "0119e47d-0a81-46d7-8e54-aa2c36803b48";
-const WEB3FORMS_ENDPOINT = "https://api.web3forms.com/submit";
+// Delivery key and endpoint: src/lib/web3forms.ts (shared with the review form).
+// While the key is empty the form falls back to the mail-client handoff below,
+// so an unconfigured build still reaches a human.
 
 type SendState = "idle" | "sending" | "sent" | "error";
 
