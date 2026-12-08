@@ -320,7 +320,6 @@ const en = {
   "reviews.replyFrom": "Reply from Forgali",
   "reviews.showMore": "Show more reviews",
   "reviews.loading": "Loading reviews…",
-  "reviews.sourcePb": "Posted on plankandbeam.com",
   "reviews.includesPb": "Includes reviews collected by Plank & Beam, the maker of this piece.",
   "reviews.empty":
     "No reviews yet. If this piece is in your home, tell other shoppers how it turned out.",
@@ -1076,7 +1075,6 @@ const fr: Record<keyof typeof en, string> = {
   "reviews.replyFrom": "Réponse de Forgali",
   "reviews.showMore": "Afficher plus d'avis",
   "reviews.loading": "Chargement des avis…",
-  "reviews.sourcePb": "Publié sur plankandbeam.com",
   "reviews.includesPb": "Comprend des avis recueillis par Plank & Beam, le fabricant de ce meuble.",
   "reviews.empty":
     "Aucun avis pour l'instant. Si ce meuble est chez vous, dites aux autres clients ce que vous en pensez.",
