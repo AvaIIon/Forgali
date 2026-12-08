@@ -57,6 +57,12 @@ const STATIC_ROUTES = [
   ["/guides/console-table-behind-sofa", "0.6"],
   ["/guides/solid-pine-furniture-care", "0.6"],
   ["/guides/plank-and-beam-finishes", "0.6"],
+  ["/guides/tv-stand-size", "0.6"],
+  ["/guides/sideboard-vs-buffet-vs-credenza", "0.6"],
+  ["/guides/entryway-bench-size", "0.6"],
+  ["/guides/side-table-height", "0.6"],
+  ["/guides/mantel-shelf-height", "0.6"],
+  ["/guides/mid-century-modern-furniture", "0.6"],
   // Blog index; the posts themselves are fetched below (they live in Shopify).
   ["/blog", "0.7"],
   ["/smart-deals", "0.8"],

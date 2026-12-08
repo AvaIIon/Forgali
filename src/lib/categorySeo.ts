@@ -1008,6 +1008,7 @@ const BED_SEO: Record<string, CategorySeo> = {
         links: [
           { label: "Coffee tables to match", href: "/category/living?subcategory=coffee-tables" },
           { label: "Nightstands for the bedroom", href: "/category/accessories?subcategory=nightstands" },
+          { label: "Side table height guide", href: "/guides/side-table-height" },
         ],
       },
       {
@@ -1044,6 +1045,7 @@ const BED_SEO: Record<string, CategorySeo> = {
         links: [
           { label: "TV stands in the same collections", href: "/category/living?subcategory=tv-stands" },
           { label: "Dining tables to pair with a buffet", href: "/category/dining?subcategory=dining-tables" },
+          { label: "Sideboard, buffet or credenza?", href: "/guides/sideboard-vs-buffet-vs-credenza" },
         ],
       },
     ],
@@ -1068,6 +1070,7 @@ const BED_SEO: Record<string, CategorySeo> = {
         links: [
           { label: "Sideboards", href: "/category/living?subcategory=sideboards" },
           { label: "Coffee tables to match", href: "/category/living?subcategory=coffee-tables" },
+          { label: "TV stand size guide", href: "/guides/tv-stand-size" },
         ],
       },
     ],
@@ -1092,6 +1095,7 @@ const BED_SEO: Record<string, CategorySeo> = {
         links: [
           { label: "Camden console tables", href: "/category/living?subcategory=console-tables" },
           { label: "Camden dining tables", href: "/category/dining?subcategory=dining-tables" },
+          { label: "Mantel height guide", href: "/guides/mantel-shelf-height" },
         ],
       },
     ],
@@ -1115,6 +1119,7 @@ const BED_SEO: Record<string, CategorySeo> = {
         links: [
           { label: "Console tables with storage", href: "/category/living?subcategory=console-tables-with-storage" },
           { label: "Dining benches", href: "/category/dining?subcategory=dining-benches" },
+          { label: "Entryway bench size guide", href: "/guides/entryway-bench-size" },
         ],
       },
     ],
@@ -1142,6 +1147,7 @@ const BED_SEO: Record<string, CategorySeo> = {
           { label: "Sideboards", href: "/category/living?subcategory=sideboards" },
           { label: "TV stands", href: "/category/living?subcategory=tv-stands" },
           { label: "Mid-century dining tables", href: "/category/dining?subcategory=dining-tables" },
+          { label: "Mid-century modern style guide", href: "/guides/mid-century-modern-furniture" },
         ],
       },
       {
