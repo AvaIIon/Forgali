@@ -20,6 +20,8 @@ import { trackMeta } from "@/lib/meta";
 import { OFFER_TERMS_JSONLD } from "@/lib/merchantPolicy";
 import { guidesForProduct } from "@/lib/guides";
 import { ssrBodyFor } from "@/lib/ssrSnapshot";
+import { ProductReviews, Stars } from "@/components/ProductReviews";
+import { displaySummary, formatAverage, reviewJsonLd, reviewsFor } from "@/lib/reviews";
 
 const MAX_QUANTITY = 10;
 
@@ -442,9 +444,16 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
 
   const isMattress = product.category === "mattresses";
 
-  // Product JSON-LD for rich results (no reviews/aggregateRating — the site
-  // has no review system). Shipping and return terms come from
-  // merchantPolicy.ts, the same object middleware.ts injects pre-hydration.
+  // Reviews Forgali collected itself (src/data/reviews.ts): the only ones
+  // that go in the structured data. The summary under the title also counts
+  // the Plank & Beam reviews shown in <ProductReviews> (src/lib/reviews.ts).
+  const reviews = useMemo(() => reviewsFor(product.handle), [product.handle]);
+  const reviewSummary = useMemo(() => displaySummary(product.handle), [product.handle]);
+
+  // Product JSON-LD for rich results. aggregateRating/review are added only
+  // when the product has reviews of Forgali's own.
+  // Shipping and return terms come from merchantPolicy.ts, the same object
+  // middleware.ts injects pre-hydration.
   const productJsonLd = {
     "@context": "https://schema.org/",
     "@type": "Product",
@@ -466,6 +475,7 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
         : "https://schema.org/OutOfStock",
       ...OFFER_TERMS_JSONLD,
     },
+    ...reviewJsonLd(reviews),
   };
 
   return (
@@ -589,6 +599,19 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
             <h1 className="text-2xl md:text-3xl font-bold text-foreground leading-tight">
               {product.name}
             </h1>
+
+            {/* Rating summary, only once the product has published reviews */}
+            {reviewSummary.count > 0 && (
+              <a href="#reviews" className="group flex items-center gap-2.5 flex-wrap w-fit">
+                <Stars value={reviewSummary.average} className="w-6 h-6" />
+                <span className="text-xl font-bold leading-none">{formatAverage(reviewSummary.average)}</span>
+                <span className="text-base text-muted-foreground underline underline-offset-2 group-hover:text-brand-accent">
+                  {reviewSummary.count === 1
+                    ? t("reviews.countOne")
+                    : t("reviews.countMany", { count: reviewSummary.count })}
+                </span>
+              </a>
+            )}
 
             {/* Price Section (selected variant's real price) */}
             <div className="flex items-center gap-3 flex-wrap">
@@ -776,6 +799,9 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
           and per-product highlights, which are far too wide to read squeezed
           beside the buy box. */}
       <ProductInfoTabs product={product} quickShip={canPurchase && resolvedVariant?.quickShip === true} />
+
+      {/* Customer reviews + the form to send one */}
+      <ProductReviews handle={product.handle} productName={product.name} />
 
       {/* Buying guides — the sizing, finish and care guides behind this piece.
           Also the product pages' only inbound links to /guides (Search

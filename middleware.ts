@@ -68,6 +68,16 @@ import {
   type StaticPagePath,
 } from "./src/lib/staticPageSeo";
 import { EN_MESSAGES, interpolate } from "./src/i18n/messages";
+import syndicatedReviewHeads from "./src/data/syndicated-review-heads.json";
+import {
+  displaySummary,
+  formatAverage,
+  formatReviewDate,
+  isValidReview,
+  reviewJsonLd,
+  reviewsFor,
+  type ProductReview,
+} from "./src/lib/reviews";
 import {
   HERO_DESKTOP,
   HERO_DESKTOP_MEDIA,
@@ -365,8 +375,10 @@ function renderHead(h: Head, locale: Locale): string {
 
 // Mirrors ProductPage.tsx: title/description fallback, Product JSON-LD with
 // brand Forgali, first-variant price + SKU, the shared shipping/returns terms
-// (merchantPolicy.ts), NO review/rating data (owner rule — the visible review
-// counts are generated and must never reach structured data).
+// (merchantPolicy.ts), and aggregateRating/review ONLY from the reviews
+// Forgali collected itself (src/data/reviews.ts). A product with none gets no
+// rating markup at all, and the Plank & Beam reviews shown on the page are
+// never marked up (src/lib/reviews.ts explains why).
 function productHead(handle: string, m: ProductMeta): Head {
   const description =
     m.sd ||
@@ -397,6 +409,7 @@ function productHead(handle: string, m: ProductMeta): Head {
           },
         }
       : {}),
+    ...reviewJsonLd(reviewsFor(handle)),
   };
   return {
     title: m.st || `${m.t} | Forgali`,
@@ -674,16 +687,65 @@ function productBody(handle: string, m: ProductMeta): string | null {
         )
         .join("")}</ul>`
     : "";
+  // Customer reviews (ProductReviews.tsx), so crawlers that never run the
+  // JavaScript still read them: Forgali's own in full, then the first few of
+  // the Plank & Beam reviews the hydrated page loads, each labelled with its
+  // source. The counts are the page's own (displaySummary).
+  const heads = (syndicatedReviewHeads as unknown as Record<string, unknown>)[handle];
+  const syndicated: ProductReview[] =
+    hasOwn(syndicatedReviewHeads, handle) && Array.isArray(heads) ? heads.filter(isValidReview) : [];
+  const reviewList = [...reviewsFor(handle), ...syndicated];
+  const reviewSummary = displaySummary(handle);
+  const reviewCount = reviewList.length ? reviewSummary.count : 0;
+  const ratingLine = reviewCount
+    ? `<p style="margin:0 0 8px;"><a href="#reviews" style="text-decoration:underline;">${esc(
+        interpolate(EN[reviewCount === 1 ? "reviews.summaryOne" : "reviews.summaryMany"], {
+          average: formatAverage(reviewSummary.average),
+          count: reviewCount,
+        })
+      )}</a></p>`
+    : "";
+  const reviewsHtml =
+    `<h2 id="reviews" ${H2}>${esc(EN["reviews.heading"])}</h2>` +
+    (reviewList.length
+      ? `<p style="margin:0 0 12px;">${esc(formatAverage(reviewSummary.average))} ${esc(EN["reviews.outOf5"])}. ${esc(
+          reviewCount === 1
+            ? EN["reviews.basedOnOne"]
+            : interpolate(EN["reviews.basedOnMany"], { count: reviewCount })
+        )}.${syndicated.length ? ` ${esc(EN["reviews.includesPb"])}` : ""}</p>` +
+        reviewList
+          .map(
+            (r) =>
+              `<article style="padding:12px 0;border-bottom:1px solid #e5e7eb;">` +
+              `<p style="margin:0 0 4px;font-weight:600;">${esc(interpolate(EN["reviews.ratingLabel"], { rating: r.rating }))}${r.title ? `: ${esc(r.title)}` : ""}</p>` +
+              `<p style="margin:0 0 8px;font-size:0.875rem;">${esc(r.author)}${r.location ? `, ${esc(r.location)}` : ""} · <time datetime="${esc(r.date)}">${esc(formatReviewDate(r.date, "en"))}</time>${r.verified ? ` · ${esc(EN["reviews.verified"])}` : ""}</p>` +
+              (r.purchased ? `<p style="margin:0 0 8px;font-size:0.875rem;">${esc(EN["reviews.purchased"])} ${esc(r.purchased)}</p>` : "") +
+              r.body
+                .split("\n")
+                .filter(Boolean)
+                .map((p) => `<p style="margin:0 0 8px;line-height:1.6;">${esc(p)}</p>`)
+                .join("") +
+              (r.source === "plankandbeam" ? `<p style="margin:0 0 8px;font-size:0.8rem;">${esc(EN["reviews.sourcePb"])}</p>` : "") +
+              (r.incentivized ? `<p style="margin:0 0 8px;font-size:0.8rem;">${esc(EN["reviews.incentivized"])}</p>` : "") +
+              (r.reply
+                ? `<p style="margin:0 0 4px;font-weight:600;font-size:0.875rem;">${esc(EN["reviews.replyFrom"])}</p><p style="margin:0 0 8px;line-height:1.6;">${esc(r.reply.body)}</p>`
+                : "") +
+              `</article>`
+          )
+          .join("")
+      : `<p style="margin:0 0 12px;line-height:1.6;">${esc(EN["reviews.empty"])}</p>`);
   return [
     `<div style="max-width:800px;margin:0 auto;padding:32px 16px;font-family:system-ui,sans-serif;">`,
     `<p style="margin:0 0 16px;"><a href="/" style="text-decoration:underline;">${esc(EN["pdp.home"])}</a>${crumb}</p>`,
     `<h1 style="font-size:1.75rem;font-weight:700;margin:0 0 8px;">${esc(m.t)}</h1>`,
+    ratingLine,
     price,
     stock,
     sizes,
     img,
     desc,
     details,
+    reviewsHtml,
     guideLinks,
     related,
     `<p style="margin:0;">${esc(TRUST_LINE)}</p>`,
