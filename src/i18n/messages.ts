@@ -135,7 +135,6 @@ const en = {
   "cart.spendDiscount": "Claimed discount",
   "cart.shippingNote": "Free shipping · arrives in 12-18 business days · taxes calculated at checkout",
   "cart.shippingNoteQuick": "Free shipping · in stock, ships in 1 to 2 business days · taxes calculated at checkout",
-  "cart.afterpay": "Or pay in 4 interest-free payments with Afterpay.",
   "cart.checkout": "Checkout",
 
   // --- product cards ------------------------------------------------------
@@ -386,8 +385,6 @@ const en = {
   "checkout.step2": "Continue to our secure checkout to enter your contact details and shipping address.",
   "checkout.step3":
     "Pay by credit card, Apple Pay, or Google Pay, taxes are calculated there from your address.",
-  "checkout.step4":
-    "Want to spread it out? Choose Afterpay at the payment step to split your total into 4 interest-free payments.",
   "checkout.pci": "Payments are processed on our encrypted, PCI-compliant checkout.",
   "checkout.continue": "Continue to Secure Checkout",
   "checkout.orderSummary": "Order Summary",
@@ -891,7 +888,6 @@ const fr: Record<keyof typeof en, string> = {
   "cart.spendDiscount": "Rabais réclamé",
   "cart.shippingNote": "Livraison gratuite · arrive en 12 à 18 jours ouvrables · taxes calculées à la caisse",
   "cart.shippingNoteQuick": "Livraison gratuite · en stock, expédié en 1 à 2 jours ouvrables · taxes calculées à la caisse",
-  "cart.afterpay": "Ou payez en 4 versements sans intérêts avec Afterpay.",
   "cart.checkout": "Passer à la caisse",
 
   // --- product cards ------------------------------------------------------
@@ -1142,8 +1138,6 @@ const fr: Record<keyof typeof en, string> = {
   "checkout.step2": "Passez à notre caisse sécurisée pour entrer vos coordonnées et votre adresse de livraison.",
   "checkout.step3":
     "Payez par carte de crédit, Apple Pay ou Google Pay; les taxes y sont calculées selon votre adresse.",
-  "checkout.step4":
-    "Vous voulez étaler le paiement? Choisissez Afterpay à l'étape du paiement pour diviser le total en 4 versements sans intérêts.",
   "checkout.pci": "Les paiements sont traités sur notre caisse chiffrée et conforme à la norme PCI.",
   "checkout.continue": "Passer à la caisse sécurisée",
   "checkout.orderSummary": "Récapitulatif de la commande",
