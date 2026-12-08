@@ -74,6 +74,8 @@ import {
   formatAverage,
   formatReviewDate,
   isValidReview,
+  leadDescription,
+  ratingForSnippet,
   reviewJsonLd,
   reviewsFor,
   type ProductReview,
@@ -375,16 +377,21 @@ function renderHead(h: Head, locale: Locale): string {
 
 // Mirrors ProductPage.tsx: title/description fallback, Product JSON-LD with
 // brand Forgali, first-variant price + SKU, the shared shipping/returns terms
-// (merchantPolicy.ts), and aggregateRating/review ONLY from the reviews
-// Forgali collected itself (src/data/reviews.ts). A product with none gets no
-// rating markup at all, and the Plank & Beam reviews shown on the page are
-// never marked up (src/lib/reviews.ts explains why).
+// (merchantPolicy.ts), and the aggregateRating the page shows (reviewJsonLd in
+// src/lib/reviews.ts, which also holds the switch that takes the Plank & Beam
+// ratings back out). A product with no reviews gets no rating markup at all.
 function productHead(handle: string, m: ProductMeta): Head {
-  const description =
+  const baseDescription =
     m.sd ||
     (m.d
       ? m.d.slice(0, 160)
       : `${m.t}: solid wood furniture with free shipping from Forgali.`);
+  // Led by the rating when the product has enough reviews (ProductPage.tsx
+  // builds the same string).
+  const snippetRating = ratingForSnippet(handle);
+  const description = snippetRating
+    ? leadDescription(interpolate(EN_MESSAGES["reviews.metaLead"], snippetRating), baseDescription)
+    : baseDescription;
   const jsonLd: Record<string, unknown> = {
     "@context": "https://schema.org/",
     "@type": "Product",
@@ -409,7 +416,7 @@ function productHead(handle: string, m: ProductMeta): Head {
           },
         }
       : {}),
-    ...reviewJsonLd(reviewsFor(handle)),
+    ...reviewJsonLd(handle),
   };
   return {
     title: m.st || `${m.t} | Forgali`,
@@ -725,11 +732,11 @@ function productBody(handle: string, m: ProductMeta): string | null {
                 .filter(Boolean)
                 .map((p) => `<p style="margin:0 0 8px;line-height:1.6;">${esc(p)}</p>`)
                 .join("") +
-              (r.source === "plankandbeam" ? `<p style="margin:0 0 8px;font-size:0.8rem;">${esc(EN["reviews.sourcePb"])}</p>` : "") +
               (r.incentivized ? `<p style="margin:0 0 8px;font-size:0.8rem;">${esc(EN["reviews.incentivized"])}</p>` : "") +
               (r.reply
                 ? `<p style="margin:0 0 4px;font-weight:600;font-size:0.875rem;">${esc(EN["reviews.replyFrom"])}</p><p style="margin:0 0 8px;line-height:1.6;">${esc(r.reply.body)}</p>`
                 : "") +
+              (r.source === "plankandbeam" ? `<p style="margin:0 0 8px;font-size:0.7rem;color:#8a8a8a;">${esc(EN["reviews.sourcePb"])}</p>` : "") +
               `</article>`
           )
           .join("")

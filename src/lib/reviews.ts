@@ -31,10 +31,13 @@ import { SYNDICATED_REVIEW_INDEX } from "../data/syndicatedReviewIndex";
 //   the page), src/data/syndicated-review-heads.json (the first few, for the
 //   server-rendered HTML) and src/data/syndicatedReviewIndex.ts (star counts).
 //   Each one is labelled as posted on plankandbeam.com.
-//   They are deliberately LEFT OUT of the Product structured data: Google's
-//   review snippet rules say not to mark up reviews or ratings gathered from
-//   other websites, and breaking that rule can cost the whole site its rich
-//   results. Only reviews Forgali collected itself feed aggregateRating.
+//   Structured data: their ratings ARE counted in the Product aggregateRating
+//   (owner's decision, 2026-12-08, made knowing the risk). Google's review
+//   snippet rules say "Don't aggregate reviews or ratings from other
+//   websites"; if Google acts on that, the site can lose its rich results
+//   until this is undone. To undo it, set SYNDICATED_IN_SCHEMA to false below:
+//   the markup then goes back to Forgali's own reviews only. The individual
+//   `review` items in the markup are always Forgali's own.
 
 export interface ProductReview {
   /** Stable id, unique within the product (used as the React key and anchor). */
@@ -136,13 +139,18 @@ export const formatAverage = (average: number): string => average.toFixed(1);
 // counts every one of them.
 const JSONLD_REVIEW_LIMIT = 10;
 
-/** `aggregateRating` + `review` for the Product JSON-LD. Pass Forgali's own
- *  reviews only (reviewsFor), never the Plank & Beam ones. Empty object when
- *  the product has none, so nothing is ever claimed for it. */
-export function reviewJsonLd(all: ProductReview[]): Record<string, unknown> {
-  const reviews = all.filter((r) => !r.source);
-  if (!reviews.length) return {};
-  const s = summarize(reviews);
+/** Count the Plank & Beam ratings in aggregateRating. See the note at the top
+ *  of this file before changing it; `false` is the cautious setting. */
+export const SYNDICATED_IN_SCHEMA = true;
+
+/** `aggregateRating` + `review` for a product's JSON-LD. The rating is the one
+ *  the page shows (displaySummary) when SYNDICATED_IN_SCHEMA is on, else
+ *  Forgali's own reviews only. `review` items are always Forgali's own. Empty
+ *  object when there is nothing to rate, so nothing is ever claimed. */
+export function reviewJsonLd(handle: string): Record<string, unknown> {
+  const reviews = reviewsFor(handle).filter((r) => !r.source);
+  const s = SYNDICATED_IN_SCHEMA ? displaySummary(handle) : summarize(reviews);
+  if (!s.count) return {};
   return {
     aggregateRating: {
       "@type": "AggregateRating",
@@ -151,19 +159,23 @@ export function reviewJsonLd(all: ProductReview[]): Record<string, unknown> {
       bestRating: "5",
       worstRating: "1",
     },
-    review: reviews.slice(0, JSONLD_REVIEW_LIMIT).map((r) => ({
-      "@type": "Review",
-      author: { "@type": "Person", name: r.author },
-      datePublished: r.date,
-      ...(r.title ? { name: r.title } : {}),
-      reviewBody: r.body,
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: String(r.rating),
-        bestRating: "5",
-        worstRating: "1",
-      },
-    })),
+    ...(reviews.length
+      ? {
+          review: reviews.slice(0, JSONLD_REVIEW_LIMIT).map((r) => ({
+            "@type": "Review",
+            author: { "@type": "Person", name: r.author },
+            datePublished: r.date,
+            ...(r.title ? { name: r.title } : {}),
+            reviewBody: r.body,
+            reviewRating: {
+              "@type": "Rating",
+              ratingValue: String(r.rating),
+              bestRating: "5",
+              worstRating: "1",
+            },
+          })),
+        }
+      : {}),
   };
 }
 
@@ -177,4 +189,33 @@ export function formatReviewDate(iso: string, locale: "en" | "fr"): string {
     day: "numeric",
     timeZone: "UTC",
   });
+}
+
+// Rating line for a product's meta description (the grey text under a search
+// result). Plain text, not structured data, so it may count the Plank & Beam
+// reviews: it states what the page itself shows. Only used when there are
+// enough reviews for the number to mean something and the average is good;
+// otherwise the description stays as authored.
+const SNIPPET_MIN_REVIEWS = 5;
+const SNIPPET_MIN_AVERAGE = 4;
+const META_DESCRIPTION_MAX = 160;
+
+export function ratingForSnippet(handle: string): { average: string; count: number } | null {
+  const s = displaySummary(handle);
+  if (s.count < SNIPPET_MIN_REVIEWS || s.average < SNIPPET_MIN_AVERAGE) return null;
+  return { average: formatAverage(s.average), count: s.count };
+}
+
+/** `lead` first, then as much of `description` as fits in a meta description,
+ *  cut at a sentence end when one is near, else at a word. */
+export function leadDescription(lead: string, description: string): string {
+  const room = META_DESCRIPTION_MAX - lead.length - 1;
+  const text = description.trim();
+  if (!text || room < 30) return lead;
+  if (text.length <= room) return `${lead} ${text}`;
+  const cut = text.slice(0, room);
+  const sentence = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf("! "), cut.lastIndexOf("? "));
+  if (sentence > room * 0.5) return `${lead} ${cut.slice(0, sentence + 1)}`;
+  const word = cut.lastIndexOf(" ");
+  return `${lead} ${(word > 0 ? cut.slice(0, word) : cut).replace(/[,;:\s]+$/, "")}…`;
 }

@@ -21,7 +21,13 @@ import { OFFER_TERMS_JSONLD } from "@/lib/merchantPolicy";
 import { guidesForProduct } from "@/lib/guides";
 import { ssrBodyFor } from "@/lib/ssrSnapshot";
 import { ProductReviews, Stars } from "@/components/ProductReviews";
-import { displaySummary, formatAverage, reviewJsonLd, reviewsFor } from "@/lib/reviews";
+import {
+  displaySummary,
+  formatAverage,
+  leadDescription,
+  ratingForSnippet,
+  reviewJsonLd,
+} from "@/lib/reviews";
 
 const MAX_QUANTITY = 10;
 
@@ -444,14 +450,12 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
 
   const isMattress = product.category === "mattresses";
 
-  // Reviews Forgali collected itself (src/data/reviews.ts): the only ones
-  // that go in the structured data. The summary under the title also counts
-  // the Plank & Beam reviews shown in <ProductReviews> (src/lib/reviews.ts).
-  const reviews = useMemo(() => reviewsFor(product.handle), [product.handle]);
+  // The rating under the title: Forgali's own reviews plus the Plank & Beam
+  // ones shown in <ProductReviews> (src/lib/reviews.ts).
   const reviewSummary = useMemo(() => displaySummary(product.handle), [product.handle]);
 
-  // Product JSON-LD for rich results. aggregateRating/review are added only
-  // when the product has reviews of Forgali's own.
+  // Product JSON-LD for rich results. aggregateRating comes from
+  // reviewJsonLd (src/lib/reviews.ts), only when the product has reviews.
   // Shipping and return terms come from merchantPolicy.ts, the same object
   // middleware.ts injects pre-hydration.
   const productJsonLd = {
@@ -475,19 +479,26 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
         : "https://schema.org/OutOfStock",
       ...OFFER_TERMS_JSONLD,
     },
-    ...reviewJsonLd(reviews),
+    ...reviewJsonLd(product.handle),
   };
+
+  // Meta description, led by the rating when the product has enough reviews
+  // (same rule and wording as middleware.ts productHead).
+  const baseDescription =
+    product.seoDescription ||
+    (product.description
+      ? product.description.slice(0, 160)
+      : t("pdp.seoDescriptionFallback", { name: product.name }));
+  const snippetRating = ratingForSnippet(product.handle);
+  const seoDescription = snippetRating
+    ? leadDescription(t("reviews.metaLead", snippetRating), baseDescription)
+    : baseDescription;
 
   return (
     <div className="min-h-screen bg-background">
       <Seo
         title={product.seoTitle || `${product.name} | Forgali`}
-        description={
-          product.seoDescription ||
-          (product.description
-            ? product.description.slice(0, 160)
-            : t("pdp.seoDescriptionFallback", { name: product.name }))
-        }
+        description={seoDescription}
         path={`/product/${product.handle}`}
         image={product.image}
         type="product"
