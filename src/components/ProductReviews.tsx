@@ -274,13 +274,6 @@ export const ProductReviews = ({ handle, productName }: Props) => {
                         <p className="text-sm mt-1 leading-relaxed whitespace-pre-line">{r.reply.body}</p>
                       </div>
                     )}
-                    {/* Where the review was first posted: kept on every
-                        imported review, as the quiet last line. */}
-                    {r.source === "plankandbeam" && (
-                      <p className="text-[11px] leading-tight text-muted-foreground/70 mt-2">
-                        {t("reviews.sourcePb")}
-                      </p>
-                    )}
                   </li>
                 ))}
               </ul>
