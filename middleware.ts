@@ -35,7 +35,6 @@ import { cdnImage, cdnSrcSet } from "./src/lib/imageProxy";
 import { faqPageJsonLd, getBedSeo } from "./src/lib/categorySeo";
 import { categorySubcategories } from "./src/lib/subcategories";
 import { SITE_FAQS } from "./src/lib/siteFaqs";
-import { SALE_CODE, SALE_CODE_END, saleCodeActive } from "./src/lib/saleCode";
 import { OFFER_TERMS_JSONLD } from "./src/lib/merchantPolicy";
 import { findSizeSiblings, sizeLabel } from "./src/lib/sizeSiblings";
 import {
@@ -68,6 +67,16 @@ import {
   type StaticPagePath,
 } from "./src/lib/staticPageSeo";
 import { EN_MESSAGES, interpolate } from "./src/i18n/messages";
+import syndicatedReviewHeads from "./src/data/syndicated-review-heads.json";
+import {
+  displaySummary,
+  formatAverage,
+  formatReviewDate,
+  isValidReview,
+  reviewJsonLd,
+  reviewsFor,
+  type ProductReview,
+} from "./src/lib/reviews";
 import {
   HERO_DESKTOP,
   HERO_DESKTOP_MEDIA,
@@ -365,8 +374,10 @@ function renderHead(h: Head, locale: Locale): string {
 
 // Mirrors ProductPage.tsx: title/description fallback, Product JSON-LD with
 // brand Forgali, first-variant price + SKU, the shared shipping/returns terms
-// (merchantPolicy.ts), NO review/rating data (owner rule — the visible review
-// counts are generated and must never reach structured data).
+// (merchantPolicy.ts), and aggregateRating/review ONLY from the reviews
+// Forgali collected itself (src/data/reviews.ts). A product with none gets no
+// rating markup at all, and the Plank & Beam reviews shown on the page are
+// never marked up (src/lib/reviews.ts explains why).
 function productHead(handle: string, m: ProductMeta): Head {
   const description =
     m.sd ||
@@ -397,6 +408,7 @@ function productHead(handle: string, m: ProductMeta): Head {
           },
         }
       : {}),
+    ...reviewJsonLd(reviewsFor(handle)),
   };
   return {
     title: m.st || `${m.t} | Forgali`,
@@ -674,16 +686,65 @@ function productBody(handle: string, m: ProductMeta): string | null {
         )
         .join("")}</ul>`
     : "";
+  // Customer reviews (ProductReviews.tsx), so crawlers that never run the
+  // JavaScript still read them: Forgali's own in full, then the first few of
+  // the Plank & Beam reviews the hydrated page loads, each labelled with its
+  // source. The counts are the page's own (displaySummary).
+  const heads = (syndicatedReviewHeads as unknown as Record<string, unknown>)[handle];
+  const syndicated: ProductReview[] =
+    hasOwn(syndicatedReviewHeads, handle) && Array.isArray(heads) ? heads.filter(isValidReview) : [];
+  const reviewList = [...reviewsFor(handle), ...syndicated];
+  const reviewSummary = displaySummary(handle);
+  const reviewCount = reviewList.length ? reviewSummary.count : 0;
+  const ratingLine = reviewCount
+    ? `<p style="margin:0 0 8px;"><a href="#reviews" style="text-decoration:underline;">${esc(
+        interpolate(EN[reviewCount === 1 ? "reviews.summaryOne" : "reviews.summaryMany"], {
+          average: formatAverage(reviewSummary.average),
+          count: reviewCount,
+        })
+      )}</a></p>`
+    : "";
+  const reviewsHtml =
+    `<h2 id="reviews" ${H2}>${esc(EN["reviews.heading"])}</h2>` +
+    (reviewList.length
+      ? `<p style="margin:0 0 12px;">${esc(formatAverage(reviewSummary.average))} ${esc(EN["reviews.outOf5"])}. ${esc(
+          reviewCount === 1
+            ? EN["reviews.basedOnOne"]
+            : interpolate(EN["reviews.basedOnMany"], { count: reviewCount })
+        )}.${syndicated.length ? ` ${esc(EN["reviews.includesPb"])}` : ""}</p>` +
+        reviewList
+          .map(
+            (r) =>
+              `<article style="padding:12px 0;border-bottom:1px solid #e5e7eb;">` +
+              `<p style="margin:0 0 4px;font-weight:600;">${esc(interpolate(EN["reviews.ratingLabel"], { rating: r.rating }))}${r.title ? `: ${esc(r.title)}` : ""}</p>` +
+              `<p style="margin:0 0 8px;font-size:0.875rem;">${esc(r.author)}${r.location ? `, ${esc(r.location)}` : ""} · <time datetime="${esc(r.date)}">${esc(formatReviewDate(r.date, "en"))}</time>${r.verified ? ` · ${esc(EN["reviews.verified"])}` : ""}</p>` +
+              (r.purchased ? `<p style="margin:0 0 8px;font-size:0.875rem;">${esc(EN["reviews.purchased"])} ${esc(r.purchased)}</p>` : "") +
+              r.body
+                .split("\n")
+                .filter(Boolean)
+                .map((p) => `<p style="margin:0 0 8px;line-height:1.6;">${esc(p)}</p>`)
+                .join("") +
+              (r.source === "plankandbeam" ? `<p style="margin:0 0 8px;font-size:0.8rem;">${esc(EN["reviews.sourcePb"])}</p>` : "") +
+              (r.incentivized ? `<p style="margin:0 0 8px;font-size:0.8rem;">${esc(EN["reviews.incentivized"])}</p>` : "") +
+              (r.reply
+                ? `<p style="margin:0 0 4px;font-weight:600;font-size:0.875rem;">${esc(EN["reviews.replyFrom"])}</p><p style="margin:0 0 8px;line-height:1.6;">${esc(r.reply.body)}</p>`
+                : "") +
+              `</article>`
+          )
+          .join("")
+      : `<p style="margin:0 0 12px;line-height:1.6;">${esc(EN["reviews.empty"])}</p>`);
   return [
     `<div style="max-width:800px;margin:0 auto;padding:32px 16px;font-family:system-ui,sans-serif;">`,
     `<p style="margin:0 0 16px;"><a href="/" style="text-decoration:underline;">${esc(EN["pdp.home"])}</a>${crumb}</p>`,
     `<h1 style="font-size:1.75rem;font-weight:700;margin:0 0 8px;">${esc(m.t)}</h1>`,
+    ratingLine,
     price,
     stock,
     sizes,
     img,
     desc,
     details,
+    reviewsHtml,
     guideLinks,
     related,
     `<p style="margin:0;">${esc(TRUST_LINE)}</p>`,
@@ -1078,20 +1139,10 @@ function homeBody(): string {
     .map((l) => `<a href="${esc(l.href)}" style="color:#1f2937;text-decoration:none;margin:0 14px;">${esc(l.label)}</a>`)
     .join("");
 
-  // Sale-code pill, same sizes as SaleCountdown.tsx (bar 70px on phones, 78px
-  // from sm, one 48px row from xl). The time is from when this HTML was built
-  // (cached up to an hour); React's live countdown replaces it. Empty once the
-  // code has ended.
-  const codeLeft = Math.floor((SALE_CODE_END - Date.now()) / 1000);
-  const two = (n: number) => String(n).padStart(2, "0");
-  const codePill = saleCodeActive()
-    ? `<span class="fg-pill"><span>${esc(EN["common.saleCodeBefore"])} <b>${esc(SALE_CODE)}</b>${esc(EN["common.saleCodeAfter"])}</span><b>${Math.floor(codeLeft / 86400)}d ${two(Math.floor((codeLeft % 86400) / 3600))}h ${two(Math.floor((codeLeft % 3600) / 60))}m ${two(codeLeft % 60)}s</b></span>`
-    : "";
-
   return [
     // 600px tall on phones, 700px from md up — Hero.tsx's h-[600px] md:h-[700px].
-    `<style>.fg-hero{height:600px}.fg-hero-text{left:32px}.fg-bar{height:40px;font-size:14px}.fg-bar-ret{display:none}.fg-logo{height:73px}.fg-nav{display:none}.fg-h1{font-size:1.875rem}.fg-lead{font-size:1rem}@media (min-width:768px){.fg-h1{font-size:2.25rem}.fg-lead{font-size:1.125rem}.fg-hero{height:700px}.fg-hero-text{left:64px}.fg-bar{height:44px;font-size:16px}.fg-bar-ret{display:inline}.fg-logo{height:84px}.fg-nav{display:flex}}.fg-bar.fg-code{height:70px;flex-direction:column;gap:6px 16px}.fg-pill{display:inline-flex;gap:6px;border-radius:9999px;border:1px solid hsl(42 72% 68%);background:hsl(152 38% 15%);padding:4px 12px;font-size:12px;line-height:16px}.fg-pill b{color:hsl(42 72% 68%)}@media (min-width:640px){.fg-bar.fg-code{height:78px;font-size:16px}.fg-pill{font-size:14px;line-height:20px}}@media (min-width:1280px){.fg-bar.fg-code{height:48px;flex-direction:row}}</style>`,
-    `<div class="fg-bar${codePill ? " fg-code" : ""}" style="display:flex;align-items:center;justify-content:center;background:hsl(354 64% 36%);border-bottom:2px solid hsl(42 72% 68%);box-sizing:border-box;color:#fff;font-family:Manrope,system-ui,sans-serif;font-weight:600;white-space:nowrap;"><span>${esc(EN["common.holidaySale"])}<span class="fg-bar-ret"> · ${esc(EN["common.freeShipping"])} · ${esc(EN["common.returns30"])}</span></span>${codePill}</div>`,
+    `<style>.fg-hero{height:600px}.fg-hero-text{left:32px}.fg-bar{height:40px;font-size:14px}.fg-bar-ret{display:none}.fg-logo{height:73px}.fg-nav{display:none}.fg-h1{font-size:1.875rem}.fg-lead{font-size:1rem}@media (min-width:768px){.fg-h1{font-size:2.25rem}.fg-lead{font-size:1.125rem}.fg-hero{height:700px}.fg-hero-text{left:64px}.fg-bar{height:44px;font-size:16px}.fg-bar-ret{display:inline}.fg-logo{height:84px}.fg-nav{display:flex}}</style>`,
+    `<div class="fg-bar" style="display:flex;align-items:center;justify-content:center;background:hsl(354 64% 36%);border-bottom:2px solid hsl(42 72% 68%);box-sizing:border-box;color:#fff;font-family:Manrope,system-ui,sans-serif;font-weight:600;white-space:nowrap;">${esc(EN["common.holidaySale"])}<span class="fg-bar-ret"> · ${esc(EN["common.freeShipping"])} · ${esc(EN["common.returns30"])}</span></div>`,
     `<div class="fg-logo" style="display:flex;align-items:center;justify-content:center;background:#fff;"><a href="/"><img src="/forgali-logo-dark.png" alt="Forgali" width="140" height="28" style="display:block;height:28px;width:auto;"/></a></div>`,
     `<div class="fg-nav" style="height:41px;align-items:center;justify-content:center;background:#fff;font:14px Manrope,system-ui,sans-serif;">${nav}</div>`,
     `<div class="fg-hero" style="position:relative;width:100%;overflow:hidden;background:#3b3b3b;">`,
