@@ -3,7 +3,8 @@ import { useLocale } from "@/i18n/LocaleContext";
 import { Button } from "@/components/ui/button";
 import { Snowfall } from "@/components/Snowfall";
 
-// Holiday 2026: the band carries the in-stock / before-Christmas message with
+// Holiday 2026: the band carries the in-stock message (no arrival-date
+// promise: the "Here before Christmas" headline came off on Dec 8) with
 // the risk-reversal (free shipping, 5-year warranty). No prices, no lead times
 // and no counts in this copy by Daniel's rule. The earlier "every dining piece
 // is on sale" claim was true for only 55 of 86 dining products by Nov 16, so
