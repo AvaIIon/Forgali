@@ -548,6 +548,405 @@ export const GUIDES: Guide[] = [
     ],
     related: ["dining-tables", "coffee-tables", "sideboards", "mid-century-modern"],
   },
+  {
+    slug: "tv-stand-size",
+    title: "What Size TV Stand Do You Need? 55, 65 and 75 Inch TVs | Forgali",
+    description: "How wide and how tall a TV stand should be for a 55, 65 or 75 inch TV: real TV widths, the height that puts the screen at eye level, depth for a soundbar, and when to wall-mount above the stand.",
+    h1: "What Size TV Stand Do You Need?",
+    lead: "A TV stand should be at least as wide as the TV and should put the middle of the screen near eye level when you sit down. Here are the widths and heights that work for each screen size.",
+    updated: "2026-12-08",
+    sections: [
+      {
+        h2: "How wide is a 55, 65 or 75 inch TV?",
+        paragraphs: [
+          "Screen size is measured corner to corner, so a TV is always narrower than its name. These are the approximate widths of today's widescreen TVs.",
+        ],
+        bullets: [
+          "43-inch TV: about 38 inches wide.",
+          "50-inch TV: about 44 inches wide.",
+          "55-inch TV: about 48 inches wide.",
+          "65-inch TV: about 57 inches wide.",
+          "75-inch TV: about 66 inches wide.",
+          "85-inch TV: about 74 inches wide.",
+        ],
+      },
+      {
+        h2: "How wide should a TV stand be?",
+        paragraphs: [
+          "At least as wide as the TV, and a few inches wider on each side if the wall allows. A stand that is wider than the screen looks balanced and keeps the corners of the TV from being bumped in a walkway. If your TV sits on two feet near its ends, measure the distance between the feet as well, because both have to land on the top.",
+          "The Plank & Beam TV stands are all 59 inches wide. That takes a 65-inch TV with about an inch to spare on each side, a 55-inch TV with about five inches on each side, and anything smaller with room for speakers or a plant. A 75-inch TV is about 66 inches wide and would hang over the ends, so mount it on the wall and use the stand underneath for storage.",
+        ],
+        links: [{ label: "Solid wood TV stands", href: "/category/living?subcategory=tv-stands" }],
+      },
+      {
+        h2: "How tall should a TV stand be?",
+        paragraphs: [
+          "The middle of the screen should sit near your eye level when you are seated, which on most sofas is about 40 to 42 inches from the floor. A 65-inch TV is about 32 inches tall and a 55-inch TV about 27, so on its own feet the middle of the screen ends up roughly 16 to 19 inches above the top of the stand.",
+          "On a 19-inch stand that puts the middle of the screen at about 35 to 38 inches, which suits a large TV and a low, deep sofa. On a 25-inch stand it sits at about 41 to 44 inches, which suits a 55-inch TV, a higher seat or a room where people also watch from the kitchen. The Contour and Mid-Century Modern TV stands are 19 inches high and the Modern TV stand is 25 inches high.",
+        ],
+        links: [
+          { label: "Modern TV stand, 25 inches high", href: "/product/modern-tv-stand" },
+          { label: "Contour TV stand, 19 inches high", href: "/product/contour-tv-stand" },
+        ],
+      },
+      {
+        h2: "Depth, shelves and cables",
+        paragraphs: [
+          "All three stands are 16 inches deep, which is enough for the feet of most TVs up to 65 inches with a soundbar in front. Check the depth of the feet in your TV's manual before you order. The open middle shelf takes a soundbar, a game console or a record player, the shelves behind the two doors adjust to three heights, and cord cutouts in the back keep the cables out of sight.",
+        ],
+      },
+      {
+        h2: "Can you use a sideboard as a TV stand?",
+        paragraphs: [
+          "Yes. A 59-inch sideboard is the same width and depth as the TV stands and has cord cutouts in the back. The difference is height: the sideboards are 30 to 34 inches high, so the screen sits about a foot higher. That works in a bedroom, where you watch from a bed, and in a room where the TV is seen from bar stools or from across an open kitchen. For a sofa a few feet away, the lower TV stands are more comfortable.",
+        ],
+        links: [{ label: "Sideboards", href: "/category/living?subcategory=sideboards" }],
+      },
+      {
+        h2: "How far should the sofa be from the TV?",
+        paragraphs: [
+          "A common guide is 1.2 to 1.6 times the screen size. That is about 5.5 to 7.5 feet for a 55-inch TV, 6.5 to 8.5 feet for a 65-inch TV and 7.5 to 10 feet for a 75-inch TV. If the room puts the sofa closer than that, go down a screen size before you go down a stand size.",
+        ],
+        links: [{ label: "Coffee table size guide", href: "/guides/coffee-table-size" }],
+      },
+    ],
+    faqs: [
+      { q: "What size TV stand do I need for a 65 inch TV?", a: "A 65-inch TV is about 57 inches wide, so the stand should be at least 57 inches wide. A 59-inch stand fits it with about an inch to spare on each side." },
+      { q: "What size TV stand do I need for a 55 inch TV?", a: "A 55-inch TV is about 48 inches wide. A stand 48 inches or wider works, and a 59-inch stand leaves about five inches on each side." },
+      { q: "What size TV stand do I need for a 75 inch TV?", a: "A 75-inch TV is about 66 inches wide, so it needs a stand at least that wide or a wall mount. Over a 59-inch stand, mount the TV on the wall and use the stand below it for storage." },
+      { q: "Should a TV stand be wider than the TV?", a: "Yes, if the wall allows. At least as wide as the TV is the minimum, and a few inches wider on each side looks balanced and protects the screen." },
+      { q: "How high should a TV stand be?", a: "High enough to put the middle of the screen near seated eye level, about 40 to 42 inches from the floor. For most TVs that means a stand 19 to 25 inches high." },
+    ],
+    related: ["tv-stands", "sideboards", "coffee-tables"],
+  },
+  {
+    slug: "sideboard-vs-buffet-vs-credenza",
+    title: "Sideboard vs Buffet vs Credenza: What Is the Difference? | Forgali",
+    description: "Sideboard, buffet and credenza are three names for a long, low storage cabinet. What each name traditionally means, how they differ from a hutch or a console, and the height, depth and width to buy.",
+    h1: "Sideboard vs Buffet vs Credenza",
+    lead: "They are three names for the same idea: a long, low cabinet with doors. The names come from where the piece traditionally stood, and today most stores use them interchangeably. Size matters more than the label.",
+    updated: "2026-12-08",
+    sections: [
+      {
+        h2: "What is the difference between a sideboard, a buffet and a credenza?",
+        paragraphs: [
+          "A sideboard is a long cabinet with doors and a flat top, traditionally placed against the dining room wall to store dishes and linens. A buffet is a sideboard that is used for serving food, and the name usually stays in the dining room. A credenza is traditionally lower and sleeker, often with sliding or slatted doors and short legs, and is as much at home in a living room or an office as in a dining room.",
+          "In practice the same piece gets all three names depending on the room it is in. If it stores dishes and you serve from it, call it a buffet. If it holds records under a turntable, call it a credenza. Choose by height, depth and width, not by the name on the page.",
+        ],
+        links: [{ label: "Solid wood sideboards and buffets", href: "/category/living?subcategory=sideboards" }],
+      },
+      {
+        h2: "Sideboard vs hutch, console table, TV stand and dresser",
+        paragraphs: [
+          "The pieces that get confused with a sideboard differ in one clear way each.",
+        ],
+        bullets: [
+          "Hutch: a sideboard with a second cabinet or open shelves standing on top.",
+          "Console table: shallower, usually 12 to 14 inches deep, and open underneath or with a single shelf.",
+          "TV stand: the same width and depth but lower, about 19 to 25 inches high, so the screen sits at eye level.",
+          "Dresser: drawers in place of doors, and usually deeper. It belongs in a bedroom.",
+        ],
+        links: [
+          { label: "Console tables with storage", href: "/category/living?subcategory=console-tables-with-storage" },
+          { label: "TV stands", href: "/category/living?subcategory=tv-stands" },
+        ],
+      },
+      {
+        h2: "Standard sideboard dimensions",
+        paragraphs: [
+          "Most sideboards are 30 to 36 inches high, 16 to 20 inches deep and 48 to 72 inches wide. A top at or just above dining table height, which is 30 inches, is comfortable to serve from while standing.",
+          "The Plank & Beam sideboards are 59 inches wide, 16 inches deep and 30 inches high. The Modern 3-door sideboard is taller at 34 inches, and the Mid-Century Modern 2-door sideboard also comes in a 49-inch width for a shorter wall.",
+        ],
+      },
+      {
+        h2: "How to size a sideboard for your dining room",
+        paragraphs: [
+          "Measure the wall, then measure from the wall to the edge of the dining table. You need about 36 inches between the front of the sideboard and the table so a chair can be pulled out with the doors still able to open. A 16-inch-deep sideboard is the easiest depth to fit in a narrow dining room for that reason.",
+          "For width, leave at least a few inches of wall showing at each end. A 59-inch sideboard sits well beside a 72 to 94 inch table, and the 49-inch width suits a kitchen table or a condo dining area.",
+        ],
+        links: [{ label: "Dining table size guide", href: "/guides/dining-table-size" }],
+      },
+      {
+        h2: "Two doors or three?",
+        paragraphs: [
+          "The two-door sideboards have an open shelf in the middle for a lamp, a speaker or a coffee machine, with closed storage on each side. The three-door sideboards are closed all the way across, which hides more and looks calmer. Behind every door the shelf adjusts to three heights.",
+          "The Modern sideboards have soft-close doors. The Contour and Mid-Century Modern sideboards have slatted doors that push to open, and the Mid-Century Modern ones stand on tapered legs.",
+        ],
+        links: [{ label: "Finishes compared", href: "/guides/plank-and-beam-finishes" }],
+      },
+    ],
+    faqs: [
+      { q: "Is a sideboard the same as a buffet?", a: "Yes, for practical purposes. A buffet is a sideboard used in a dining room for serving food. The furniture is the same." },
+      { q: "What is a credenza?", a: "A long, low storage cabinet with doors, traditionally a little lower and sleeker than a sideboard, used in living rooms and offices as well as dining rooms." },
+      { q: "How tall should a sideboard be?", a: "30 to 36 inches. At or just above the height of the dining table, which is 30 inches, is comfortable for serving." },
+      { q: "How deep is a sideboard?", a: "Usually 16 to 20 inches. The Plank & Beam sideboards are 16 inches deep, which suits narrow dining rooms and hallways." },
+      { q: "Can a sideboard be used as a TV stand?", a: "Yes. A 59-inch sideboard holds a TV up to 65 inches and has cord cutouts in the back. It is 30 to 34 inches high, so the screen sits higher than on a TV stand." },
+    ],
+    related: ["sideboards", "tv-stands", "dining-tables", "console-tables-with-storage"],
+  },
+  {
+    slug: "entryway-bench-size",
+    title: "Entryway Bench Size Guide: Height, Depth and Length | Forgali",
+    description: "How high, how deep and how long an entryway bench should be, how much hallway to leave in front of it, where the boots go, and how to size a bench for the end of a bed.",
+    h1: "What Size Entryway Bench Do You Need?",
+    lead: "An entryway bench should be chair height, shallow enough to walk past and long enough for the people who use the door at the same time. These are the measurements that matter.",
+    updated: "2026-12-08",
+    sections: [
+      {
+        h2: "Standard entryway bench dimensions",
+        paragraphs: [
+          "A comfortable bench seat is 17 to 19 inches high, the same as a dining chair, so you can sit and stand without effort while pulling on boots. Depth runs 14 to 17 inches, and lengths run from about 36 to 60 inches.",
+          "The Mid-Century Modern entryway bench is 17.5 inches high and 16.5 inches deep, in 41.25 and 56.25 inch lengths. The frame is solid pine and birch and is rated to 275 pounds.",
+        ],
+        links: [{ label: "Entryway benches", href: "/category/living?subcategory=entryway" }],
+      },
+      {
+        h2: "How long should an entryway bench be?",
+        paragraphs: [
+          "Allow 20 to 24 inches of bench per adult. The 41-inch bench seats one adult with a bag beside them, or two people side by side. The 56-inch bench seats two adults who are both tying laces, or an adult and two children.",
+          "Measure the wall and leave a few inches clear at each end, and check that the door swings fully open without touching the bench.",
+        ],
+      },
+      {
+        h2: "How much hallway do you need?",
+        paragraphs: [
+          "Keep about 36 inches of clear floor in front of the bench so two people can pass and someone can walk by while another person is sitting. With a 16.5-inch bench that means a hallway about 52 inches wide or more.",
+          "In a narrower hall, use a slimmer bench. The solid wood dining benches are about 14 inches deep and 17.75 inches high, in lengths from 46 to 86 inches, and work just as well by the door.",
+        ],
+        links: [{ label: "Dining benches", href: "/category/dining?subcategory=dining-benches" }],
+      },
+      {
+        h2: "Where do the boots go?",
+        paragraphs: [
+          "The entryway bench is an open slatted bench on legs, with clear floor underneath for a boot tray or a row of shoes. In winter a tray under the bench keeps salt and meltwater off the floor. Wipe the bench itself when it gets wet.",
+          "For storage you can close a door on, put a console table with storage on the opposite wall. The Mid-Century Modern console with storage is 46.25 inches wide and only 12.75 inches deep, with pull-down cabinets for shoes and mail, and a top for keys.",
+        ],
+        links: [
+          { label: "Console tables with storage", href: "/category/living?subcategory=console-tables-with-storage" },
+          { label: "Console table sizing guide", href: "/guides/console-table-behind-sofa" },
+        ],
+      },
+      {
+        h2: "A bench for the end of the bed",
+        paragraphs: [
+          "The same bench works at the foot of a bed. Choose one a few inches narrower than the mattress and no higher than the top of it. A queen mattress is 60 inches wide, which suits the 56-inch bench, and a double is 54 inches wide, which suits the 41-inch bench.",
+        ],
+      },
+      {
+        h2: "Finishes",
+        paragraphs: [
+          "Both lengths come in Natural, White, Black, Pecan, Walnut, Teal and Clay, and the 56-inch bench also comes in Yellow. Every finish is low-VOC. The bench can also sit on a covered porch, out of direct rain and sun.",
+        ],
+        links: [{ label: "Mid-century modern furniture", href: "/category/living?subcategory=mid-century-modern" }],
+      },
+    ],
+    faqs: [
+      { q: "What is the standard height of an entryway bench?", a: "17 to 19 inches, the same as a dining chair seat. The Mid-Century Modern entryway bench is 17.5 inches high." },
+      { q: "How deep should an entryway bench be?", a: "14 to 17 inches. Deeper is more comfortable to sit on, shallower is easier to walk past. Leave about 36 inches of clear floor in front." },
+      { q: "How long should an entryway bench be?", a: "Allow 20 to 24 inches per adult. A 41-inch bench suits one or two people and a 56-inch bench seats two adults comfortably." },
+      { q: "How much weight does the entryway bench hold?", a: "The Mid-Century Modern entryway bench is rated to 275 pounds in both lengths." },
+      { q: "Can I use a dining bench in an entryway?", a: "Yes. The dining benches are about 14 inches deep, slimmer than the entryway bench, which helps in a narrow hallway." },
+    ],
+    related: ["entryway", "console-tables-with-storage", "dining-benches"],
+  },
+  {
+    slug: "side-table-height",
+    title: "How Tall Should a Side Table Be? End Table Height Guide | Forgali",
+    description: "The right side table height next to a sofa, an armchair or a bed, how wide and deep an end table should be, and how tall the lamp on it should stand.",
+    h1: "How Tall Should a Side Table Be?",
+    lead: "A side table should be level with the arm of the sofa or up to two inches below it. For most sofas that is 22 to 26 inches. Here is how to measure, and what changes beside a chair or a bed.",
+    updated: "2026-12-08",
+    sections: [
+      {
+        h2: "Side table height next to a sofa",
+        paragraphs: [
+          "Measure from the floor to the top of the sofa arm. The table top should be at that height or one to two inches lower, so you can put a cup down without lifting your elbow or reaching down. A table that stands higher than the arm looks awkward and is easy to knock.",
+          "Most sofa arms are 22 to 26 inches high, which is why 24 inches is the most common side table height.",
+        ],
+        links: [{ label: "Solid wood side tables", href: "/category/living?subcategory=side-tables" }],
+      },
+      {
+        h2: "Next to an armchair, a low sofa or a bed",
+        paragraphs: [
+          "Beside an armchair, use the same rule: level with the arm or just below. Beside a low or armless sofa there is no arm to match, so go a few inches above the seat cushion, which usually means a table 17 to 20 inches high.",
+          "Beside a bed, the table top should be level with the top of the mattress or up to two or three inches higher, so a glass or a phone is easy to reach lying down. With most beds that is 24 to 28 inches.",
+        ],
+        links: [{ label: "Nightstands", href: "/category/accessories?subcategory=nightstands" }],
+      },
+      {
+        h2: "Side table heights in the Plank & Beam range",
+        paragraphs: [
+          "Most of the range is 24 inches high, with a lower and a higher option.",
+        ],
+        bullets: [
+          "17.75 inches: the Verso round side table, 24 inches across, for a low sofa or a lounge chair.",
+          "24 inches: the Classic, Modern, Contour, Forma and Mid-Century Modern side tables, in a 25 by 14.75 inch rectangle or a 20.25 inch square.",
+          "25.5 inches: the Mid-Century Modern side table and the Mid-Century Modern side table with storage, for sofas with higher arms.",
+        ],
+        links: [{ label: "Mid-century modern side tables", href: "/category/living?subcategory=mid-century-modern" }],
+      },
+      {
+        h2: "How wide and deep should a side table be?",
+        paragraphs: [
+          "No deeper than the sofa, so the front of the table does not stick out past the front of the arm. The 25 by 14.75 inch rectangular tables fit a tight gap between a sofa and a wall. A 20.25 inch square gives a lamp and a drink their own space.",
+          "Where two sofas, or a sofa and a loveseat, meet in an L, a corner table fills the gap and serves both seats. The Modern square corner table is 32 by 32 inches and 24 inches high.",
+        ],
+      },
+      {
+        h2: "How tall should the lamp be?",
+        paragraphs: [
+          "Add the height of the table and the lamp together and aim for 58 to 64 inches from the floor to the top of the lamp. That puts the bottom of the shade near eye level when you are seated, so the bulb does not shine in your eyes. On a 24-inch table that means a lamp 34 to 40 inches tall counting the shade, or a shorter one on a taller table.",
+        ],
+        links: [{ label: "Coffee table size guide", href: "/guides/coffee-table-size" }],
+      },
+    ],
+    faqs: [
+      { q: "How tall should a side table be next to a couch?", a: "Level with the arm of the couch or up to two inches lower. Most couch arms are 22 to 26 inches high." },
+      { q: "Should a side table be higher or lower than the sofa arm?", a: "Level or slightly lower. A table higher than the arm is awkward to reach over and easy to knock." },
+      { q: "What is the standard end table height?", a: "22 to 26 inches, and most often 24 inches." },
+      { q: "What is the difference between a side table and an end table?", a: "None in practice. End table is the older name for a table at the end of a sofa, and side table covers the same piece anywhere in the room." },
+      { q: "How tall should a side table be next to a bed?", a: "Level with the top of the mattress or up to two or three inches higher, usually 24 to 28 inches." },
+    ],
+    related: ["side-tables", "coffee-tables", "round-coffee-tables"],
+  },
+  {
+    slug: "mantel-shelf-height",
+    title: "Mantel Shelf Height: How High to Hang a Floating Mantel | Forgali",
+    description: "Standard mantel height, the clearance to check above a fireplace, how long a mantel should be for your firebox, how to hang a floating mantel and how far below a TV it should sit.",
+    h1: "How High Should a Mantel Shelf Be?",
+    lead: "Most mantels sit about 54 inches from the floor. The exact height depends on your fireplace, your ceiling and whether a TV goes above it. This is how to work it out before you drill.",
+    updated: "2026-12-08",
+    sections: [
+      {
+        h2: "Standard mantel height",
+        paragraphs: [
+          "In a room with an 8-foot ceiling, the usual height is about 54 inches from the floor to the top of the mantel, and most mantels fall between 50 and 60 inches. With a higher ceiling or a taller fireplace, the mantel can go up in proportion. Tape a strip of painter's tape on the wall at the height you plan and look at it from the sofa before you commit.",
+        ],
+        links: [{ label: "Solid pine mantel shelves", href: "/category/living?subcategory=shelves" }],
+      },
+      {
+        h2: "Clearance above the fireplace",
+        paragraphs: [
+          "A wood mantel has to sit far enough above the fire that it does not overheat. A common rule for a wood-burning fireplace is at least 12 inches from the top of the firebox opening to the underside of the mantel, and more the further the mantel sticks out. Gas and electric fireplaces each publish their own mantel clearances.",
+          "The installation manual for your fireplace and your local building code are the numbers to follow, and they overrule any rule of thumb. The Camden mantel is solid pine, 8 inches deep and 5 inches tall, so use those figures when you read the clearance chart.",
+        ],
+      },
+      {
+        h2: "How long should a mantel be?",
+        paragraphs: [
+          "At least as wide as the firebox opening, and a few inches longer on each side looks right. If the fireplace has a tile or stone surround, matching the width of the surround is the simplest answer.",
+        ],
+        bullets: [
+          "48-inch mantel: a fireplace up to about 42 inches wide, or a short wall.",
+          "60-inch mantel: a standard fireplace opening.",
+          "72-inch mantel: a wide fireplace, or a wall with a large TV above.",
+        ],
+      },
+      {
+        h2: "A TV above the mantel",
+        paragraphs: [
+          "Leave 6 to 12 inches between the top of the mantel and the bottom of the TV, and check the TV maker's guidance on heat. A TV above a mantel sits higher than eye level, so a tilting wall mount makes it more comfortable to watch. For a 65-inch TV, which is about 57 inches wide, the 60 and 72 inch mantels both run past the edges of the screen.",
+        ],
+        links: [{ label: "TV stand size guide", href: "/guides/tv-stand-size" }],
+      },
+      {
+        h2: "How to hang a floating mantel",
+        paragraphs: [
+          "The Camden mantel comes with a wooden wall bracket. Mark the height, find the wall studs, level the bracket and fasten it with the four screws, then slide the mantel over the bracket. On brick or stone, use masonry anchors made for the wall. The 72-inch mantel weighs just under 22 pounds, so a second pair of hands helps when you lift it into place.",
+        ],
+      },
+      {
+        h2: "Using a mantel as a floating shelf",
+        paragraphs: [
+          "No fireplace is needed. Mounted on any wall, the mantel is a deep floating shelf for books, plants and photos. Hang it at about 57 to 60 inches so what sits on it is at eye level, or 8 to 10 inches above the back of a sofa. It comes in Rustic Barnwood and Rustic Honey, with the knots and grain left showing.",
+        ],
+      },
+    ],
+    faqs: [
+      { q: "What is the standard height for a mantel shelf?", a: "About 54 inches from the floor to the top of the mantel with an 8-foot ceiling. Most sit between 50 and 60 inches." },
+      { q: "How far above a fireplace should a wood mantel be?", a: "A common rule is at least 12 inches above the firebox opening, and more for a deeper mantel. Follow the clearances in your fireplace's installation manual and your local building code." },
+      { q: "How long should a mantel be?", a: "At least as wide as the firebox opening, and ideally a few inches longer on each side or the same width as the surround." },
+      { q: "How do you hang a floating mantel?", a: "Fasten the included wooden bracket to the wall studs with four screws, check it is level, then slide the mantel over the bracket." },
+      { q: "Can I hang a mantel without a fireplace?", a: "Yes. It works as a floating shelf on any wall, above a sofa, a console table or a TV." },
+    ],
+    related: ["shelves", "tv-stands"],
+  },
+  {
+    slug: "mid-century-modern-furniture",
+    title: "Mid-Century Modern Furniture: What It Is and How to Get the Look | Forgali",
+    description: "What makes furniture mid-century modern, how to recognise it, which wood tones and colours suit it, and how to furnish a living room, entryway and dining room in the style with solid wood.",
+    h1: "Mid-Century Modern Furniture: What It Is and How to Get the Look",
+    lead: "Mid-century modern is the tapered-leg, clean-lined furniture of the 1950s and 60s. It is still popular because it is simple, light on its feet and easy to live with. Here is how to recognise it and how to furnish a room with it.",
+    updated: "2026-12-08",
+    sections: [
+      {
+        h2: "What makes furniture mid-century modern?",
+        paragraphs: [
+          "The style comes from the years after the Second World War, roughly the mid-1940s to the late 1960s, when designers set out to make furniture that was simple, practical and affordable to produce. The pieces are low and light, with little decoration, and the wood is the main feature.",
+        ],
+        bullets: [
+          "Tapered legs, often set at a slight angle.",
+          "Clean, straight lines with softened edges and no carving.",
+          "Low profiles that keep sight lines open.",
+          "Warm wood tones, with walnut the best known.",
+          "Slatted or flat cabinet doors without visible handles.",
+          "Furniture raised off the floor, so the room feels larger.",
+        ],
+        links: [{ label: "Mid-century modern furniture", href: "/category/living?subcategory=mid-century-modern" }],
+      },
+      {
+        h2: "Wood tones and colours",
+        paragraphs: [
+          "Original pieces were usually teak, walnut or rosewood. The Plank & Beam Mid-Century Modern collection is knot-free solid pine with a low-VOC finish in Walnut, Pecan, Blonde or Black. Walnut is the closest to the period look, Pecan is warmer and lighter, and Black suits a more graphic room. One piece, the side table with storage, is melamine.",
+          "The style pairs wood with a few strong colours: mustard yellow, teal, burnt orange and olive, against white or off-white walls. One or two colour accents are enough.",
+        ],
+        links: [{ label: "Finishes compared", href: "/guides/plank-and-beam-finishes" }],
+      },
+      {
+        h2: "The living room",
+        paragraphs: [
+          "Start with the coffee table. The Mid-Century Modern coffee table is 17.75 inches high and comes as a 40.25 by 20 inch or a 48 by 24 inch rectangle, or a 36-inch round. Add a side table or two, then a long, low piece on the main wall: the 59-inch TV stand, which is 19 inches high with two slatted doors, or a sideboard in a 49 or 59 inch width.",
+        ],
+        links: [
+          { label: "Coffee tables", href: "/category/living?subcategory=coffee-tables" },
+          { label: "Sideboards", href: "/category/living?subcategory=sideboards" },
+          { label: "TV stand size guide", href: "/guides/tv-stand-size" },
+        ],
+      },
+      {
+        h2: "The entryway and the dining room",
+        paragraphs: [
+          "By the door, the slatted entryway bench comes in 41 and 56 inch lengths, and this is the place for colour: it is made in Teal and Clay as well as the wood tones. The console with storage, 46.25 inches wide and 12.75 inches deep, hides shoes and mail behind pull-down doors.",
+          "In the dining room, the Mid-Century Modern dining table is 72 by 35.75 inches and seats six, with a 48 by 32 inch kitchen table for four. The matching dining bench is 58.75 inches long, in Walnut or Black.",
+        ],
+        links: [
+          { label: "Entryway bench size guide", href: "/guides/entryway-bench-size" },
+          { label: "Dining tables", href: "/category/dining?subcategory=dining-tables" },
+        ],
+      },
+      {
+        h2: "How to keep it from looking like a showroom",
+        paragraphs: [
+          "A room where every piece matches looks like a catalogue page. Keep one wood tone across the large pieces, then break it up: a black side table next to a walnut coffee table, a bench in a colour, a sofa and a rug from a different decade. Leave the legs showing, because the space under the furniture is part of the look. Hang art a little lower than usual to suit the low furniture.",
+        ],
+      },
+      {
+        h2: "Mid-century modern in a small space",
+        paragraphs: [
+          "The style suits condos and small living rooms because the furniture is shallow, low and raised on legs, so more floor shows. The smaller sizes in the collection are the 40-inch coffee table, the 49-inch sideboard, the 41-inch entryway bench and the 48-inch kitchen table.",
+        ],
+        links: [{ label: "Coffee table size guide", href: "/guides/coffee-table-size" }],
+      },
+    ],
+    faqs: [
+      { q: "What years are mid-century modern?", a: "Roughly the mid-1940s to the late 1960s, with the 1950s and early 60s at the centre." },
+      { q: "What is the difference between mid-century modern and Scandinavian furniture?", a: "They overlap. Scandinavian design leans to paler woods, lighter colours and softer shapes. Mid-century modern leans to darker woods such as walnut, with stronger colour accents." },
+      { q: "What wood is mid-century modern furniture made of?", a: "Original pieces were mostly teak, walnut and rosewood. The Plank & Beam Mid-Century Modern collection is knot-free solid pine in Walnut, Pecan, Blonde and Black finishes." },
+      { q: "What colours go with mid-century modern furniture?", a: "White or off-white walls, warm wood, and accents in mustard, teal, burnt orange or olive." },
+      { q: "Is the Mid-Century Modern collection solid wood?", a: "Yes, apart from the side table with storage, which is melamine. The cabinets are solid pine with engineered wood back panels." },
+    ],
+    related: ["mid-century-modern", "entryway", "coffee-tables"],
+  },
 ]
 
 /** Shop links a guide can point at (dining & living subcategory pages). */
@@ -617,7 +1016,13 @@ const PRODUCT_GUIDE_FALLBACK: Record<string, string[]> = {
   living: ["coffee-table-size", "plank-and-beam-finishes", "solid-pine-furniture-care"],
 };
 export const guidesForProduct = (category: string | null, subcategory: string | null): Guide[] => {
-  const out: Guide[] = subcategory ? GUIDES.filter((g) => g.related.includes(subcategory)) : [];
+  // Guides written for this subcategory (it is their first Shop link) lead,
+  // ahead of general guides that only mention it; the sort is stable.
+  const out: Guide[] = subcategory
+    ? GUIDES.filter((g) => g.related.includes(subcategory)).sort(
+        (a, b) => Number(b.related[0] === subcategory) - Number(a.related[0] === subcategory),
+      )
+    : [];
   const fallback =
     category && Object.prototype.hasOwnProperty.call(PRODUCT_GUIDE_FALLBACK, category)
       ? PRODUCT_GUIDE_FALLBACK[category]
@@ -661,7 +1066,7 @@ export const guideJsonLd = (g: Guide): Array<Record<string, unknown>> => [
 export const GUIDES_INDEX_SEO = {
   title: "Furniture Buying Guides – Sizing, Seating & Care | Forgali",
   description:
-    "Plain-language guides to choosing solid wood furniture in Canada: dining table size, bench vs chairs, banquette nooks, counter vs bar stools, coffee and console table sizing, pine care and finishes.",
+    "Plain-language guides to choosing solid wood furniture in Canada: dining table size, bench vs chairs, counter vs bar stools, coffee, console and side table sizing, TV stands, sideboards, entryway benches, mantels, pine care and finishes.",
   path: "/guides",
   h1: "Furniture Buying Guides",
   lead: "Short, practical answers to the sizing and layout questions people ask before buying solid wood furniture, with the measurements that matter.",
