@@ -244,18 +244,13 @@ export const CartDrawer = () => {
                     <span className="font-bold">-{money(SPEND_REWARD)}</span>
                   </div>
                 )}
-                {/* The delivery window and the Afterpay note used to live on
-                    the /checkout interstitial. Checkout now hands straight off
-                    to Shopify, so this drawer is the last thing the shopper
-                    reads before the payment page and has to carry them. */}
-                <div className="space-y-1">
-                  <p className="text-sm text-muted-foreground">
-                    {t(allQuickShip ? "cart.shippingNoteQuick" : "cart.shippingNote")}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {t("cart.afterpay")}
-                  </p>
-                </div>
+                {/* The delivery window used to live on the /checkout
+                    interstitial. Checkout now hands straight off to Shopify,
+                    so this drawer is the last thing the shopper reads before
+                    the payment page and has to carry it. */}
+                <p className="text-sm text-muted-foreground">
+                  {t(allQuickShip ? "cart.shippingNoteQuick" : "cart.shippingNote")}
+                </p>
                 {isShopifyConfigured() ? (
                   <Button
                     onClick={startCheckout}
