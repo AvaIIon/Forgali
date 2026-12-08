@@ -179,8 +179,8 @@ const en = {
   "promo.alt":
     "Plank & Beam solid wood dining set, natural oak table with walnut chairs in a sunlit dining room",
   "promo.kicker": "In Stock Now",
-  "promo.titleEm": "Here before",
-  "promo.titleRest": " Christmas",
+  "promo.titleEm": "Made for",
+  "promo.titleRest": " Real Gatherings",
   "promo.body": "Free shipping, 5-year warranty.",
   "promo.cta": "Shop Dining & Living",
   "promo.browse": "Shop bedroom →",
@@ -887,8 +887,8 @@ const fr: Record<keyof typeof en, string> = {
   "promo.alt":
     "Ensemble de salle à manger en bois massif Plank & Beam : table en chêne naturel et chaises en noyer dans une salle à manger ensoleillée",
   "promo.kicker": "En stock maintenant",
-  "promo.titleEm": "Chez vous avant",
-  "promo.titleRest": " Noël",
+  "promo.titleEm": "Faits pour",
+  "promo.titleRest": " les vrais rassemblements",
   "promo.body": "Livraison gratuite, garantie de 5\u00a0ans.",
   "promo.cta": "Magasiner la salle à manger et le salon",
   "promo.browse": "Magasiner la chambre →",
