@@ -377,10 +377,9 @@ function renderHead(h: Head, locale: Locale): string {
 
 // Mirrors ProductPage.tsx: title/description fallback, Product JSON-LD with
 // brand Forgali, first-variant price + SKU, the shared shipping/returns terms
-// (merchantPolicy.ts), and aggregateRating/review ONLY from the reviews
-// Forgali collected itself (src/data/reviews.ts). A product with none gets no
-// rating markup at all, and the Plank & Beam reviews shown on the page are
-// never marked up (src/lib/reviews.ts explains why).
+// (merchantPolicy.ts), and the aggregateRating the page shows (reviewJsonLd in
+// src/lib/reviews.ts, which also holds the switch that takes the Plank & Beam
+// ratings back out). A product with no reviews gets no rating markup at all.
 function productHead(handle: string, m: ProductMeta): Head {
   const baseDescription =
     m.sd ||
@@ -417,7 +416,7 @@ function productHead(handle: string, m: ProductMeta): Head {
           },
         }
       : {}),
-    ...reviewJsonLd(reviewsFor(handle)),
+    ...reviewJsonLd(handle),
   };
   return {
     title: m.st || `${m.t} | Forgali`,
