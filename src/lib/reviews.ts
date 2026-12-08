@@ -1,0 +1,180 @@
+import { REVIEWS } from "../data/reviews";
+import { SYNDICATED_REVIEW_INDEX } from "../data/syndicatedReviewIndex";
+
+// Product reviews.
+//
+// How a review gets on the site:
+//   1. A customer fills the form on a product page (ProductReviews.tsx). The
+//      form emails the review to us through Web3Forms. Nothing is published.
+//   2. We check the order (name, email, order number) and, once approved, add
+//      the review to src/data/reviews.ts under the product's handle.
+//   3. The next deploy shows it on the product page, in the server-rendered
+//      HTML (middleware.ts) and in the Product structured data.
+//
+// Rules that keep the star ratings eligible for Google's review snippets and
+// on the right side of Canada's Competition Act:
+//   - Only reviews written by real customers go in reviews.ts. Never
+//     invented, never copied from the manufacturer's or another retailer's site.
+//   - Negative reviews are published too. Only spam, abuse and reviews of the
+//     wrong product are held back.
+//   - `verified` is true only when we matched the review to a Forgali order.
+//   - `incentivized` is true when the customer was offered anything for the
+//     review (a discount code, for example); the page then says so.
+//   - The structured data is built from the same list the page shows, so the
+//     markup can never claim a rating the visitor cannot see.
+//
+// Reviews from Plank & Beam (`source: "plankandbeam"`):
+//   Maxwood, the maker, gave Forgali permission to show the reviews its
+//   customers left on plankandbeam.com for the same products.
+//   scripts/import-plank-and-beam-reviews.py matches the products by SKU and
+//   writes the reviews to public/reviews/<handle>.json (all of them, loaded by
+//   the page), src/data/syndicated-review-heads.json (the first few, for the
+//   server-rendered HTML) and src/data/syndicatedReviewIndex.ts (star counts).
+//   Each one is labelled as posted on plankandbeam.com.
+//   They are deliberately LEFT OUT of the Product structured data: Google's
+//   review snippet rules say not to mark up reviews or ratings gathered from
+//   other websites, and breaking that rule can cost the whole site its rich
+//   results. Only reviews Forgali collected itself feed aggregateRating.
+
+export interface ProductReview {
+  /** Stable id, unique within the product (used as the React key and anchor). */
+  id: string;
+  /** Display name, as the customer asked for it ("Marie L."). */
+  author: string;
+  /** Whole stars, 1 to 5. */
+  rating: number;
+  title?: string;
+  body: string;
+  /** ISO date the review was received, YYYY-MM-DD. */
+  date: string;
+  /** City / province, only if the customer gave it. */
+  location?: string;
+  /** Finish or size they bought, shown as "Purchased: …". */
+  purchased?: string;
+  /** Matched to a real Forgali order. */
+  verified?: boolean;
+  /** The customer was offered something in return for a review. */
+  incentivized?: boolean;
+  /** Set on reviews first posted on the maker's own site. */
+  source?: "plankandbeam";
+  /** Our public answer, if we wrote one. */
+  reply?: { body: string; date: string };
+}
+
+export interface ReviewSummary {
+  count: number;
+  /** Mean rating rounded to one decimal, e.g. 4.7. 0 when there are none. */
+  average: number;
+  /** Reviews per star, index 0 = 1 star … index 4 = 5 stars. */
+  breakdown: [number, number, number, number, number];
+}
+
+export const isValidReview = (r: unknown): r is ProductReview => {
+  if (!r || typeof r !== "object") return false;
+  const x = r as Record<string, unknown>;
+  return (
+    typeof x.id === "string" &&
+    typeof x.author === "string" &&
+    x.author.trim() !== "" &&
+    typeof x.body === "string" &&
+    x.body.trim() !== "" &&
+    typeof x.date === "string" &&
+    /^\d{4}-\d{2}-\d{2}$/.test(x.date) &&
+    typeof x.rating === "number" &&
+    Number.isInteger(x.rating) &&
+    x.rating >= 1 &&
+    x.rating <= 5
+  );
+};
+
+const ALL = REVIEWS as unknown as Record<string, unknown>;
+
+/** Published reviews for a product handle, newest first. A malformed entry is
+ *  dropped rather than rendered half-empty or counted in the average. */
+export function reviewsFor(handle: string): ProductReview[] {
+  const list = Object.prototype.hasOwnProperty.call(ALL, handle) ? ALL[handle] : null;
+  if (!Array.isArray(list)) return [];
+  return list.filter(isValidReview).sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+}
+
+export function summarize(reviews: ProductReview[]): ReviewSummary {
+  const breakdown: ReviewSummary["breakdown"] = [0, 0, 0, 0, 0];
+  let total = 0;
+  for (const r of reviews) {
+    breakdown[r.rating - 1] += 1;
+    total += r.rating;
+  }
+  const count = reviews.length;
+  return { count, average: count ? Math.round((total / count) * 10) / 10 : 0, breakdown };
+}
+
+const hasOwn = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);
+
+/** Star counts of the Plank & Beam reviews for this product, or null. */
+export function syndicatedBreakdown(handle: string): ReviewSummary["breakdown"] | null {
+  return hasOwn(SYNDICATED_REVIEW_INDEX, handle) ? SYNDICATED_REVIEW_INDEX[handle] : null;
+}
+
+/** What the page shows: Forgali's own reviews plus the Plank & Beam ones. */
+export function displaySummary(handle: string): ReviewSummary {
+  const own = summarize(reviewsFor(handle));
+  const extra = syndicatedBreakdown(handle);
+  if (!extra) return own;
+  const breakdown = own.breakdown.map((n, i) => n + extra[i]) as ReviewSummary["breakdown"];
+  const count = breakdown.reduce((a, b) => a + b, 0);
+  const total = breakdown.reduce((a, n, i) => a + n * (i + 1), 0);
+  return { count, average: count ? Math.round((total / count) * 10) / 10 : 0, breakdown };
+}
+
+/** Where the page loads a product's Plank & Beam reviews from. */
+export const syndicatedReviewsUrl = (handle: string): string => `/reviews/${handle}.json`;
+
+/** "4.7", "5.0": one decimal, the way the page and the markup both print it. */
+export const formatAverage = (average: number): string => average.toFixed(1);
+
+// Google reads at most a handful of individual reviews; the aggregate still
+// counts every one of them.
+const JSONLD_REVIEW_LIMIT = 10;
+
+/** `aggregateRating` + `review` for the Product JSON-LD. Pass Forgali's own
+ *  reviews only (reviewsFor), never the Plank & Beam ones. Empty object when
+ *  the product has none, so nothing is ever claimed for it. */
+export function reviewJsonLd(all: ProductReview[]): Record<string, unknown> {
+  const reviews = all.filter((r) => !r.source);
+  if (!reviews.length) return {};
+  const s = summarize(reviews);
+  return {
+    aggregateRating: {
+      "@type": "AggregateRating",
+      ratingValue: formatAverage(s.average),
+      reviewCount: s.count,
+      bestRating: "5",
+      worstRating: "1",
+    },
+    review: reviews.slice(0, JSONLD_REVIEW_LIMIT).map((r) => ({
+      "@type": "Review",
+      author: { "@type": "Person", name: r.author },
+      datePublished: r.date,
+      ...(r.title ? { name: r.title } : {}),
+      reviewBody: r.body,
+      reviewRating: {
+        "@type": "Rating",
+        ratingValue: String(r.rating),
+        bestRating: "5",
+        worstRating: "1",
+      },
+    })),
+  };
+}
+
+/** "November 3, 2026" / "3 novembre 2026". Parsed as a plain calendar date so
+ *  the day never shifts with the reader's time zone. */
+export function formatReviewDate(iso: string, locale: "en" | "fr"): string {
+  const [y, m, d] = iso.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(locale === "fr" ? "fr-CA" : "en-CA", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
