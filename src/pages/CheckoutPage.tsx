@@ -85,7 +85,6 @@ const CheckoutPage = () => {
                 <li>{t("checkout.step1")}</li>
                 <li>{t("checkout.step2")}</li>
                 <li>{t("checkout.step3")}</li>
-                <li>{t("checkout.step4")}</li>
               </ol>
               <div className="flex items-center gap-2 text-sm text-muted-foreground">
                 <Lock className="w-4 h-4" />
