@@ -602,15 +602,13 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
 
             {/* Rating summary, only once the product has published reviews */}
             {reviewSummary.count > 0 && (
-              <a href="#reviews" className="inline-flex items-center gap-2 text-sm hover:text-brand-accent">
-                <Stars value={reviewSummary.average} />
-                <span className="underline">
+              <a href="#reviews" className="group flex items-center gap-2.5 flex-wrap w-fit">
+                <Stars value={reviewSummary.average} className="w-6 h-6" />
+                <span className="text-xl font-bold leading-none">{formatAverage(reviewSummary.average)}</span>
+                <span className="text-base text-muted-foreground underline underline-offset-2 group-hover:text-brand-accent">
                   {reviewSummary.count === 1
-                    ? t("reviews.summaryOne", { average: formatAverage(reviewSummary.average) })
-                    : t("reviews.summaryMany", {
-                        average: formatAverage(reviewSummary.average),
-                        count: reviewSummary.count,
-                      })}
+                    ? t("reviews.countOne")
+                    : t("reviews.countMany", { count: reviewSummary.count })}
                 </span>
               </a>
             )}
