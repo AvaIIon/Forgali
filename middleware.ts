@@ -35,6 +35,7 @@ import { cdnImage, cdnSrcSet } from "./src/lib/imageProxy";
 import { faqPageJsonLd, getBedSeo } from "./src/lib/categorySeo";
 import { categorySubcategories } from "./src/lib/subcategories";
 import { SITE_FAQS } from "./src/lib/siteFaqs";
+import { SALE_CODE, SALE_CODE_END, saleCodeActive } from "./src/lib/saleCode";
 import { OFFER_TERMS_JSONLD } from "./src/lib/merchantPolicy";
 import { findSizeSiblings, sizeLabel } from "./src/lib/sizeSiblings";
 import {
@@ -1077,10 +1078,20 @@ function homeBody(): string {
     .map((l) => `<a href="${esc(l.href)}" style="color:#1f2937;text-decoration:none;margin:0 14px;">${esc(l.label)}</a>`)
     .join("");
 
+  // Sale-code pill, same sizes as SaleCountdown.tsx (bar 70px on phones, 78px
+  // from sm, one 48px row from xl). The time is from when this HTML was built
+  // (cached up to an hour); React's live countdown replaces it. Empty once the
+  // code has ended.
+  const codeLeft = Math.floor((SALE_CODE_END - Date.now()) / 1000);
+  const two = (n: number) => String(n).padStart(2, "0");
+  const codePill = saleCodeActive()
+    ? `<span class="fg-pill"><span>${esc(EN["common.saleCodeBefore"])} <b>${esc(SALE_CODE)}</b>${esc(EN["common.saleCodeAfter"])}</span><b>${Math.floor(codeLeft / 86400)}d ${two(Math.floor((codeLeft % 86400) / 3600))}h ${two(Math.floor((codeLeft % 3600) / 60))}m ${two(codeLeft % 60)}s</b></span>`
+    : "";
+
   return [
     // 600px tall on phones, 700px from md up — Hero.tsx's h-[600px] md:h-[700px].
-    `<style>.fg-hero{height:600px}.fg-hero-text{left:32px}.fg-bar{height:40px;font-size:14px}.fg-bar-ret{display:none}.fg-logo{height:73px}.fg-nav{display:none}.fg-h1{font-size:1.875rem}.fg-lead{font-size:1rem}@media (min-width:768px){.fg-h1{font-size:2.25rem}.fg-lead{font-size:1.125rem}.fg-hero{height:700px}.fg-hero-text{left:64px}.fg-bar{height:44px;font-size:16px}.fg-bar-ret{display:inline}.fg-logo{height:84px}.fg-nav{display:flex}}</style>`,
-    `<div class="fg-bar" style="display:flex;align-items:center;justify-content:center;background:hsl(354 64% 36%);border-bottom:2px solid hsl(42 72% 68%);box-sizing:border-box;color:#fff;font-family:Manrope,system-ui,sans-serif;font-weight:600;white-space:nowrap;">${esc(EN["common.holidaySale"])}<span class="fg-bar-ret"> · ${esc(EN["common.freeShipping"])} · ${esc(EN["common.returns30"])}</span></div>`,
+    `<style>.fg-hero{height:600px}.fg-hero-text{left:32px}.fg-bar{height:40px;font-size:14px}.fg-bar-ret{display:none}.fg-logo{height:73px}.fg-nav{display:none}.fg-h1{font-size:1.875rem}.fg-lead{font-size:1rem}@media (min-width:768px){.fg-h1{font-size:2.25rem}.fg-lead{font-size:1.125rem}.fg-hero{height:700px}.fg-hero-text{left:64px}.fg-bar{height:44px;font-size:16px}.fg-bar-ret{display:inline}.fg-logo{height:84px}.fg-nav{display:flex}}.fg-bar.fg-code{height:70px;flex-direction:column;gap:6px 16px}.fg-pill{display:inline-flex;gap:6px;border-radius:9999px;border:1px solid hsl(42 72% 68%);background:hsl(152 38% 15%);padding:4px 12px;font-size:12px;line-height:16px}.fg-pill b{color:hsl(42 72% 68%)}@media (min-width:640px){.fg-bar.fg-code{height:78px;font-size:16px}.fg-pill{font-size:14px;line-height:20px}}@media (min-width:1280px){.fg-bar.fg-code{height:48px;flex-direction:row}}</style>`,
+    `<div class="fg-bar${codePill ? " fg-code" : ""}" style="display:flex;align-items:center;justify-content:center;background:hsl(354 64% 36%);border-bottom:2px solid hsl(42 72% 68%);box-sizing:border-box;color:#fff;font-family:Manrope,system-ui,sans-serif;font-weight:600;white-space:nowrap;"><span>${esc(EN["common.holidaySale"])}<span class="fg-bar-ret"> · ${esc(EN["common.freeShipping"])} · ${esc(EN["common.returns30"])}</span></span>${codePill}</div>`,
     `<div class="fg-logo" style="display:flex;align-items:center;justify-content:center;background:#fff;"><a href="/"><img src="/forgali-logo-dark.png" alt="Forgali" width="140" height="28" style="display:block;height:28px;width:auto;"/></a></div>`,
     `<div class="fg-nav" style="height:41px;align-items:center;justify-content:center;background:#fff;font:14px Manrope,system-ui,sans-serif;">${nav}</div>`,
     `<div class="fg-hero" style="position:relative;width:100%;overflow:hidden;background:#3b3b3b;">`,
