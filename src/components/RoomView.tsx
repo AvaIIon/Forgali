@@ -24,7 +24,15 @@ interface RoomViewProps {
 // missing; that history hop is not the shopper pressing Back.
 const AR_FALLBACK_HASH = "#model-viewer-no-ar-fallback";
 
-const FOCUSABLE = 'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])';
+const FOCUSABLE = 'button:not([disabled]), [href], [tabindex]:not([tabindex="-1"]), model-viewer';
+
+// <model-viewer> takes keyboard input (arrow keys) on an element inside its
+// shadow root, so focus that one.
+const focusItem = (el: HTMLElement) => {
+  const inner =
+    el.tagName === "MODEL-VIEWER" ? el.shadowRoot?.querySelector<HTMLElement>('[tabindex="0"]') : null;
+  (inner ?? el).focus();
+};
 
 /**
  * Button for the product gallery plus the viewer it opens: a 3D model the
@@ -134,16 +142,16 @@ export const RoomView = ({ model, productName, productHandle, selectedFinish, mo
       // Keep keyboard focus inside the dialog.
       const items = Array.from(panelRef.current.querySelectorAll<HTMLElement>(FOCUSABLE));
       if (items.length === 0) return;
-      const first = items[0];
-      const last = items[items.length - 1];
-      const active = document.activeElement;
-      if (e.shiftKey && (active === first || !panelRef.current.contains(active))) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && (active === last || !panelRef.current.contains(active))) {
-        e.preventDefault();
-        first.focus();
-      }
+      e.preventDefault();
+      // Focus inside model-viewer's shadow root reports the host as active.
+      const index = items.indexOf(document.activeElement as HTMLElement);
+      const next =
+        index === -1
+          ? e.shiftKey
+            ? items.length - 1
+            : 0
+          : (index + (e.shiftKey ? -1 : 1) + items.length) % items.length;
+      focusItem(items[next]);
     };
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
