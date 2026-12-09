@@ -53,6 +53,8 @@ export const RoomView = ({ model, productName, productHandle, selectedFinish, mo
   // model-viewer remembers a failed load per src URL, so after a model error
   // the next load uses a new ?retry=N URL to actually download it again.
   const modelErrorRef = useRef(false);
+  // True when the current press started on the backdrop itself.
+  const backdropPressRef = useRef(false);
 
   const loadViewer = () => {
     setFailed(false);
@@ -66,6 +68,7 @@ export const RoomView = ({ model, productName, productHandle, selectedFinish, mo
   };
 
   const openViewer = () => {
+    backdropPressRef.current = false;
     if (modelErrorRef.current) {
       modelErrorRef.current = false;
       setAttempt(n => n + 1);
@@ -105,6 +108,14 @@ export const RoomView = ({ model, productName, productHandle, selectedFinish, mo
       reset();
     }
   }, [reset]);
+
+  // The second click of a double-click on the trigger lands on the backdrop
+  // that just opened under the cursor (detail > 1). Also require the press to
+  // have started on the backdrop, not in the panel or before the viewer opened.
+  const closeFromBackdrop = (e: { detail: number }) => {
+    if (e.detail > 1 || !backdropPressRef.current) return;
+    close();
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -215,7 +226,10 @@ export const RoomView = ({ model, productName, productHandle, selectedFinish, mo
           role="dialog"
           aria-modal="true"
           aria-label={t("pdp.roomViewTitle")}
-          onClick={close}
+          onPointerDown={e => {
+            backdropPressRef.current = e.target === e.currentTarget;
+          }}
+          onClick={closeFromBackdrop}
         >
           <div
             ref={panelRef}
