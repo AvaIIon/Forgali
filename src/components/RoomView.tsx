@@ -305,7 +305,7 @@ export const RoomView = ({ model, productName, productHandle, selectedFinish, mo
               )}
               {failed && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 px-6 text-center">
-                  <p className="text-sm text-muted-foreground">{t("pdp.roomViewFailed")}</p>
+                  <p className="text-sm text-muted-foreground" role="alert">{t("pdp.roomViewFailed")}</p>
                   <button
                     type="button"
                     onClick={retry}
