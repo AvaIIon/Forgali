@@ -587,7 +587,7 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
                   productName={product.name}
                   productHandle={product.handle}
                   selectedFinish={selectedFinishName}
-                  modelFinishLabel={optionValueLabel(locale, roomViewModel.finish)}
+                  modelFinishLabel={valueLabel(finishAxis?.name ?? "", roomViewModel.finish) ?? roomViewModel.finish}
                 />
               )}
             </div>
