@@ -50,6 +50,9 @@ export const RoomView = ({ model, productName, productHandle, selectedFinish, mo
   // turns false (Android without Google's AR service, after a failed try), the
   // shopper gets told the phone cannot do it, not to switch browser.
   const couldPlaceRef = useRef(false);
+  // model-viewer remembers a failed load per src URL, so after a model error
+  // the next load uses a new ?retry=N URL to actually download it again.
+  const modelErrorRef = useRef(false);
 
   const loadViewer = () => {
     setFailed(false);
@@ -63,6 +66,10 @@ export const RoomView = ({ model, productName, productHandle, selectedFinish, mo
   };
 
   const openViewer = () => {
+    if (modelErrorRef.current) {
+      modelErrorRef.current = false;
+      setAttempt(n => n + 1);
+    }
     setOpen(true);
     trackGa("room_view_open", { item_id: productHandle });
     // The phone's Back button should close the viewer, not leave the product.
@@ -72,6 +79,7 @@ export const RoomView = ({ model, productName, productHandle, selectedFinish, mo
   };
 
   const retry = () => {
+    modelErrorRef.current = false;
     setAttempt(n => n + 1);
     loadViewer();
   };
@@ -155,7 +163,10 @@ export const RoomView = ({ model, productName, productHandle, selectedFinish, mo
       const total = (e as CustomEvent<{ totalProgress?: number }>).detail?.totalProgress;
       if (typeof total === "number") setProgress(p => Math.max(p, total));
     };
-    const onError = () => setFailed(true);
+    const onError = () => {
+      modelErrorRef.current = true;
+      setFailed(true);
+    };
     const onStatus = (e: Event) => {
       const status = (e as CustomEvent<{ status?: string }>).detail?.status;
       if (status === "session-started") trackGa("room_view_ar_start", { item_id: productHandle });
@@ -235,7 +246,7 @@ export const RoomView = ({ model, productName, productHandle, selectedFinish, mo
                   {
                     key: attempt,
                     ref: viewerRef,
-                    src: model.src,
+                    src: attempt > 0 ? `${model.src}?retry=${attempt}` : model.src,
                     ...(model.iosSrc ? { "ios-src": model.iosSrc } : {}),
                     alt: productName,
                     ar: "",
