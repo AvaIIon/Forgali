@@ -70,6 +70,7 @@ import {
 import { EN_MESSAGES, interpolate } from "./src/i18n/messages";
 import syndicatedReviewHeads from "./src/data/syndicated-review-heads.json";
 import {
+  REVIEWS_PAUSED,
   displaySummary,
   formatAverage,
   formatReviewDate,
@@ -701,7 +702,7 @@ function productBody(handle: string, m: ProductMeta): string | null {
   const heads = (syndicatedReviewHeads as unknown as Record<string, unknown>)[handle];
   const syndicated: ProductReview[] =
     hasOwn(syndicatedReviewHeads, handle) && Array.isArray(heads) ? heads.filter(isValidReview) : [];
-  const reviewList = [...reviewsFor(handle), ...syndicated];
+  const reviewList = REVIEWS_PAUSED ? [] : [...reviewsFor(handle), ...syndicated];
   const reviewSummary = displaySummary(handle);
   const reviewCount = reviewList.length ? reviewSummary.count : 0;
   const ratingLine = reviewCount
@@ -712,7 +713,8 @@ function productBody(handle: string, m: ProductMeta): string | null {
         })
       )}</a></p>`
     : "";
-  const reviewsHtml =
+  // Nothing at all while reviews are paused (REVIEWS_PAUSED in src/lib/reviews.ts).
+  const reviewsHtml = REVIEWS_PAUSED ? "" :
     `<h2 id="reviews" ${H2}>${esc(EN["reviews.heading"])}</h2>` +
     (reviewList.length
       ? `<p style="margin:0 0 12px;">${esc(formatAverage(reviewSummary.average))} ${esc(EN["reviews.outOf5"])}. ${esc(

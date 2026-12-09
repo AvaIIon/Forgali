@@ -22,6 +22,7 @@ import { guidesForProduct } from "@/lib/guides";
 import { ssrBodyFor } from "@/lib/ssrSnapshot";
 import { ProductReviews, Stars } from "@/components/ProductReviews";
 import {
+  REVIEWS_PAUSED,
   displaySummary,
   formatAverage,
   leadDescription,
@@ -811,8 +812,8 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
           beside the buy box. */}
       <ProductInfoTabs product={product} quickShip={canPurchase && resolvedVariant?.quickShip === true} />
 
-      {/* Customer reviews + the form to send one */}
-      <ProductReviews handle={product.handle} productName={product.name} />
+      {/* Customer reviews + the form to send one (off while REVIEWS_PAUSED) */}
+      {!REVIEWS_PAUSED && <ProductReviews handle={product.handle} productName={product.name} />}
 
       {/* Buying guides — the sizing, finish and care guides behind this piece.
           Also the product pages' only inbound links to /guides (Search

@@ -39,6 +39,14 @@ import { SYNDICATED_REVIEW_INDEX } from "../data/syndicatedReviewIndex";
 //   the markup then goes back to Forgali's own reviews only. The individual
 //   `review` items in the markup are always Forgali's own.
 
+// PAUSE SWITCH. While this is true the site behaves as it did before reviews
+// were added: no stars under the product title, no review section or review
+// form, no rating in the structured data, no rating line in the meta
+// description, nothing in the server-rendered HTML (middleware.ts). Nothing is
+// deleted: the review data, the Plank & Beam import and every setting below
+// stay exactly as they are. Set it to false and deploy to bring it all back.
+export const REVIEWS_PAUSED: boolean = true;
+
 export interface ProductReview {
   /** Stable id, unique within the product (used as the React key and anchor). */
   id: string;
@@ -120,6 +128,7 @@ export function syndicatedBreakdown(handle: string): ReviewSummary["breakdown"] 
 
 /** What the page shows: Forgali's own reviews plus the Plank & Beam ones. */
 export function displaySummary(handle: string): ReviewSummary {
+  if (REVIEWS_PAUSED) return summarize([]);
   const own = summarize(reviewsFor(handle));
   const extra = syndicatedBreakdown(handle);
   if (!extra) return own;
@@ -148,6 +157,7 @@ export const SYNDICATED_IN_SCHEMA = true;
  *  Forgali's own reviews only. `review` items are always Forgali's own. Empty
  *  object when there is nothing to rate, so nothing is ever claimed. */
 export function reviewJsonLd(handle: string): Record<string, unknown> {
+  if (REVIEWS_PAUSED) return {};
   const reviews = reviewsFor(handle).filter((r) => !r.source);
   const s = SYNDICATED_IN_SCHEMA ? displaySummary(handle) : summarize(reviews);
   if (!s.count) return {};
