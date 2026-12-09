@@ -63,6 +63,7 @@ export const RoomView = ({ model, productName, productHandle, selectedFinish, mo
   const modelErrorRef = useRef(false);
   // True when the current press started on the backdrop itself.
   const backdropPressRef = useRef(false);
+  const staleCheckedRef = useRef(false);
 
   const loadViewer = () => {
     setFailed(false);
@@ -124,6 +125,16 @@ export const RoomView = ({ model, productName, productHandle, selectedFinish, mo
     if (e.detail > 1 || !backdropPressRef.current) return;
     close();
   };
+
+  // A reload with the viewer open leaves the entry pushed by openViewer
+  // current while the viewer is shut. Step back onto the product's own entry
+  // (it has no roomView flag, so this cannot repeat) so Back leaves the page
+  // in one step.
+  useEffect(() => {
+    if (staleCheckedRef.current) return;
+    staleCheckedRef.current = true;
+    if ((window.history.state as { roomView?: boolean } | null)?.roomView) window.history.back();
+  }, []);
 
   useEffect(() => {
     if (!open) return;
