@@ -41,14 +41,40 @@ const MAX_BODY = 3000;
 
 type SendState = "idle" | "sending" | "sent" | "error";
 
-/** Read-only star row. `value` may be fractional (the average); stars fill by
- *  rounding to the nearest whole star, and the exact number is always printed
- *  next to it by the caller. */
+/** How much of star `n` is filled for a rating. Works from the one-decimal
+ *  number printed next to the stars, so the two always agree. Whole stars
+ *  below the rating are full; the next star depends on the decimal:
+ *  .1 and .2 = a quarter, .3 and .4 = half, .5 and up = full, .0 = empty. */
+export const starFill = (value: number, n: number): number => {
+  const tenthsTotal = Math.round(value * 10);
+  const whole = Math.floor(tenthsTotal / 10);
+  const tenths = tenthsTotal - whole * 10;
+  if (n <= whole) return 1;
+  if (n > whole + 1) return 0;
+  if (tenths >= 5) return 1;
+  if (tenths >= 3) return 0.5;
+  if (tenths >= 1) return 0.25;
+  return 0;
+};
+
+/** Read-only star row. `value` may be fractional (the average); see starFill
+ *  for how the last star is filled. The exact number is always printed next
+ *  to it by the caller. */
 export const Stars = ({ value, className = "w-4 h-4" }: { value: number; className?: string }) => (
   <span className="inline-flex items-center gap-0.5 text-brand-accent" aria-hidden="true">
-    {[1, 2, 3, 4, 5].map((n) => (
-      <Star key={n} className={`${className} ${n <= Math.round(value) ? "fill-current" : "opacity-30"}`} />
-    ))}
+    {[1, 2, 3, 4, 5].map((n) => {
+      const fill = starFill(value, n);
+      if (fill === 1) return <Star key={n} className={`${className} fill-current`} />;
+      if (fill === 0) return <Star key={n} className={`${className} opacity-30`} />;
+      return (
+        <span key={n} className={`relative inline-block shrink-0 ${className}`}>
+          <Star className={`${className} block opacity-30`} />
+          <span className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${fill * 100}%` }}>
+            <Star className={`${className} block max-w-none fill-current`} />
+          </span>
+        </span>
+      );
+    })}
   </span>
 );
 
