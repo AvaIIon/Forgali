@@ -738,7 +738,6 @@ function productBody(handle: string, m: ProductMeta): string | null {
               (r.reply
                 ? `<p style="margin:0 0 4px;font-weight:600;font-size:0.875rem;">${esc(EN["reviews.replyFrom"])}</p><p style="margin:0 0 8px;line-height:1.6;">${esc(r.reply.body)}</p>`
                 : "") +
-              (r.source === "plankandbeam" ? `<p style="margin:0 0 8px;font-size:0.7rem;color:#8a8a8a;">${esc(EN["reviews.sourcePb"])}</p>` : "") +
               `</article>`
           )
           .join("")

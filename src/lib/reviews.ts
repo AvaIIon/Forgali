@@ -30,7 +30,7 @@ import { SYNDICATED_REVIEW_INDEX } from "../data/syndicatedReviewIndex";
 //   writes the reviews to public/reviews/<handle>.json (all of them, loaded by
 //   the page), src/data/syndicated-review-heads.json (the first few, for the
 //   server-rendered HTML) and src/data/syndicatedReviewIndex.ts (star counts).
-//   Each one is labelled as posted on plankandbeam.com.
+//   They carry no source line on the page (removed at the owner's request, 2026-12-08).
 //   Structured data: their ratings ARE counted in the Product aggregateRating
 //   (owner's decision, 2026-12-08, made knowing the risk). Google's review
 //   snippet rules say "Don't aggregate reviews or ratings from other
