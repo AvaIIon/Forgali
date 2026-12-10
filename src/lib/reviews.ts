@@ -45,7 +45,7 @@ import { SYNDICATED_REVIEW_INDEX } from "../data/syndicatedReviewIndex";
 // description, nothing in the server-rendered HTML (middleware.ts). Nothing is
 // deleted: the review data, the Plank & Beam import and every setting below
 // stay exactly as they are. Set it to false and deploy to bring it all back.
-export const REVIEWS_PAUSED: boolean = true;
+export const REVIEWS_PAUSED: boolean = false;
 
 export interface ProductReview {
   /** Stable id, unique within the product (used as the React key and anchor). */
