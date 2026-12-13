@@ -29,6 +29,8 @@ import {
   ratingForSnippet,
   reviewJsonLd,
 } from "@/lib/reviews";
+import { RoomView } from "@/components/RoomView";
+import { roomViewFor } from "@/lib/roomView";
 
 const MAX_QUANTITY = 10;
 
@@ -266,6 +268,8 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
 
   const finishAxis = options.find(o => isFinishLike(o.name));
   const selectedFinishName = finishAxis ? selections[finishAxis.name] ?? "" : "";
+  // 3D "View in your room" model, when this piece has one (preview: ?roomview=1).
+  const roomViewModel = roomViewFor(product.handle, searchParams);
 
   // The same design in other sizes = OTHER Shopify products (lib/sizeSiblings).
   // They render as one size row whose pills link across the products, and the
@@ -577,6 +581,15 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
                     {selectedImage + 1} / {finishImages.length}
                   </span>
                 </>
+              )}
+              {roomViewModel && (
+                <RoomView
+                  model={roomViewModel}
+                  productName={product.name}
+                  productHandle={product.handle}
+                  selectedFinish={selectedFinishName}
+                  modelFinishLabel={optionValueLabel(locale, roomViewModel.finish)}
+                />
               )}
             </div>
 
