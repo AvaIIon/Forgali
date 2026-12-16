@@ -41,6 +41,7 @@ const STATIC_ROUTES = [
   ["/category/living?subcategory=entryway", "0.7"],
   ["/category/dining?subcategory=round-dining-tables", "0.7"],
   ["/category/dining?subcategory=kitchen-tables", "0.7"],
+  ["/category/dining?subcategory=mid-century-modern", "0.7"],
   ["/category/dining?subcategory=counter-stools", "0.7"],
   ["/category/dining?subcategory=bar-stools", "0.7"],
   ["/category/living?subcategory=round-coffee-tables", "0.7"],

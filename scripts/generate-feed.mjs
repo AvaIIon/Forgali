@@ -402,7 +402,7 @@ const SUBCATEGORIES = {
   "loft-beds": ["low-loft", "mid-loft", "high-loft", "loft-with-desk", "loft-with-slide", "corner-loft"],
   "single-beds": ["platform", "house-bed", "floor-bed", "traditional", "trundle-bed"],
   "accessories": ["storage", "desks", "bookcases-shelves", "nightstands"],
-  "dining": ["dining-tables", "dining-chairs", "dining-benches", "bar-counter-chairs", "dining-sets", "round-dining-tables", "kitchen-tables", "counter-stools", "bar-stools"],
+  "dining": ["dining-tables", "dining-chairs", "dining-benches", "bar-counter-chairs", "dining-sets", "round-dining-tables", "kitchen-tables", "counter-stools", "bar-stools", "mid-century-modern"],
   "living": ["coffee-tables", "console-tables", "side-tables", "sideboards", "tv-stands", "shelves", "entryway", "round-coffee-tables", "console-tables-with-storage", "mid-century-modern"],
 };
 
