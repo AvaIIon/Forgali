@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useCart, CHECKOUT_CART_KEY } from "@/context/CartContext";
 import { createShopifyCartWithLines } from "@/services/shopifyService";
 import { adClickCartAttributes } from "@/lib/adClick";
+import { gaCartAttributes } from "@/lib/ga";
 import { spendRewardCodes } from "@/lib/spendReward";
 
 /**
@@ -47,7 +48,7 @@ export const useShopifyCheckout = () => {
       // A claimed "$50 off $1,000" reward goes along as a discount code.
       const cart = await createShopifyCartWithLines(
         lines,
-        adClickCartAttributes(),
+        [...adClickCartAttributes(), ...gaCartAttributes()],
         spendRewardCodes(getTotalPrice()),
       );
 
