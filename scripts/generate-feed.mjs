@@ -402,8 +402,8 @@ const SUBCATEGORIES = {
   "loft-beds": ["low-loft", "mid-loft", "high-loft", "loft-with-desk", "loft-with-slide", "corner-loft"],
   "single-beds": ["platform", "house-bed", "floor-bed", "traditional", "trundle-bed"],
   "accessories": ["storage", "desks", "bookcases-shelves", "nightstands"],
-  "dining": ["dining-tables", "dining-chairs", "dining-benches", "bar-counter-chairs", "dining-sets", "round-dining-tables", "kitchen-tables", "counter-stools", "bar-stools", "mid-century-modern"],
-  "living": ["coffee-tables", "console-tables", "side-tables", "sideboards", "tv-stands", "shelves", "entryway", "round-coffee-tables", "console-tables-with-storage", "mid-century-modern"],
+  "dining": ["dining-tables", "dining-chairs", "dining-benches", "bar-counter-chairs", "dining-sets", "round-dining-tables", "kitchen-tables", "counter-stools", "bar-stools", "mid-century-modern", "dining-chair-sets", "upholstered-dining-chairs", "large-dining-tables", "counter-height-tables"],
+  "living": ["coffee-tables", "console-tables", "side-tables", "sideboards", "tv-stands", "shelves", "entryway", "round-coffee-tables", "console-tables-with-storage", "mid-century-modern", "small-console-tables"],
 };
 
 const SUB_TAG_PATTERNS = {
@@ -439,6 +439,11 @@ const SUB_TAG_PATTERNS = {
   "round-coffee-tables": ["round coffee table"],
   "console-tables-with-storage": ["console table with"],
   "mid-century-modern": ["mid-century modern"],
+  "dining-chair-sets": ["dining chair (set of"],
+  "upholstered-dining-chairs": ["upholstered dining chair", "brio dining chair", "sereno dining chair", "elio dining chair", "chesnee dining chair", "ernesto dining armchair"],
+  "large-dining-tables": ["dining table - 84", "dining table - 94"],
+  "counter-height-tables": ["counter height dining table", "counter height dining set"],
+  "small-console-tables": ["console table - 36", "console table with shelf - 36"],
 };
 
 const SUB_TYPE_PATTERNS = {
