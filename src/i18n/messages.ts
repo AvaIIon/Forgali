@@ -320,6 +320,7 @@ const en = {
   "reviews.showMore": "Show more reviews",
   "reviews.loading": "Loading reviews…",
   "reviews.includesPb": "Includes reviews collected by Plank & Beam, the maker of this piece.",
+  "reviews.includesMl": "Includes reviews collected by Max & Lily, the maker of this piece.",
   "reviews.empty":
     "No reviews yet. If this piece is in your home, tell other shoppers how it turned out.",
   "reviews.write": "Write a review",
@@ -1072,6 +1073,7 @@ const fr: Record<keyof typeof en, string> = {
   "reviews.showMore": "Afficher plus d'avis",
   "reviews.loading": "Chargement des avis…",
   "reviews.includesPb": "Comprend des avis recueillis par Plank & Beam, le fabricant de ce meuble.",
+  "reviews.includesMl": "Comprend des avis recueillis par Max & Lily, le fabricant de ce meuble.",
   "reviews.empty":
     "Aucun avis pour l'instant. Si ce meuble est chez vous, dites aux autres clients ce que vous en pensez.",
   "reviews.write": "Rédiger un avis",
