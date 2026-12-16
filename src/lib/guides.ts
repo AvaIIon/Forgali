@@ -921,7 +921,7 @@ export const GUIDES: Guide[] = [
         ],
         links: [
           { label: "Entryway bench size guide", href: "/guides/entryway-bench-size" },
-          { label: "Dining tables", href: "/category/dining?subcategory=dining-tables" },
+          { label: "Mid-Century Modern dining tables and benches", href: "/category/dining?subcategory=mid-century-modern" },
         ],
       },
       {

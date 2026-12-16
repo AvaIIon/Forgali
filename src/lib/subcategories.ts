@@ -51,6 +51,7 @@ export const categorySubcategories: Record<string, Array<{ slug: string; name: s
     { slug: 'kitchen-tables', name: 'Kitchen Tables' },
     { slug: 'counter-stools', name: 'Counter Stools' },
     { slug: 'bar-stools', name: 'Bar Stools' },
+    { slug: 'mid-century-modern', name: 'Mid-Century Modern' },
   ],
   'living': [
     { slug: 'coffee-tables', name: 'Coffee Tables' },

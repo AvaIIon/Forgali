@@ -795,6 +795,45 @@ const BED_SEO: Record<string, CategorySeo> = {
       { q: "Does the set ship free?", a: "Yes. Every set ships free, with no duties or brokerage fees." },
     ],
   },
+  "dining|mid-century-modern": {
+    seoTitle: "Mid-Century Modern Dining Table & Bench Canada | Forgali",
+    seoDescription: "Mid-Century Modern dining in knot-free solid wood: a 72-inch table for six, a 48-inch kitchen table, a 59-inch bench and a set with two benches. Free shipping.",
+    h1: "Mid-Century Modern Dining Tables and Benches",
+    lead: "Tapered-leg dining tables and a matching bench in knot-free solid wood.",
+    intro: "The Mid-Century Modern dining pieces have the tapered legs and plain tops of 1950s and 60s design, in knot-free solid wood with a hand-applied, low-VOC finish. There are four: a 72-inch dining table that seats six, a 48-inch kitchen table that seats four, a 59-inch dining bench that seats three, and a dining set that pairs the 72-inch table with two benches.\n\nThe 72-inch table is 72 by 35.75 inches and 30 inches high, with a top split into three panels that makes it easier to move. The 48-inch kitchen table is 48 by 32 inches and 30 inches high, with a two-panel top. Both tables come in Black.",
+    sections: [
+      {
+        h2: "Mid-century dining bench",
+        body: "The dining bench is 58.75 inches long, 13.75 inches deep and 17.75 inches high, on angled, tapered legs, in Walnut or Black. It seats three along one side of the 72-inch table, so you can run the bench down one side and chairs down the other. It also works as an entryway or end-of-bed bench. For a bench on both sides, the dining set comes with two benches that slide fully under the table when not in use.",
+        links: [
+          { label: "All dining benches", href: "/category/dining?subcategory=dining-benches" },
+          { label: "Dining bench vs chairs guide", href: "/guides/dining-bench-vs-chairs" },
+        ],
+      },
+      {
+        h2: "Mid-century modern dining table or kitchen table?",
+        body: "Measure the room first. The 72-inch table fits a 10 by 12 foot room with space to pull the chairs out, and seats six at 24 inches each. The 48-inch kitchen table suits an eat-in kitchen, a condo or an apartment and seats four, or two on a bench along a wall side. Either one doubles as a desk or a craft table.",
+        links: [
+          { label: "Dining table size guide", href: "/guides/dining-table-size" },
+          { label: "Small kitchen tables", href: "/category/dining?subcategory=kitchen-tables" },
+        ],
+      },
+      {
+        h2: "Match the living room",
+        body: "The Mid-Century Modern living room pieces use the same tapered legs: coffee tables, side tables, a console with storage, sideboards, a TV stand and entryway benches.",
+        links: [
+          { label: "Mid-Century Modern living room furniture", href: "/category/living?subcategory=mid-century-modern" },
+          { label: "Mid-century modern style guide", href: "/guides/mid-century-modern-furniture" },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Is the Mid-Century Modern dining furniture solid wood?", a: "Yes. The tables and the bench are knot-free solid wood with a hand-applied, low-VOC finish." },
+      { q: "How many people does the Mid-Century Modern dining table seat?", a: "Six at the 72-inch table, or four at the 48-inch kitchen table. The 59-inch bench seats three." },
+      { q: "What finishes are available?", a: "The 72-inch table, the 48-inch kitchen table and the dining set come in Black. The 59-inch bench comes in Walnut or Black." },
+      { q: "Is shipping free?", a: "Yes. Every piece ships free." },
+    ],
+  },
   "living": {
     seoTitle: "Plank & Beam Living Room Furniture Canada | Forgali",
     seoDescription: "Shop Plank & Beam solid wood coffee tables, console tables, side tables, sideboards, TV stands and entryway benches in Canada. Free shipping and 30-day returns.",
@@ -1107,9 +1146,9 @@ const BED_SEO: Record<string, CategorySeo> = {
     ],
   },
   "living|entryway": {
-    seoTitle: "Entryway Bench Canada - Solid Wood, 8 Finishes | Forgali",
+    seoTitle: "Mid-Century Modern Entryway Bench Canada | Forgali",
     seoDescription: "Mid-Century Modern entryway benches in solid pine and birch, 41 and 56 inches, rated to 275 pounds, in eight finishes from $176 CAD. Free shipping.",
-    h1: "Entryway Benches",
+    h1: "Mid-Century Modern Entryway Benches",
     lead: "Solid wood entryway benches in eight finishes.",
     intro: "An entryway bench is somewhere to sit and pull your boots off, and in a Canadian winter that matters more than it does anywhere else. The Mid-Century Modern bench has a slatted solid wood seat on tapered legs, a frame of solid pine and birch with metal-on-metal connections, and a 275-pound weight rating. The 41-inch bench fits a condo entry or the end of a bed, and the 56-inch bench suits a mudroom, a hallway or the foot of a queen bed.\n\nBoth lengths come in eight finishes: Pecan, Walnut, Natural and Black for a wood look, and White, Clay, Teal and Yellow if the entry needs some colour. Finishes are low-VOC. The same bench works at the end of a dining table, as extra seating in a living room or on a covered porch.",
     sections: [
@@ -1146,7 +1185,7 @@ const BED_SEO: Record<string, CategorySeo> = {
           { label: "Side tables", href: "/category/living?subcategory=side-tables" },
           { label: "Sideboards", href: "/category/living?subcategory=sideboards" },
           { label: "TV stands", href: "/category/living?subcategory=tv-stands" },
-          { label: "Mid-century dining tables", href: "/category/dining?subcategory=dining-tables" },
+          { label: "Mid-Century Modern dining tables and benches", href: "/category/dining?subcategory=mid-century-modern" },
           { label: "Mid-century modern style guide", href: "/guides/mid-century-modern-furniture" },
         ],
       },
@@ -1176,7 +1215,7 @@ const BED_SEO: Record<string, CategorySeo> = {
     faqs: [
       { q: "Is the Mid-Century Modern collection solid wood?", a: "Yes, apart from the melamine side table with storage. Tables and benches are knot-free solid wood, and the sideboards and TV stand are solid pine with engineered wood back panels." },
       { q: "What finishes does the collection come in?", a: "Walnut, Pecan, Blonde and Black across the collection. The entryway bench adds White, Clay, Teal, Yellow and Natural." },
-      { q: "Does the collection include dining furniture?", a: "Yes. The Mid-Century Modern dining table, kitchen table, dining bench and dining set with benches are in the dining range in the same finishes." },
+      { q: "Does the collection include dining furniture?", a: "Yes. The Mid-Century Modern dining table, kitchen table, dining bench and dining set with benches have their own page in the dining range." },
       { q: "Is shipping free?", a: "Yes. Every piece ships free." },
     ],
   },
