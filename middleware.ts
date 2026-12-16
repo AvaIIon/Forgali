@@ -376,6 +376,13 @@ function renderHead(h: Head, locale: Locale): string {
   return lines.join("\n    ");
 }
 
+/** The first few Plank & Beam reviews of a product: printed in the server
+ *  HTML (productBody) and listed as `review` items in the Product JSON-LD. */
+function syndicatedHeads(handle: string): ProductReview[] {
+  const heads = (syndicatedReviewHeads as unknown as Record<string, unknown>)[handle];
+  return hasOwn(syndicatedReviewHeads, handle) && Array.isArray(heads) ? heads.filter(isValidReview) : [];
+}
+
 // Mirrors ProductPage.tsx: title/description fallback, Product JSON-LD with
 // brand Forgali, first-variant price + SKU, the shared shipping/returns terms
 // (merchantPolicy.ts), and the aggregateRating the page shows (reviewJsonLd in
@@ -417,7 +424,7 @@ function productHead(handle: string, m: ProductMeta): Head {
           },
         }
       : {}),
-    ...reviewJsonLd(handle),
+    ...reviewJsonLd(handle, syndicatedHeads(handle)),
   };
   return {
     title: m.st || `${m.t} | Forgali`,
@@ -699,9 +706,7 @@ function productBody(handle: string, m: ProductMeta): string | null {
   // JavaScript still read them: Forgali's own in full, then the first few of
   // the Plank & Beam reviews the hydrated page loads, each labelled with its
   // source. The counts are the page's own (displaySummary).
-  const heads = (syndicatedReviewHeads as unknown as Record<string, unknown>)[handle];
-  const syndicated: ProductReview[] =
-    hasOwn(syndicatedReviewHeads, handle) && Array.isArray(heads) ? heads.filter(isValidReview) : [];
+  const syndicated = syndicatedHeads(handle);
   const reviewList = REVIEWS_PAUSED ? [] : [...reviewsFor(handle), ...syndicated];
   const reviewSummary = displaySummary(handle);
   const reviewCount = reviewList.length ? reviewSummary.count : 0;
