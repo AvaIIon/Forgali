@@ -1,5 +1,5 @@
 import { REVIEWS } from "../data/reviews";
-import { SYNDICATED_REVIEW_INDEX } from "../data/syndicatedReviewIndex";
+import { SYNDICATED_REVIEW_INDEX, SYNDICATED_REVIEW_SOURCE } from "../data/syndicatedReviewIndex";
 
 // Product reviews.
 //
@@ -30,6 +30,9 @@ import { SYNDICATED_REVIEW_INDEX } from "../data/syndicatedReviewIndex";
 //   writes the reviews to public/reviews/<handle>.json (all of them, loaded by
 //   the page), src/data/syndicated-review-heads.json (the first few, for the
 //   server-rendered HTML) and src/data/syndicatedReviewIndex.ts (star counts).
+//   Reviews from Max & Lily (`source: "maxandlily"`) work the same way for the
+//   bedroom pieces: scripts/import-max-and-lily-reviews.py adds them to the
+//   same three places (owner's request, 2026-12-16).
 //   They carry no source line on the page (removed at the owner's request, 2026-12-08).
 //   Structured data: their ratings ARE counted in the Product aggregateRating
 //   (owner's decision, 2026-12-08, made knowing the risk). Google's review
@@ -67,7 +70,7 @@ export interface ProductReview {
   /** The customer was offered something in return for a review. */
   incentivized?: boolean;
   /** Set on reviews first posted on the maker's own site. */
-  source?: "plankandbeam";
+  source?: "plankandbeam" | "maxandlily";
   /** Our public answer, if we wrote one. */
   reply?: { body: string; date: string };
 }
@@ -126,7 +129,19 @@ export function syndicatedBreakdown(handle: string): ReviewSummary["breakdown"] 
   return hasOwn(SYNDICATED_REVIEW_INDEX, handle) ? SYNDICATED_REVIEW_INDEX[handle] : null;
 }
 
-/** What the page shows: Forgali's own reviews plus the Plank & Beam ones. */
+/** Whose reviews a product's syndicated ones are: the maker's, Plank & Beam
+ *  for dining and living pieces, Max & Lily for bedroom pieces. Null when the
+ *  product has none. */
+export function syndicatedSource(handle: string): "plankandbeam" | "maxandlily" | null {
+  if (!hasOwn(SYNDICATED_REVIEW_INDEX, handle)) return null;
+  return hasOwn(SYNDICATED_REVIEW_SOURCE, handle) ? "maxandlily" : "plankandbeam";
+}
+
+/** The message key of the "Includes reviews collected by …" note. */
+export const syndicatedNoteKey = (handle: string): "reviews.includesPb" | "reviews.includesMl" =>
+  syndicatedSource(handle) === "maxandlily" ? "reviews.includesMl" : "reviews.includesPb";
+
+/** What the page shows: Forgali's own reviews plus the maker's. */
 export function displaySummary(handle: string): ReviewSummary {
   if (REVIEWS_PAUSED) return summarize([]);
   const own = summarize(reviewsFor(handle));
