@@ -41,8 +41,8 @@ export interface Guide {
 export const GUIDES: Guide[] = [
   {
     slug: "dining-table-size",
-    title: "What Size Dining Table Do You Need? A Canadian Sizing Guide | Forgali",
-    description: "How to pick a dining table size for your room and your household: seats per length, round vs rectangular, clearance to walls, and which solid wood tables fit a condo, a kitchen or a full dining room.",
+    title: "Dining Table Size and Height: Standard Dimensions | Forgali",
+    description: "A standard dining table is 30 inches high and 32 to 38 inches wide. Sizes by seats: 48 inches for four, 72 for six, 84 to 94 for eight. Plus round vs rectangular.",
     h1: "What Size Dining Table Do You Need?",
     lead: "Measure the room, count the people you feed most weeks, and the right table length follows. This guide covers seats per size, round versus rectangular, and how much clearance to leave.",
     updated: "2026-11-24",
@@ -371,8 +371,8 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "console-table-behind-sofa",
-    title: "Console Table Sizing: Behind a Sofa or in an Entryway | Forgali",
-    description: "How wide and how tall a console table should be behind a sofa or in a hallway, the clearance to leave in an entryway, and when to choose a console with a shelf or cabinet.",
+    title: "Sofa Table vs Console Table: Height and Size Guide | Forgali",
+    description: "The table behind a couch is a sofa table: a console 30 to 32 inches high, 12 to 14 inches deep and a few inches shorter than the sofa. How to size yours.",
     h1: "Console Table Sizing: Behind a Sofa or in an Entryway",
     lead: "A console table is a narrow table for a wall or the back of a sofa. The width and height depend entirely on what it sits against, so measure that first.",
     updated: "2026-11-24",
