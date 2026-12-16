@@ -36,8 +36,9 @@ import { SYNDICATED_REVIEW_INDEX } from "../data/syndicatedReviewIndex";
 //   snippet rules say "Don't aggregate reviews or ratings from other
 //   websites"; if Google acts on that, the site can lose its rich results
 //   until this is undone. To undo it, set SYNDICATED_IN_SCHEMA to false below:
-//   the markup then goes back to Forgali's own reviews only. The individual
-//   `review` items in the markup are always Forgali's own.
+//   the markup then goes back to Forgali's own reviews only. The first few
+//   Plank & Beam reviews the page shows are also listed as `review` items
+//   (owner's request, 2026-12-16); the same switch removes them.
 
 // PAUSE SWITCH. While this is true the site behaves as it did before reviews
 // were added: no stars under the product title, no review section or review
@@ -152,15 +153,43 @@ const JSONLD_REVIEW_LIMIT = 10;
  *  of this file before changing it; `false` is the cautious setting. */
 export const SYNDICATED_IN_SCHEMA = true;
 
+/** The Plank & Beam reviews that go in the markup as `review` items: the
+ *  first few of the list the page shows (the same ones middleware.ts prints
+ *  in the server HTML), so every marked-up review is one a visitor can read. */
+export const SYNDICATED_JSONLD_LIMIT = 5;
+
+const reviewItem = (r: ProductReview): Record<string, unknown> => ({
+  "@type": "Review",
+  author: { "@type": "Person", name: r.author },
+  datePublished: r.date,
+  ...(r.title ? { name: r.title } : {}),
+  reviewBody: r.body,
+  reviewRating: {
+    "@type": "Rating",
+    ratingValue: String(r.rating),
+    bestRating: "5",
+    worstRating: "1",
+  },
+});
+
 /** `aggregateRating` + `review` for a product's JSON-LD. The rating is the one
  *  the page shows (displaySummary) when SYNDICATED_IN_SCHEMA is on, else
- *  Forgali's own reviews only. `review` items are always Forgali's own. Empty
- *  object when there is nothing to rate, so nothing is ever claimed. */
-export function reviewJsonLd(handle: string): Record<string, unknown> {
+ *  Forgali's own reviews only. `review` items are Forgali's own first, then
+ *  (only while SYNDICATED_IN_SCHEMA is on) the first few Plank & Beam reviews
+ *  passed in as `shown`, which must be ones the page displays. Empty object
+ *  when there is nothing to rate, so nothing is ever claimed. */
+export function reviewJsonLd(
+  handle: string,
+  shown: ProductReview[] = [],
+): Record<string, unknown> {
   if (REVIEWS_PAUSED) return {};
   const reviews = reviewsFor(handle).filter((r) => !r.source);
   const s = SYNDICATED_IN_SCHEMA ? displaySummary(handle) : summarize(reviews);
   if (!s.count) return {};
+  const extra = SYNDICATED_IN_SCHEMA
+    ? shown.filter((r) => r.source).slice(0, SYNDICATED_JSONLD_LIMIT)
+    : [];
+  const items = [...reviews, ...extra].slice(0, JSONLD_REVIEW_LIMIT);
   return {
     aggregateRating: {
       "@type": "AggregateRating",
@@ -169,23 +198,7 @@ export function reviewJsonLd(handle: string): Record<string, unknown> {
       bestRating: "5",
       worstRating: "1",
     },
-    ...(reviews.length
-      ? {
-          review: reviews.slice(0, JSONLD_REVIEW_LIMIT).map((r) => ({
-            "@type": "Review",
-            author: { "@type": "Person", name: r.author },
-            datePublished: r.date,
-            ...(r.title ? { name: r.title } : {}),
-            reviewBody: r.body,
-            reviewRating: {
-              "@type": "Rating",
-              ratingValue: String(r.rating),
-              bestRating: "5",
-              worstRating: "1",
-            },
-          })),
-        }
-      : {}),
+    ...(items.length ? { review: items.map(reviewItem) } : {}),
   };
 }
 
