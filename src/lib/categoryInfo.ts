@@ -1,3 +1,6 @@
+import type { Locale } from "../i18n/locale";
+import { frenchEditorial, ownEntry } from "../i18n/editorial";
+
 // Generic per-category header + SEO fallback copy, keyed by URL slug.
 //
 // Shared by CategoryPage (H1/lead + <Seo> fallback) AND middleware.ts (per-URL
@@ -37,4 +40,11 @@ export const categoryInfoMap: Record<string, { title: string; description: strin
     title: "Living",
     description: "Solid wood coffee tables, console and side tables, sideboards, TV stands, and shelving that bring warmth to every living space."
   }
+};
+
+/** Header + SEO fallback copy for a category in `locale` (English until French is loaded). */
+export const categoryInfoFor = (slug: string, locale: Locale = "en") => {
+  const en = Object.prototype.hasOwnProperty.call(categoryInfoMap, slug) ? categoryInfoMap[slug] : undefined;
+  if (!en || locale !== "fr") return en;
+  return ownEntry(frenchEditorial()?.categoryInfo, slug) ?? en;
 };
