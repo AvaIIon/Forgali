@@ -78,6 +78,7 @@ import {
   leadDescription,
   ratingForSnippet,
   reviewJsonLd,
+  syndicatedNoteKey,
   reviewsFor,
   type ProductReview,
 } from "./src/lib/reviews";
@@ -721,7 +722,7 @@ function productBody(handle: string, m: ProductMeta): string | null {
           reviewCount === 1
             ? EN["reviews.basedOnOne"]
             : interpolate(EN["reviews.basedOnMany"], { count: reviewCount })
-        )}.${syndicated.length ? ` ${esc(EN["reviews.includesPb"])}` : ""}</p>` +
+        )}.${syndicated.length ? ` ${esc(EN[syndicatedNoteKey(handle)])}` : ""}</p>` +
         reviewList
           .map(
             (r) =>
