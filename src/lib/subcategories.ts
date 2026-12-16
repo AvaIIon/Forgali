@@ -6,7 +6,7 @@ import type { ConvertedProduct } from "@/services/shopifyService";
 // Predefined subcategories per category (matched to Shopify tags/productType).
 // Tabs with zero matching products are hidden by SubcategoryTabs at render
 // time, so a dead tab can never strand shoppers on "No products found".
-export const categorySubcategories: Record<string, Array<{ slug: string; name: string }>> = {
+export const categorySubcategories: Record<string, Array<{ slug: string; name: string; tab?: boolean }>> = {
   'bunk-beds': [
     { slug: 'twin-over-twin', name: 'Twin Over Twin' },
     { slug: 'twin-over-full', name: 'Twin Over Full' },
@@ -52,6 +52,13 @@ export const categorySubcategories: Record<string, Array<{ slug: string; name: s
     { slug: 'counter-stools', name: 'Counter Stools' },
     { slug: 'bar-stools', name: 'Bar Stools' },
     { slug: 'mid-century-modern', name: 'Mid-Century Modern' },
+    // Search landing pages (2026-12): `tab: false` keeps them out of the tab
+    // row unless the shopper is on that view, so the row stays short. They are
+    // linked from the parent pages' copy, the crawlable list and the sitemap.
+    { slug: 'dining-chair-sets', name: 'Chair Sets', tab: false },
+    { slug: 'upholstered-dining-chairs', name: 'Upholstered Chairs', tab: false },
+    { slug: 'large-dining-tables', name: '84" & 94" Tables', tab: false },
+    { slug: 'counter-height-tables', name: 'Counter Height Tables', tab: false },
   ],
   'living': [
     { slug: 'coffee-tables', name: 'Coffee Tables' },
@@ -64,6 +71,7 @@ export const categorySubcategories: Record<string, Array<{ slug: string; name: s
     { slug: 'round-coffee-tables', name: 'Round Coffee Tables' },
     { slug: 'console-tables-with-storage', name: 'Consoles with Storage' },
     { slug: 'mid-century-modern', name: 'Mid-Century Modern' },
+    { slug: 'small-console-tables', name: '36" Consoles', tab: false },
   ],
 };
 
@@ -107,6 +115,11 @@ const subcategoryTagPatterns: Record<string, string[]> = {
   'round-coffee-tables': ['round coffee table'],
   'console-tables-with-storage': ['console table with'],
   'mid-century-modern': ['mid-century modern'],
+  'dining-chair-sets': ['dining chair (set of'],
+  'upholstered-dining-chairs': ['upholstered dining chair', 'brio dining chair', 'sereno dining chair', 'elio dining chair', 'chesnee dining chair', 'ernesto dining armchair'],
+  'large-dining-tables': ['dining table - 84', 'dining table - 94'],
+  'counter-height-tables': ['counter height dining table', 'counter height dining set'],
+  'small-console-tables': ['console table - 36', 'console table with shelf - 36'],
 };
 
 // Furniture subcategories match on Shopify productType (authoritative for the
