@@ -1,15 +1,19 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { BadgeCheck, Star } from "lucide-react";
+import * as Dialog from "@radix-ui/react-dialog";
+import { BadgeCheck, ChevronLeft, ChevronRight, Star, X } from "lucide-react";
 import { useLocale } from "@/i18n/LocaleContext";
 import {
   displaySummary,
   formatAverage,
   formatReviewDate,
   isValidReview,
+  orderForDisplay,
+  reviewPhotos,
   reviewsFor,
   syndicatedBreakdown,
   syndicatedReviewsUrl,
   type ProductReview,
+  type ReviewPhoto,
 } from "@/lib/reviews";
 import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from "@/lib/web3forms";
 
@@ -25,9 +29,11 @@ import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from "@/lib/web3forms";
  *
  * Reviews from plankandbeam.com (shown with the maker's permission) are loaded
  * from /reviews/<handle>.json when the section comes near the screen, listed
- * after Forgali's own and labelled with their source. The star counts are in
- * the build, so the average shows at once. The rules for both kinds live at
- * the top of src/lib/reviews.ts.
+ * after Forgali's own. The star counts are in the build, so the average shows
+ * at once. The rules for both kinds live at the top of src/lib/reviews.ts.
+ *
+ * Order: 5-star reviews with customer photos first, then the rest. Photos show
+ * as small squares under the review and open larger when clicked.
  *
  * Deep link: /product/<handle>#write-review opens the form and scrolls to it.
  * Use that link in review-request emails.
@@ -97,6 +103,8 @@ export const ProductReviews = ({ handle, productName }: Props) => {
   const [syndicated, setSyndicated] = useState<ProductReview[] | null>(null);
   const [syndicatedDone, setSyndicatedDone] = useState(!hasSyndicated);
   const [visibleCount, setVisibleCount] = useState(INITIAL_VISIBLE);
+  // The enlarged photo: which review's set and which picture in it.
+  const [viewer, setViewer] = useState<{ photos: ReviewPhoto[]; index: number; author: string } | null>(null);
   const [formOpen, setFormOpen] = useState(false);
   const [status, setStatus] = useState<SendState>("idle");
   const [rating, setRating] = useState(0);
@@ -208,7 +216,9 @@ export const ProductReviews = ({ handle, productName }: Props) => {
     }
   };
 
-  const reviews = [...own, ...(syndicated ?? [])];
+  const reviews = orderForDisplay([...own, ...(syndicated ?? [])]);
+  const stepViewer = (by: number) =>
+    setViewer((v) => (v ? { ...v, index: (v.index + by + v.photos.length) % v.photos.length } : v));
   const visible = reviews.slice(0, visibleCount);
   const inputClass = "w-full px-4 py-2 border border-border rounded-lg bg-background";
   const shownRating = hoverRating || rating;
@@ -291,6 +301,36 @@ export const ProductReviews = ({ handle, productName }: Props) => {
                       </p>
                     )}
                     <p className="mt-3 leading-relaxed whitespace-pre-line">{r.body}</p>
+                    {reviewPhotos(r).length > 0 && (
+                      <ul className="mt-3 flex flex-wrap gap-2">
+                        {reviewPhotos(r).map((p, i, all) => (
+                          <li key={p.thumb}>
+                            <button
+                              type="button"
+                              onClick={() => setViewer({ photos: all, index: i, author: r.author })}
+                              aria-label={t("reviews.photoOpen", { author: r.author })}
+                              className="block w-20 h-20 sm:w-24 sm:h-24 rounded-lg overflow-hidden border border-border bg-secondary hover:opacity-90 transition-opacity focus:outline-none focus-visible:ring-2 focus-visible:ring-brand-accent"
+                            >
+                              <img
+                                src={p.thumb}
+                                alt={t("reviews.photoAlt", { author: r.author, name: productName })}
+                                loading="lazy"
+                                decoding="async"
+                                width={96}
+                                height={96}
+                                referrerPolicy="no-referrer"
+                                className="w-full h-full object-cover"
+                                // A picture the host no longer has: drop its square.
+                                onError={(e) => {
+                                  const li = e.currentTarget.closest("li");
+                                  if (li) li.style.display = "none";
+                                }}
+                              />
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                     {r.incentivized && (
                       <p className="text-xs text-muted-foreground mt-2">{t("reviews.incentivized")}</p>
                     )}
@@ -329,6 +369,67 @@ export const ProductReviews = ({ handle, productName }: Props) => {
             )}
           </div>
         )}
+
+        {/* The enlarged customer photo */}
+        <Dialog.Root open={viewer !== null} onOpenChange={(open) => !open && setViewer(null)}>
+          <Dialog.Portal>
+            <Dialog.Overlay className="fixed inset-0 z-50 bg-black/85" />
+            <Dialog.Content
+              aria-describedby={undefined}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowLeft") stepViewer(-1);
+                if (e.key === "ArrowRight") stepViewer(1);
+              }}
+              onClick={(e) => {
+                // A click on the dark area around the picture closes it.
+                if (e.target === e.currentTarget) setViewer(null);
+              }}
+              className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-10 focus:outline-none"
+            >
+              <Dialog.Title className="sr-only">
+                {viewer ? t("reviews.photoAlt", { author: viewer.author, name: productName }) : ""}
+              </Dialog.Title>
+              {viewer && (
+                <img
+                  key={viewer.photos[viewer.index].url}
+                  src={viewer.photos[viewer.index].url}
+                  alt={t("reviews.photoAlt", { author: viewer.author, name: productName })}
+                  referrerPolicy="no-referrer"
+                  className="max-w-full max-h-full object-contain rounded-lg bg-black/40"
+                />
+              )}
+              <Dialog.Close
+                aria-label={t("reviews.photoClose")}
+                className="absolute top-3 right-3 p-2 rounded-full bg-black/60 text-white hover:bg-black/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <X className="w-6 h-6" />
+              </Dialog.Close>
+              {viewer && viewer.photos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => stepViewer(-1)}
+                    aria-label={t("reviews.photoPrev")}
+                    className="absolute left-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 text-white hover:bg-black/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    <ChevronLeft className="w-6 h-6" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => stepViewer(1)}
+                    aria-label={t("reviews.photoNext")}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/60 text-white hover:bg-black/80 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  >
+                    <ChevronRight className="w-6 h-6" />
+                  </button>
+                  <p className="absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-black/60 text-white text-sm tabular-nums">
+                    {viewer.index + 1} / {viewer.photos.length}
+                  </p>
+                </>
+              )}
+            </Dialog.Content>
+          </Dialog.Portal>
+        </Dialog.Root>
 
         {/* The form */}
         <div ref={formRef} id="write-review" className="scroll-mt-24">
