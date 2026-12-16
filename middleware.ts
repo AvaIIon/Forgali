@@ -76,8 +76,10 @@ import {
   formatReviewDate,
   isValidReview,
   leadDescription,
+  orderForDisplay,
   ratingForSnippet,
   reviewJsonLd,
+  reviewPhotos,
   reviewsFor,
   type ProductReview,
 } from "./src/lib/reviews";
@@ -702,7 +704,7 @@ function productBody(handle: string, m: ProductMeta): string | null {
   const heads = (syndicatedReviewHeads as unknown as Record<string, unknown>)[handle];
   const syndicated: ProductReview[] =
     hasOwn(syndicatedReviewHeads, handle) && Array.isArray(heads) ? heads.filter(isValidReview) : [];
-  const reviewList = REVIEWS_PAUSED ? [] : [...reviewsFor(handle), ...syndicated];
+  const reviewList = REVIEWS_PAUSED ? [] : orderForDisplay([...reviewsFor(handle), ...syndicated]);
   const reviewSummary = displaySummary(handle);
   const reviewCount = reviewList.length ? reviewSummary.count : 0;
   const ratingLine = reviewCount
@@ -734,6 +736,16 @@ function productBody(handle: string, m: ProductMeta): string | null {
                 .filter(Boolean)
                 .map((p) => `<p style="margin:0 0 8px;line-height:1.6;">${esc(p)}</p>`)
                 .join("") +
+              (reviewPhotos(r).length
+                ? `<p style="margin:0 0 8px;">${reviewPhotos(r)
+                    .map(
+                      (ph) =>
+                        `<a href="${esc(ph.url)}" rel="nofollow noopener"><img src="${esc(ph.thumb)}" alt="${esc(
+                          interpolate(EN["reviews.photoAlt"], { author: r.author, name: m.t })
+                        )}" width="96" height="96" loading="lazy" referrerpolicy="no-referrer" style="width:96px;height:96px;object-fit:cover;border-radius:8px;margin:0 8px 0 0;"></a>`
+                    )
+                    .join("")}</p>`
+                : "") +
               (r.incentivized ? `<p style="margin:0 0 8px;font-size:0.8rem;">${esc(EN["reviews.incentivized"])}</p>` : "") +
               (r.reply
                 ? `<p style="margin:0 0 4px;font-weight:600;font-size:0.875rem;">${esc(EN["reviews.replyFrom"])}</p><p style="margin:0 0 8px;line-height:1.6;">${esc(r.reply.body)}</p>`
