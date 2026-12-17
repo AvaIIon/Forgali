@@ -137,9 +137,15 @@ export function syndicatedSource(handle: string): "plankandbeam" | "maxandlily" 
   return hasOwn(SYNDICATED_REVIEW_SOURCE, handle) ? "maxandlily" : "plankandbeam";
 }
 
-/** The message key of the "Includes reviews collected by …" note. */
-export const syndicatedNoteKey = (handle: string): "reviews.includesPb" | "reviews.includesMl" =>
-  syndicatedSource(handle) === "maxandlily" ? "reviews.includesMl" : "reviews.includesPb";
+/** The message key of the "Includes reviews collected by …" note, or null
+ *  when the product shows none: Max & Lily's reviews carry no note. */
+export const syndicatedNoteKey = (handle: string): "reviews.includesPb" | null =>
+  syndicatedSource(handle) === "plankandbeam" ? "reviews.includesPb" : null;
+
+/** Whether a review shows the "received a discount" line. Max & Lily's
+ *  reviews never do. */
+export const showsIncentiveNote = (r: { incentivized?: boolean; source?: string }): boolean =>
+  !!r.incentivized && r.source !== "maxandlily";
 
 /** What the page shows: Forgali's own reviews plus the maker's. */
 export function displaySummary(handle: string): ReviewSummary {
