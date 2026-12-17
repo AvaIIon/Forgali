@@ -1674,6 +1674,11 @@ const SUBCATEGORY_NAMES_FR: Record<string, string> = {
   "round-coffee-tables": "Tables basses rondes",
   "console-tables-with-storage": "Consoles avec rangement",
   "mid-century-modern": "Mid-century moderne",
+  "dining-chair-sets": "Ensembles de chaises",
+  "upholstered-dining-chairs": "Chaises rembourrées",
+  "large-dining-tables": "Tables de 84 et 94 po",
+  "counter-height-tables": "Tables hauteur comptoir",
+  "small-console-tables": "Consoles de 36 po",
 };
 
 /** Category name for a slug: French map in French, else the English `fallback`. */

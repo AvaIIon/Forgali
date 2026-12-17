@@ -467,6 +467,8 @@ const BED_SEO: Record<string, CategorySeo> = {
         links: [
           { label: "Round and oval dining tables", href: "/category/dining?subcategory=round-dining-tables" },
           { label: "48-inch kitchen tables", href: "/category/dining?subcategory=kitchen-tables" },
+          { label: "Large dining tables, 84 and 94 inch", href: "/category/dining?subcategory=large-dining-tables" },
+          { label: "Counter height dining tables", href: "/category/dining?subcategory=counter-height-tables" },
           { label: "Dining table size guide", href: "/guides/dining-table-size" },
         ],
       },
@@ -581,6 +583,7 @@ const BED_SEO: Record<string, CategorySeo> = {
         h2: "Wood seat or upholstered?",
         body: "Wood-seat chairs such as the Windsor, Lido and Solid Wood chair are the easiest to keep clean and the most durable with children. Upholstered seats on the Elio, Brio, Loar and Sereno are more comfortable for long dinners. The Chesnee is the middle ground: a cushioned seat under a slipcover you can take off and wash.",
         links: [
+          { label: "Upholstered dining chairs", href: "/category/dining?subcategory=upholstered-dining-chairs" },
           { label: "Dining sets with chairs included", href: "/category/dining?subcategory=dining-sets" },
           { label: "Dining benches", href: "/category/dining?subcategory=dining-benches" },
         ],
@@ -592,6 +595,7 @@ const BED_SEO: Record<string, CategorySeo> = {
           { label: "Solid Wood dining chairs, set of 4", href: "/product/solid-wood-dining-chair-set-of-4" },
           { label: "Windsor dining chairs, set of 4", href: "/product/windsor-dining-chair-set-of-4" },
           { label: "Solid Wood dining chairs, set of 2", href: "/product/solid-wood-dining-chair-set-of-2" },
+          { label: "All dining chair sets of 2 and 4", href: "/category/dining?subcategory=dining-chair-sets" },
         ],
       },
       {
@@ -958,6 +962,7 @@ const BED_SEO: Record<string, CategorySeo> = {
         h2: "Console table sizes for an entryway or behind a sofa",
         body: "For an entryway, leave at least 36 inches of clear walkway in front of the table, which usually means a 36 or 46 inch console. Behind a sofa, choose a console a few inches shorter than the sofa and no taller than the sofa back: the 56 and 66 inch consoles fit most three-seat sofas.",
         links: [
+          { label: "Small console tables, 36 inch", href: "/category/living?subcategory=small-console-tables" },
           { label: "Console tables with storage", href: "/category/living?subcategory=console-tables-with-storage" },
           { label: "Entryway benches", href: "/category/living?subcategory=entryway" },
           { label: "Console table sizing guide", href: "/guides/console-table-behind-sofa" },
@@ -1092,7 +1097,7 @@ const BED_SEO: Record<string, CategorySeo> = {
       { q: "Are the sideboards solid wood?", a: "The frames, doors, tops and shelves are knot-free solid pine. The back panels are engineered wood, which keeps the cabinet square and the weight manageable." },
       { q: "Can a sideboard be used as a TV stand?", a: "Yes. The 59-inch sideboards are wide enough for a 55 or 65 inch television, though the dedicated TV stands add cord cutouts. The sideboards do not have cord cutouts." },
       { q: "Are the shelves adjustable?", a: "Yes. The shelves behind the doors have three height positions." },
-      { q: "How long does assembly take?", a: "Sideboards are the largest assembly in the living range and take one to two hours with the included hardware and instructions." },
+      { q: "Is assembly required?", a: "Yes. Every sideboard ships with all hardware and step-by-step instructions." },
       { q: "Does the sideboard ship free?", a: "Yes. Every sideboard ships free." },
     ],
   },
@@ -1117,7 +1122,7 @@ const BED_SEO: Record<string, CategorySeo> = {
       { q: "What size TV fits these stands?", a: "Up to 65 inches. Smaller screens leave room on the top for speakers or decor." },
       { q: "Are the TV stands solid wood?", a: "The frame, doors, top and shelves are knot-free solid pine, with engineered wood back panels that carry the cord cutouts." },
       { q: "Do the TV stands have cable management?", a: "Yes. There are cord cutouts in the back panels, and the shelves behind the doors adjust to three heights for a cable box, game console or receiver." },
-      { q: "How long does assembly take?", a: "About one to two hours with the included hardware and instructions." },
+      { q: "Is assembly required?", a: "Yes. Every TV stand ships with all hardware and step-by-step instructions." },
       { q: "Is shipping free?", a: "Yes. Every TV stand ships free." },
     ],
   },
@@ -1217,6 +1222,198 @@ const BED_SEO: Record<string, CategorySeo> = {
       { q: "What finishes does the collection come in?", a: "Walnut, Pecan, Blonde and Black across the collection. The entryway bench adds White, Clay, Teal, Yellow and Natural." },
       { q: "Does the collection include dining furniture?", a: "Yes. The Mid-Century Modern dining table, kitchen table, dining bench and dining set with benches have their own page in the dining range." },
       { q: "Is shipping free?", a: "Yes. Every piece ships free." },
+    ],
+  },
+  "dining|dining-chair-sets": {
+    seoTitle: "Dining Chairs Set of 2 & Set of 4 Canada | Forgali",
+    seoDescription: "Solid wood dining chairs sold as a set of 2 or a set of 4: Windsor, Lido, Solid Wood and upholstered chairs in Pecan, Walnut, Blonde and Black. Free shipping.",
+    h1: "Dining Chair Sets of 2 and 4",
+    lead: "Solid wood dining chairs sold in matching sets.",
+    intro: "A set saves you matching chairs one at a time. The Windsor chair and the Solid Wood dining chair both come as a set of two or a set of four, and the Lido chair and the upholstered Solid Wood chair come as a set of two. All of them are built on solid rubberwood or hardwood with a low-VOC finish.\n\nThe Windsor and Lido sets come in Pecan, Walnut, Blonde and Black, and the Lido is rated to 400 pounds. The Solid Wood set of two adds White. The upholstered Solid Wood set has a cushioned seat in Slate, Cream, Graphite or Onyx on a frame in five finishes.",
+    sections: [
+      {
+        h2: "Set of 4 dining chairs",
+        body: "Two chairs come as a set of four: the Windsor, an all-wood spindle back, and the Solid Wood dining chair. A set of four fills a 48-inch kitchen table, or the two long sides of a 72-inch table with room at the ends for two more.",
+        links: [
+          { label: "Windsor dining chairs, set of 4", href: "/product/windsor-dining-chair-set-of-4" },
+          { label: "Solid Wood dining chairs, set of 4", href: "/product/solid-wood-dining-chair-set-of-4" },
+        ],
+      },
+      {
+        h2: "More chairs you can order in twos and fours",
+        body: "The Loar, Brio, Sereno, Elio and Chesnee chairs are listed once, and you pick Individual, Set of 2 or Set of 4 on the product page. The Ernesto armchair comes individually or as a set of two for the ends of the table.",
+        links: [
+          { label: "Upholstered dining chairs", href: "/category/dining?subcategory=upholstered-dining-chairs" },
+          { label: "All dining chairs", href: "/category/dining?subcategory=dining-chairs" },
+        ],
+      },
+      {
+        h2: "How many chairs do you need?",
+        body: "Plan on 24 inches of table edge per chair. A 48-inch table takes four chairs, a 72-inch table takes six, and a 94-inch table takes eight. For six, a set of four and a set of two in the same chair and finish match exactly.",
+        links: [
+          { label: "Dining table size guide", href: "/guides/dining-table-size" },
+          { label: "Dining sets with chairs included", href: "/category/dining?subcategory=dining-sets" },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Which dining chairs come as a set of 4?", a: "The Windsor chair and the Solid Wood dining chair are sold as a set of four. The Loar, Brio, Sereno, Elio and Chesnee chairs can also be ordered as a set of four from their product pages." },
+      { q: "Which dining chairs come as a set of 2?", a: "The Windsor, Lido, Solid Wood and upholstered Solid Wood chairs are sold as a set of two. The Loar, Brio, Sereno, Elio, Chesnee and Ernesto chairs can be ordered as a set of two from their product pages." },
+      { q: "Are the chairs solid wood?", a: "The Windsor, Lido and Solid Wood chairs are solid rubberwood or hardwood with a low-VOC finish." },
+      { q: "Is shipping free?", a: "Yes. Every set ships free." },
+    ],
+  },
+  "dining|upholstered-dining-chairs": {
+    seoTitle: "Upholstered Dining Chairs Canada - Solid Wood | Forgali",
+    seoDescription: "Upholstered dining chairs on solid wood legs: boucle, vegan leather, microsuede and washable slipcovers, sold individually or in sets of 2 and 4. Free shipping.",
+    h1: "Upholstered Dining Chairs",
+    lead: "Cushioned dining chairs in boucle, vegan leather, microsuede and slipcovers.",
+    intro: "An upholstered seat is the comfortable choice for long dinners. Plank & Beam makes seven: the Brio and Sereno in boucle, the Elio with a rattan back and a boucle cushion, the Loar in vegan leather, the Chesnee under a twill slipcover, the Ernesto armchair in microsuede, and the Solid Wood chair with a cushioned seat.\n\nThe Brio and Sereno are built on solid rubberwood frames. The Elio and Ernesto combine solid rubberwood with engineered wood, and the Loar has an engineered wood frame on rubberwood legs. The Solid Wood chair is knot-free solid wood.",
+    sections: [
+      {
+        h2: "Boucle dining chairs",
+        body: "The Sereno is upholstered in ivory boucle on a Pecan, Antique White or Walnut frame. The Brio pairs boucle in Ivory, Evergreen or Marine with a Pecan, Blonde, Black or Walnut frame. The Elio has a rattan backrest and a boucle cushion in Ivory, Terracotta or Black.",
+        links: [
+          { label: "Sereno dining chair", href: "/product/sereno-dining-chair" },
+          { label: "Brio dining chair", href: "/product/brio-dining-chair" },
+          { label: "Elio dining chair", href: "/product/elio-dining-chair" },
+        ],
+      },
+      {
+        h2: "Leather-look and slipcovered dining chairs",
+        body: "The Loar is upholstered in vegan leather in Toffee, Sesame or Black, which wipes clean. The Chesnee wears a machine-washable twill slipcover, long or short, in Bone, Chocolate, Concrete, Ocean Blue or Sand, so it suits a house with children.",
+        links: [
+          { label: "Loar upholstered dining chair", href: "/product/loar-upholstered-dining-chair" },
+          { label: "Chesnee chair, long slipcover", href: "/product/chesnee-dining-chair-long-slipcover" },
+          { label: "Chesnee chair, short slipcover", href: "/product/chesnee-dining-chair-short-slipcover" },
+        ],
+      },
+      {
+        h2: "Upholstered dining armchair",
+        body: "The Ernesto is the one armchair in the range, fully upholstered in microsuede in Cream, Moss or Charcoal. It is 25.25 inches wide, so allow more room than an armless chair. Most people use a pair at the ends of the table with armless chairs along the sides.",
+        links: [
+          { label: "Ernesto dining armchair", href: "/product/ernesto-dining-armchair" },
+          { label: "Dining chair sets of 2 and 4", href: "/category/dining?subcategory=dining-chair-sets" },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Which upholstered dining chair is easiest to clean?", a: "The Chesnee has a twill slipcover you can take off and machine wash, and the Loar is vegan leather that wipes clean." },
+      { q: "Can I buy upholstered dining chairs in a set?", a: "Yes. The Loar, Brio, Sereno, Elio and Chesnee chairs come individually, as a set of two or as a set of four. The Ernesto armchair and the upholstered Solid Wood chair come individually or as a set of two." },
+      { q: "Are the frames solid wood?", a: "The Brio and Sereno have solid rubberwood frames and the Solid Wood chair is knot-free solid wood. The Elio and Ernesto combine solid rubberwood with engineered wood, and the Loar and Chesnee have rubberwood legs with engineered wood in the frame or seat." },
+      { q: "Is shipping free?", a: "Yes. Every chair ships free." },
+    ],
+  },
+  "dining|large-dining-tables": {
+    seoTitle: "Large Dining Tables Canada - 84 & 94 Inch | Forgali",
+    seoDescription: "Large solid pine dining tables that seat eight: 84-inch and 94-inch Classic and Modern tables, 30 inches high, with matching benches. Free shipping.",
+    h1: "Large Dining Tables: 84 and 94 Inch",
+    lead: "Long solid pine dining tables that seat eight.",
+    intro: "If you host the holidays, buy the table for the big dinner. These are the longest Plank & Beam dining tables: the Classic and the Modern, each in an 84-inch and a 94-inch length. All four are solid pine and 30 inches high, and each seats up to eight.\n\nNone of them has an extension leaf, so the length you buy is the length you host on.",
+    sections: [
+      {
+        h2: "84 inch dining table",
+        body: "The 84-inch Classic and Modern tables are both 84 by 36 inches. The Classic comes in Seashell Wirebrush and the Modern in Black Wirebrush. Allow a room about 13 feet long so chairs can pull out at both ends.",
+        links: [
+          { label: "Classic dining table, 84 inch", href: "/product/classic-dining-table-84" },
+          { label: "Modern dining table, 84 inch", href: "/product/modern-dining-table-84" },
+        ],
+      },
+      {
+        h2: "94 inch dining table",
+        body: "The 94-inch tables are 93.75 inches long. The Classic is 35.75 inches wide, in Pecan Wirebrush or Seashell Wirebrush. The Modern is 37.75 inches wide, in Black Wirebrush or Pecan Wirebrush. Allow a room about 14 feet long.",
+        links: [
+          { label: "Classic dining table, 94 inch", href: "/product/classic-dining-table-94" },
+          { label: "Modern dining table, 94 inch", href: "/product/modern-dining-table-94" },
+        ],
+      },
+      {
+        h2: "Seating for a long table",
+        body: "Plan on 24 inches of table edge per chair. A long bench down one side seats more children than chairs do. The Classic bench is 86 inches long and the Modern bench is 82.75 inches.",
+        links: [
+          { label: "Dining benches", href: "/category/dining?subcategory=dining-benches" },
+          { label: "Dining chair sets of 2 and 4", href: "/category/dining?subcategory=dining-chair-sets" },
+          { label: "Dining table size guide", href: "/guides/dining-table-size" },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "How many people does an 84 inch dining table seat?", a: "Up to eight: three along each side and one at each end." },
+      { q: "How many people does a 94 inch dining table seat?", a: "Eight, with more elbow room than at the 84-inch table." },
+      { q: "How big a room do I need for a large dining table?", a: "About 13 feet long for an 84-inch table and about 14 feet for a 94-inch table, so chairs can pull out at both ends." },
+      { q: "Do the large tables extend?", a: "No. None of the Plank & Beam dining tables has an extension leaf." },
+      { q: "Is shipping free?", a: "Yes. Every table ships free." },
+    ],
+  },
+  "dining|counter-height-tables": {
+    seoTitle: "Counter Height Dining Tables Canada | Forgali",
+    seoDescription: "Counter height dining tables in solid pine, 36 inches high and 41 inches square, plus a counter height dining set with four chairs. Free shipping.",
+    h1: "Counter Height Dining Tables",
+    lead: "Solid pine tables at kitchen-counter height.",
+    intro: "A counter height table stands 36 inches high, the same as a kitchen counter and six inches taller than a standard dining table. It suits an eat-in kitchen or a condo, and it works as extra prep space beside the counter.\n\nThere are two tables, both solid pine in Pecan Wirebrush or Seashell Wirebrush. The Classic is 41.5 inches square and the Modern is 41 inches square. Each seats four.",
+    sections: [
+      {
+        h2: "Counter height dining set",
+        body: "The counter height dining set pairs a 41-inch square table with four counter chairs. The table comes in Pecan Wirebrush or Seashell Wirebrush and the chairs in Blonde, Black or Pecan.",
+        links: [
+          { label: "Counter height dining set with 4 chairs", href: "/product/counter-height-dining-set-with-4-chairs" },
+          { label: "All dining sets", href: "/category/dining?subcategory=dining-sets" },
+        ],
+      },
+      {
+        h2: "What stools fit a counter height table?",
+        body: "A 36-inch table takes counter stools with a seat about 24 inches high. Bar stools with a 30-inch seat are too tall for it.",
+        links: [
+          { label: "Counter height stools", href: "/category/dining?subcategory=counter-stools" },
+          { label: "Counter vs bar height guide", href: "/guides/counter-vs-bar-height-stools" },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "How tall is a counter height dining table?", a: "36 inches, the height of a standard kitchen counter. A standard dining table is 30 inches." },
+      { q: "How many people does a counter height table seat?", a: "Four at the 41-inch square tables, one on each side." },
+      { q: "What height stool do I need?", a: "A counter stool with a seat about 24 inches high." },
+      { q: "Is shipping free?", a: "Yes. Every table ships free." },
+    ],
+  },
+  "living|small-console-tables": {
+    seoTitle: "Small Console Tables Canada - 36 Inch, Narrow | Forgali",
+    seoDescription: "Small console tables for a narrow hallway or entryway: 36 inches long and 12 inches deep, in solid pine or oak veneer, with or without a shelf. Free shipping.",
+    h1: "Small Console Tables: 36 Inch",
+    lead: "Narrow console tables for a hallway or a small entryway.",
+    intro: "A small console gives a narrow hallway somewhere to put keys and mail without blocking the way. These four are the shortest Plank & Beam consoles: each is 36 inches long, 12 inches deep and 32 inches high.\n\nThe Classic is knot-free solid pine and comes with or without a lower shelf. The Verso has a solid pine top on solid hardwood legs. The Arcata has a real oak veneer finish over solid pine and an engineered wood core.",
+    sections: [
+      {
+        h2: "Narrow console table for a hallway or entryway",
+        body: "At 12 inches deep, a console sits against the wall and leaves the hallway clear. The Classic with a shelf adds a second level for baskets or shoes. The 32-inch height also works behind a loveseat or under a mirror.",
+        links: [
+          { label: "Classic console table with shelf, 36 inch", href: "/product/classic-console-table-with-shelf-36" },
+          { label: "Classic console table, 36 inch", href: "/product/classic-console-table-36" },
+          { label: "Entryway benches", href: "/category/living?subcategory=entryway" },
+        ],
+      },
+      {
+        h2: "Finishes",
+        body: "The Classic comes in Pecan, Walnut, Seashell, Black, White and Blonde, and the shelf version in all of those except Blonde. The Verso comes in Walnut, Blonde, Coastal White and Black. The Arcata comes in Noir, Cerused White, Cashew and Hazelnut.",
+        links: [
+          { label: "Verso console table, 36 inch", href: "/product/verso-console-table-36" },
+          { label: "Arcata console table, 36 inch", href: "/product/arcata-console-table-36" },
+        ],
+      },
+      {
+        h2: "Need something longer?",
+        body: "Longer consoles run from 46 to 66 inches for behind a sofa or along a longer wall.",
+        links: [
+          { label: "All console tables", href: "/category/living?subcategory=console-tables" },
+          { label: "Sofa table vs console table guide", href: "/guides/console-table-behind-sofa" },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "How deep is a small console table?", a: "12 inches. All four 36-inch consoles are 36 inches long, 12 inches deep and 32 inches high." },
+      { q: "Are the small console tables solid wood?", a: "The Classic is knot-free solid pine and the Verso has a solid pine top on solid hardwood legs. The Arcata has a real oak veneer over solid pine and an engineered wood core." },
+      { q: "Is there a small console table with storage?", a: "The Classic console with shelf has a lower shelf. None of the 36-inch consoles has drawers." },
+      { q: "Is shipping free?", a: "Yes. Every console ships free." },
     ],
   },
 };

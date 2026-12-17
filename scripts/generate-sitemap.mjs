@@ -47,6 +47,11 @@ const STATIC_ROUTES = [
   ["/category/living?subcategory=round-coffee-tables", "0.7"],
   ["/category/living?subcategory=console-tables-with-storage", "0.7"],
   ["/category/living?subcategory=mid-century-modern", "0.7"],
+  ["/category/dining?subcategory=dining-chair-sets", "0.7"],
+  ["/category/dining?subcategory=upholstered-dining-chairs", "0.7"],
+  ["/category/dining?subcategory=large-dining-tables", "0.7"],
+  ["/category/dining?subcategory=counter-height-tables", "0.7"],
+  ["/category/living?subcategory=small-console-tables", "0.7"],
   // Buying guides — keep in sync with src/lib/guides.ts (plain-node script,
   // can't import the TS module).
   ["/guides", "0.7"],

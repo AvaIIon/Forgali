@@ -75,7 +75,8 @@ export const SubcategoryTabs = ({ products }: SubcategoryTabsProps) => {
   }
   
   const subcategories = (categorySubcategories[category] || []).filter(sub =>
-    !products || products.length === 0 || products.some(p => productMatchesSubcategory(p, sub.slug))
+    (sub.tab !== false || sub.slug === selectedSubcategory) &&
+    (!products || products.length === 0 || products.some(p => productMatchesSubcategory(p, sub.slug)))
   );
 
   return (
