@@ -9,6 +9,7 @@ import {
   reviewsFor,
   syndicatedBreakdown,
   syndicatedNoteKey,
+  showsIncentiveNote,
   syndicatedReviewsUrl,
   type ProductReview,
 } from "@/lib/reviews";
@@ -233,7 +234,9 @@ export const ProductReviews = ({ handle, productName }: Props) => {
               <p className="text-sm text-muted-foreground mt-2">
                 {summary.count === 1 ? t("reviews.basedOnOne") : t("reviews.basedOnMany", { count: summary.count })}
               </p>
-              {hasSyndicated && <p className="text-xs text-muted-foreground mt-1">{t(syndicatedNoteKey(handle))}</p>}
+              {hasSyndicated && syndicatedNoteKey(handle) && (
+                <p className="text-xs text-muted-foreground mt-1">{t(syndicatedNoteKey(handle)!)}</p>
+              )}
               <dl className="mt-4 space-y-1.5">
                 {[5, 4, 3, 2, 1].map((n) => {
                   const c = summary.breakdown[n - 1];
@@ -292,7 +295,7 @@ export const ProductReviews = ({ handle, productName }: Props) => {
                       </p>
                     )}
                     <p className="mt-3 leading-relaxed whitespace-pre-line">{r.body}</p>
-                    {r.incentivized && (
+                    {showsIncentiveNote(r) && (
                       <p className="text-xs text-muted-foreground mt-2">{t("reviews.incentivized")}</p>
                     )}
                     {r.reply && (
