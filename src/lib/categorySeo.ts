@@ -8,6 +8,9 @@
 // store — no fabrication) and fact-checked in an adversarial pass. Pages not in
 // this map fall back to the generic categoryInfoMap in CategoryPage.
 
+import type { Locale } from "../i18n/locale";
+import { frenchEditorial, ownEntry } from "../i18n/editorial";
+
 export interface CategorySeo {
   seoTitle: string;       // <title> + OG (<=60 chars incl. "| Forgali")
   seoDescription: string; // meta description (120-160 chars)
@@ -1441,6 +1444,19 @@ const own = (key: string): CategorySeo | null =>
   Object.prototype.hasOwnProperty.call(BED_SEO, key) ? BED_SEO[key] : null;
 
 export const getBedSeo = (
+  category: string | undefined,
+  subcategory?: string | null,
+  locale: Locale = "en"
+): CategorySeo | null => {
+  const en = getEnglishSeo(category, subcategory);
+  if (!en || locale !== "fr") return en;
+  // French copy for the same key when it has been loaded (src/i18n/editorial.ts);
+  // an untranslated page keeps its English copy rather than going blank.
+  const key = subcategory && own(`${category}|${subcategory}`) ? `${category}|${subcategory}` : `${category}`;
+  return ownEntry(frenchEditorial()?.categorySeo, key) ?? en;
+};
+
+const getEnglishSeo = (
   category: string | undefined,
   subcategory?: string | null
 ): CategorySeo | null => {

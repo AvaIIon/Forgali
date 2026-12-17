@@ -10,11 +10,11 @@ import { useLocale } from "@/i18n/LocaleContext";
 // sign-up. Daniel should have this reviewed against PIPEDA/CASL and updated
 // with the registered business name/address before relying on it.
 const PrivacyPage = () => {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   return (
     <div className="min-h-screen bg-background">
       <Seo
-        {...seoProps("/privacy")}
+        {...seoProps("/privacy", locale)}
       />
       <Header />
 

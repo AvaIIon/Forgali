@@ -193,8 +193,8 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
   // middleware.ts prints in the crawler body, keyed by the breadcrumb
   // subcategory so the two never disagree.
   const buyingGuides = useMemo(
-    () => guidesForProduct(product.category, breadcrumbSub?.slug ?? null),
-    [product.category, breadcrumbSub]
+    () => guidesForProduct(product.category, breadcrumbSub?.slug ?? null, locale),
+    [product.category, breadcrumbSub, locale]
   );
 
   // Every real product option gets a selector (finish swatches, size/quantity/

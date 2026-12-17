@@ -10,6 +10,9 @@
 //
 // Edit here, not in the page. Both consumers read this array.
 
+import type { Locale } from "../i18n/locale";
+import { frenchEditorial } from "../i18n/editorial";
+
 export interface Faq {
   question: string;
   answer: string;
@@ -62,3 +65,7 @@ export const SITE_FAQS: Faq[] = [
       "We provide replacement parts for all our products. Contact our support team with your order number and we'll help you get what you need.",
   },
 ];
+
+/** The /faqs Q&A in `locale`; English until the French copy is loaded. */
+export const siteFaqsFor = (locale: Locale = "en"): Faq[] =>
+  (locale === "fr" ? frenchEditorial()?.siteFaqs : undefined) ?? SITE_FAQS;

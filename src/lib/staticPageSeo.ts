@@ -28,6 +28,10 @@ export interface StaticPageSeo {
   facts?: string[];
 }
 
+import type { Locale } from "../i18n/locale";
+import { frenchEditorial, ownEntry } from "../i18n/editorial";
+
+
 export const STATIC_PAGE_SEO = {
   "/shipping": {
     title: "Shipping Information – Free Shipping | Forgali",
@@ -188,7 +192,8 @@ export const ABOUT_PAGE_JSONLD: Record<string, unknown>[] = [
 ];
 
 /** The subset <Seo> accepts — pages spread this so the two can't drift. */
-export const seoProps = (path: StaticPagePath) => {
+export const seoProps = (path: StaticPagePath, locale: Locale = "en") => {
   const p = STATIC_PAGE_SEO[path];
-  return { title: p.title, description: p.description, path: p.path };
+  const fr = locale === "fr" ? ownEntry(frenchEditorial()?.staticPages, path) : null;
+  return { title: fr?.title ?? p.title, description: fr?.description ?? p.description, path: p.path };
 };

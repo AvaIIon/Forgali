@@ -8,11 +8,11 @@ import { useLocale } from "@/i18n/LocaleContext";
 // Baseline terms of service. Daniel should have this reviewed and updated with
 // the registered business name and governing jurisdiction before relying on it.
 const TermsPage = () => {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   return (
     <div className="min-h-screen bg-background">
       <Seo
-        {...seoProps("/terms")}
+        {...seoProps("/terms", locale)}
       />
       <Header />
 

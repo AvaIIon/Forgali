@@ -79,11 +79,11 @@ const HOW_IT_WORKS: Array<{ icon: typeof Truck; title: MessageKey; body: Message
 ];
 
 const AboutPage = () => {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   return (
     <div className="min-h-screen bg-background">
       <Seo
-        {...seoProps("/about")}
+        {...seoProps("/about", locale)}
         jsonLd={ABOUT_PAGE_JSONLD}
       />
       <Header />

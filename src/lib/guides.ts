@@ -13,6 +13,8 @@
 // verified against the live Storefront on 2026-10-22) or standard furniture
 // sizing guidance stated as guidance — no fabricated specs.
 
+import type { Locale } from "../i18n/locale";
+import { frenchEditorial, ownEntry } from "../i18n/editorial";
 import { faqPageJsonLd } from "./categorySeo";
 
 export interface GuideSection {
@@ -975,15 +977,34 @@ export const RELATED_LINKS: Record<string, { label: string; href: string }> = {
 const SITE = "https://www.forgali.com";
 
 // Own-property lookup so a URL slug like "constructor" can't hit the prototype.
-export const getGuide = (slug: string | undefined): Guide | null => {
-  if (!slug) return null;
-  return GUIDES.find((g) => g.slug === slug) ?? null;
+/**
+ * The guides in `locale`, in GUIDES order. French guides come from the copy
+ * registered in src/i18n/editorial.ts; a guide without a translation keeps its
+ * English text.
+ */
+export const guidesFor = (locale: Locale = "en"): Guide[] => {
+  const fr = locale === "fr" ? frenchEditorial()?.guides : undefined;
+  if (!fr) return GUIDES;
+  return GUIDES.map((g) => fr.find((f) => f.slug === g.slug) ?? g);
 };
 
-export const relatedLinks = (g: Guide) =>
+export const getGuide = (slug: string | undefined, locale: Locale = "en"): Guide | null => {
+  if (!slug) return null;
+  return guidesFor(locale).find((g) => g.slug === slug) ?? null;
+};
+
+export const relatedLinks = (g: Guide, locale: Locale = "en") =>
   g.related
     .filter((k) => Object.prototype.hasOwnProperty.call(RELATED_LINKS, k))
-    .map((k) => RELATED_LINKS[k]);
+    .map((k) => {
+      const label = locale === "fr" ? ownEntry(frenchEditorial()?.relatedLabels, k) : null;
+      return label ? { ...RELATED_LINKS[k], label } : RELATED_LINKS[k];
+    });
+
+export const guidesIndexSeo = (locale: Locale = "en") => {
+  const fr = locale === "fr" ? frenchEditorial()?.guidesIndex : undefined;
+  return fr ? { ...GUIDES_INDEX_SEO, ...fr } : GUIDES_INDEX_SEO;
+};
 
 /**
  * The subcategory views a guide shops from, as (category, slug) pairs, so
@@ -1015,11 +1036,16 @@ const PRODUCT_GUIDE_FALLBACK: Record<string, string[]> = {
   dining: ["dining-table-size", "plank-and-beam-finishes", "solid-pine-furniture-care"],
   living: ["coffee-table-size", "plank-and-beam-finishes", "solid-pine-furniture-care"],
 };
-export const guidesForProduct = (category: string | null, subcategory: string | null): Guide[] => {
+export const guidesForProduct = (
+  category: string | null,
+  subcategory: string | null,
+  locale: Locale = "en",
+): Guide[] => {
+  const all = guidesFor(locale);
   // Guides written for this subcategory (it is their first Shop link) lead,
   // ahead of general guides that only mention it; the sort is stable.
   const out: Guide[] = subcategory
-    ? GUIDES.filter((g) => g.related.includes(subcategory)).sort(
+    ? all.filter((g) => g.related.includes(subcategory)).sort(
         (a, b) => Number(b.related[0] === subcategory) - Number(a.related[0] === subcategory),
       )
     : [];
@@ -1029,7 +1055,7 @@ export const guidesForProduct = (category: string | null, subcategory: string | 
       : [];
   for (const slug of fallback) {
     if (out.length >= PRODUCT_GUIDES_MAX) break;
-    const g = getGuide(slug);
+    const g = all.find((x) => x.slug === slug);
     if (g && !out.includes(g)) out.push(g);
   }
   return out.slice(0, PRODUCT_GUIDES_MAX);

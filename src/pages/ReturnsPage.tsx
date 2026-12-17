@@ -6,11 +6,11 @@ import { seoProps } from "@/lib/staticPageSeo";
 import { useLocale } from "@/i18n/LocaleContext";
 
 const ReturnsPage = () => {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   return (
     <div className="min-h-screen bg-background">
       <Seo
-        {...seoProps("/returns")}
+        {...seoProps("/returns", locale)}
       />
       <Header />
 

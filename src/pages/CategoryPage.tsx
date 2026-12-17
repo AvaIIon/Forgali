@@ -13,7 +13,7 @@ import { ProductCategory } from "@/services/shopifyService";
 import { productMatchesSubcategory } from "@/lib/subcategories";
 import { productHasFinishFamily } from "@/lib/finishFamilies";
 import { faqPageJsonLd, getBedSeo } from "@/lib/categorySeo";
-import { categoryInfoMap } from "@/lib/categoryInfo";
+import { categoryInfoFor, categoryInfoMap } from "@/lib/categoryInfo";
 import { useLocale } from "@/i18n/LocaleContext";
 import { trackPinterest } from "@/lib/pinterest";
 
@@ -21,7 +21,7 @@ import { trackPinterest } from "@/lib/pinterest";
 // middleware.ts so the edge and the SPA agree on which categories exist.
 
 const CategoryPage = () => {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const { category } = useParams<{ category: string }>();
   const [searchParams] = useSearchParams();
   const subcategory = searchParams.get('subcategory');
@@ -157,11 +157,12 @@ const CategoryPage = () => {
   // graceful fall back to the generic category info. Subcategory views get
   // their OWN title/H1/copy + a self-canonical URL so "low loft bed",
   // "mid loft bed", "high loft beds" etc. each rank on their own term.
-  const bedSeo = getBedSeo(validCategory, subcategory);
-  const seoTitle = bedSeo?.seoTitle ?? `${categoryInfo.title} | Forgali`;
-  const seoDescription = bedSeo?.seoDescription ?? categoryInfo.description;
-  const headerH1 = bedSeo?.h1 ?? categoryInfo.title;
-  const headerLead = bedSeo?.lead ?? categoryInfo.description;
+  const bedSeo = getBedSeo(validCategory, subcategory, locale);
+  const info = categoryInfoFor(validCategory, locale) ?? categoryInfo;
+  const seoTitle = bedSeo?.seoTitle ?? `${info.title} | Forgali`;
+  const seoDescription = bedSeo?.seoDescription ?? info.description;
+  const headerH1 = bedSeo?.h1 ?? info.title;
+  const headerLead = bedSeo?.lead ?? info.description;
   // Self-canonical ONLY when this subcategory has its own dedicated SEO (rich
   // title/copy). A subcategory view without dedicated SEO is a near-duplicate
   // of the parent (same generic title), so it canonicals to the parent to
