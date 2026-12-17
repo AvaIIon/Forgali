@@ -79,6 +79,7 @@ import {
   ratingForSnippet,
   reviewJsonLd,
   syndicatedNoteKey,
+  showsIncentiveNote,
   reviewsFor,
   type ProductReview,
 } from "./src/lib/reviews";
@@ -722,7 +723,7 @@ function productBody(handle: string, m: ProductMeta): string | null {
           reviewCount === 1
             ? EN["reviews.basedOnOne"]
             : interpolate(EN["reviews.basedOnMany"], { count: reviewCount })
-        )}.${syndicated.length ? ` ${esc(EN[syndicatedNoteKey(handle)])}` : ""}</p>` +
+        )}.${syndicated.length && syndicatedNoteKey(handle) ? ` ${esc(EN[syndicatedNoteKey(handle)!])}` : ""}</p>` +
         reviewList
           .map(
             (r) =>
@@ -735,7 +736,7 @@ function productBody(handle: string, m: ProductMeta): string | null {
                 .filter(Boolean)
                 .map((p) => `<p style="margin:0 0 8px;line-height:1.6;">${esc(p)}</p>`)
                 .join("") +
-              (r.incentivized ? `<p style="margin:0 0 8px;font-size:0.8rem;">${esc(EN["reviews.incentivized"])}</p>` : "") +
+              (showsIncentiveNote(r) ? `<p style="margin:0 0 8px;font-size:0.8rem;">${esc(EN["reviews.incentivized"])}</p>` : "") +
               (r.reply
                 ? `<p style="margin:0 0 4px;font-weight:600;font-size:0.875rem;">${esc(EN["reviews.replyFrom"])}</p><p style="margin:0 0 8px;line-height:1.6;">${esc(r.reply.body)}</p>`
                 : "") +
