@@ -31,6 +31,10 @@ import { SYNDICATED_REVIEW_INDEX } from "../data/syndicatedReviewIndex";
 //   the page), src/data/syndicated-review-heads.json (the first few, for the
 //   server-rendered HTML) and src/data/syndicatedReviewIndex.ts (star counts).
 //   They carry no source line on the page (removed at the owner's request, 2026-12-08).
+//   Customer photos come with them (`photos`), shown as thumbnails that open
+//   larger; the pictures stay on Plank & Beam's review image host. 5-star
+//   reviews with photos are listed first (owner's request, 2026-12-16): the
+//   import writes the file in that order and orderForDisplay keeps it so.
 //   Structured data: their ratings ARE counted in the Product aggregateRating
 //   (owner's decision, 2026-12-08, made knowing the risk). Google's review
 //   snippet rules say "Don't aggregate reviews or ratings from other
@@ -70,6 +74,38 @@ export interface ProductReview {
   source?: "plankandbeam";
   /** Our public answer, if we wrote one. */
   reply?: { body: string; date: string };
+  /** Pictures the customer attached. Read them through reviewPhotos(). */
+  photos?: ReviewPhoto[];
+}
+
+export interface ReviewPhoto {
+  /** Small square crop for the row under the review. */
+  thumb: string;
+  /** The full picture, opened when the thumbnail is clicked. */
+  url: string;
+}
+
+// A photo is only ever loaded from here (Plank & Beam's review image host).
+// Anything else in the data is ignored.
+const PHOTO_HOSTS = ["https://cdn-yotpo-images-production.yotpo.com/"];
+const MAX_PHOTOS = 6;
+const isPhotoUrl = (u: unknown): u is string =>
+  typeof u === "string" && PHOTO_HOSTS.some((h) => u.startsWith(h));
+
+/** The review's photos that are safe to show; empty when it has none. */
+export function reviewPhotos(r: ProductReview): ReviewPhoto[] {
+  const list: unknown = r.photos;
+  if (!Array.isArray(list)) return [];
+  return list
+    .filter((p): p is ReviewPhoto => !!p && typeof p === "object" && isPhotoUrl(p.thumb) && isPhotoUrl(p.url))
+    .slice(0, MAX_PHOTOS);
+}
+
+/** 5-star reviews with photos first, everything else after, each group in the
+ *  order it came in (newest first). */
+export function orderForDisplay(reviews: ProductReview[]): ProductReview[] {
+  const lead = (r: ProductReview) => r.rating === 5 && reviewPhotos(r).length > 0;
+  return [...reviews.filter(lead), ...reviews.filter((r) => !lead(r))];
 }
 
 export interface ReviewSummary {

@@ -19,7 +19,13 @@ What it does, start to finish (re-run it any time to refresh):
                                                 server-rendered HTML
        src/data/syndicatedReviewIndex.ts        star counts per product
 
-Text only: customer photos and Plank & Beam's replies are left out.
+Customer photos come along with their review (`photos`: a small square
+thumbnail and the full picture, both served from Plank & Beam's review image
+host, not copied into this repo). Plank & Beam's replies are left out.
+
+Order: 5-star reviews that have photos come first (owner's request,
+2026-12-16), then everything else; newest first inside each group. The page
+shows the file in this order.
 
 Usage:  python3 scripts/import-plank-and-beam-reviews.py [cache-dir]
 """
@@ -32,6 +38,8 @@ STOREFRONT_TOKEN = "a657d35533c14d8ad23c908b75c56427"  # public, read-only (same
 YOTPO_KEY = "RjQAdkrUAcrOxuuIIgpgW3gdPKRmUK6BooR3MW5h"  # plankandbeam.com's public widget key
 HEAD_COUNT = 5        # reviews per product in the server-rendered HTML
 HEAD_MIN_CHARS = 40   # prefer reviews that say something
+MAX_PHOTOS = 6        # per review
+PHOTO_HOST = "https://cdn-yotpo-images-production.yotpo.com/"  # the only host a photo may come from
 
 
 def curl(*args):
@@ -118,6 +126,13 @@ def convert(r):
     for f in (r.get("custom_fields") or {}).values():
         if f.get("title") == "Finish" and f.get("value"):
             out["purchased"] = clean(str(f["value"]))[:60]
+    photos = []
+    for im in r.get("images_data") or []:
+        thumb, full = im.get("thumb_url") or "", im.get("original_url") or ""
+        if thumb.startswith(PHOTO_HOST) and full.startswith(PHOTO_HOST):
+            photos.append({"thumb": thumb, "url": full})
+    if photos:
+        out["photos"] = photos[:MAX_PHOTOS]
     if r.get("verified_buyer"):
         out["verified"] = True
     if r.get("is_incentivized"):
@@ -160,14 +175,15 @@ def main():
                 seen.add(c["id"])
                 reviews.append(c)
         reviews.sort(key=lambda r: r["date"], reverse=True)
+        reviews.sort(key=lambda r: not (r["rating"] == 5 and "photos" in r))  # stable: keeps newest first
         report.append((p["handle"], p["title"], pb_by_id[best]["title"], len(reviews)))
         if not reviews:
             continue
         breakdown = [sum(1 for r in reviews if r["rating"] == n) for n in (1, 2, 3, 4, 5)]
         json.dump({"source": "plankandbeam", "sourceProduct": pb_by_id[best]["handle"], "reviews": reviews},
                   open(os.path.join(out_dir, f"{p['handle']}.json"), "w"), ensure_ascii=False, separators=(",", ":"))
-        wordy = [r for r in reviews if len(r["body"]) >= HEAD_MIN_CHARS]
-        heads[p["handle"]] = (wordy + [r for r in reviews if r not in wordy])[:HEAD_COUNT]
+        # The server-rendered HTML shows the same first reviews as the page.
+        heads[p["handle"]] = reviews[:HEAD_COUNT]
         index[p["handle"]] = breakdown
 
     json.dump(heads, open(os.path.join(ROOT, "src", "data", "syndicated-review-heads.json"), "w"),
