@@ -4,17 +4,17 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Seo } from "@/components/Seo";
 import { useLocale } from "@/i18n/LocaleContext";
 import { seoProps } from "@/lib/staticPageSeo";
-import { SITE_FAQS } from "@/lib/siteFaqs";
+import { siteFaqsFor } from "@/lib/siteFaqs";
 import { faqPageJsonLd } from "@/lib/categorySeo";
 
 const FAQsPage = () => {
-  const { t } = useLocale();
-  const faqs = SITE_FAQS;
+  const { t, locale } = useLocale();
+  const faqs = siteFaqsFor(locale);
 
   return (
     <div className="min-h-screen bg-background">
       <Seo
-        {...seoProps("/faqs")}
+        {...seoProps("/faqs", locale)}
         // Same helper middleware.ts uses, so the schema in the initial HTML and
         // the schema after hydration are byte-identical.
         jsonLd={faqPageJsonLd(faqs.map((f) => ({ q: f.question, a: f.answer })))}

@@ -7,7 +7,7 @@ import { Seo } from "@/components/Seo";
 import { CategoryProductCard } from "@/components/CategoryProductCard";
 import { useShopifyProducts } from "@/hooks/useShopifyProducts";
 import {
-  GUIDES,
+  guidesFor,
   GUIDE_PICKS_MAX,
   GUIDE_PICKS_PER_VIEW,
   getGuide,
@@ -24,8 +24,8 @@ import NotFound from "./NotFound";
 // content identical to what guideBody() emits (headings, paragraphs, FAQs).
 const GuidePage = () => {
   const { slug } = useParams<{ slug: string }>();
-  const { t } = useLocale();
-  const guide = getGuide(slug);
+  const { t, locale } = useLocale();
+  const guide = getGuide(slug, locale);
   // Pieces for "Shop the pieces in this guide": the same rule as guidePicks()
   // in middleware.ts, over the live catalogue sorted available-first like the
   // category grids. Hooks run before the not-found return.
@@ -50,8 +50,8 @@ const GuidePage = () => {
   }, [products, guide]);
   if (!guide) return <NotFound />;
 
-  const shop = relatedLinks(guide);
-  const others = GUIDES.filter((g) => g.slug !== guide.slug).slice(0, 4);
+  const shop = relatedLinks(guide, locale);
+  const others = guidesFor(locale).filter((g) => g.slug !== guide.slug).slice(0, 4);
 
   return (
     <div className="min-h-screen bg-background">

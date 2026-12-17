@@ -17,11 +17,11 @@ const tips: Array<{ icon: typeof Users; title: MessageKey; text: MessageKey }> =
 ];
 
 const AssemblyPage = () => {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   return (
     <div className="min-h-screen bg-background">
       <Seo
-        {...seoProps("/assembly")}
+        {...seoProps("/assembly", locale)}
       />
       <Header />
 

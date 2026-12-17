@@ -5,11 +5,11 @@ import { seoProps } from "@/lib/staticPageSeo";
 import { useLocale } from "@/i18n/LocaleContext";
 
 const WarrantyPage = () => {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   return (
     <div className="min-h-screen bg-background">
       <Seo
-        {...seoProps("/warranty")}
+        {...seoProps("/warranty", locale)}
       />
       <Header />
       

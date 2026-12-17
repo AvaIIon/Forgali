@@ -45,7 +45,7 @@ const shuffled = <T,>(arr: T[]): T[] => {
 };
 
 const SmartDealsPage = () => {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const { products: allProducts, loading, error } = useShopifyProducts();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -89,7 +89,7 @@ const SmartDealsPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Seo
-        {...seoProps("/smart-deals")}
+        {...seoProps("/smart-deals", locale)}
       />
       <Header />
 

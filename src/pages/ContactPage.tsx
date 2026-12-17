@@ -20,7 +20,7 @@ const PHONE_E164 = "+13653872345";
 type SendState = "idle" | "sending" | "sent" | "error";
 
 const ContactPage = () => {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
@@ -113,7 +113,7 @@ const ContactPage = () => {
   return (
     <div className="min-h-screen bg-background">
       <Seo
-        {...seoProps("/contact")}
+        {...seoProps("/contact", locale)}
       />
       <Header />
       

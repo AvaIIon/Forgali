@@ -7,11 +7,11 @@ import { useLocale } from "@/i18n/LocaleContext";
 import { Truck, PackageSearch, Users, ClipboardCheck } from "lucide-react";
 
 const ShippingPage = () => {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
   return (
     <div className="min-h-screen bg-background">
       <Seo
-        {...seoProps("/shipping")}
+        {...seoProps("/shipping", locale)}
       />
       <Header />
 
