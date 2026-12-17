@@ -23,11 +23,16 @@ import { ssrBodyFor } from "@/lib/ssrSnapshot";
 import { ProductReviews, Stars } from "@/components/ProductReviews";
 import {
   REVIEWS_PAUSED,
+  SYNDICATED_JSONLD_LIMIT,
   displaySummary,
   formatAverage,
+  isValidReview,
   leadDescription,
   ratingForSnippet,
   reviewJsonLd,
+  syndicatedBreakdown,
+  syndicatedReviewsUrl,
+  type ProductReview,
 } from "@/lib/reviews";
 
 const MAX_QUANTITY = 10;
@@ -455,6 +460,27 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
   // ones shown in <ProductReviews> (src/lib/reviews.ts).
   const reviewSummary = useMemo(() => displaySummary(product.handle), [product.handle]);
 
+  // The first few Plank & Beam reviews the review section shows (it lists the
+  // same file from the top), for the `review` items in the JSON-LD below.
+  // middleware.ts puts its own first few in the server HTML's JSON-LD.
+  const [schemaReviews, setSchemaReviews] = useState<ProductReview[]>([]);
+  useEffect(() => {
+    setSchemaReviews([]);
+    if (REVIEWS_PAUSED || !syndicatedBreakdown(product.handle)) return;
+    let cancelled = false;
+    fetch(syndicatedReviewsUrl(product.handle), { headers: { Accept: "application/json" } })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (cancelled) return;
+        const list = data && Array.isArray(data.reviews) ? data.reviews.filter(isValidReview) : [];
+        setSchemaReviews(list.slice(0, SYNDICATED_JSONLD_LIMIT));
+      })
+      .catch(() => undefined);
+    return () => {
+      cancelled = true;
+    };
+  }, [product.handle]);
+
   // Product JSON-LD for rich results. aggregateRating comes from
   // reviewJsonLd (src/lib/reviews.ts), only when the product has reviews.
   // Shipping and return terms come from merchantPolicy.ts, the same object
@@ -480,7 +506,7 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
         : "https://schema.org/OutOfStock",
       ...OFFER_TERMS_JSONLD,
     },
-    ...reviewJsonLd(product.handle),
+    ...reviewJsonLd(product.handle, schemaReviews),
   };
 
   // Meta description, led by the rating when the product has enough reviews
