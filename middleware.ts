@@ -219,6 +219,9 @@ type ProductMeta = {
   s?: string;
   r?: string[];
   k?: string; // SKU of the same selectedVariant() the price comes from
+  // On sale (compare-at above the card price, convertShopifyProduct's rule).
+  // Only written when true; used by smartDealsBody.
+  q?: boolean;
 };
 
 // Module scope runs OUTSIDE the handler's try/catch — a wrong-shape (but
@@ -479,6 +482,48 @@ const money = (p: string): string => {
 
 const TRUST_LINE =
   "Free shipping · 30-day returns · 5-year limited warranty";
+
+// /smart-deals (SmartDealsPage.tsx). staticBody() returns null for it (no
+// facts), so the page shipped as an empty <div id="root"></div> to crawlers.
+// Same H1 and lead the SPA renders (deals.title / deals.lead), then the deal
+// products by room, in the SPA's section order, from the generated category
+// lists filtered to products the generator marked on sale (q). The SPA's
+// overview is a random pick of 8 per room, so the full sale list is used
+// instead: every deal product gets a crawlable link, and nothing shown here
+// is absent from the page's room tabs. Storage & Accessories is excluded, as
+// on the page. Fail-open: no sale data → no body, the head-only shell as before.
+const DEAL_ROOMS: Array<{ label: string; href: string; key: string }> = [
+  { label: EN_MESSAGES["nav.dining"], href: "/category/dining", key: "dining" },
+  { label: EN_MESSAGES["nav.living"], href: "/category/living", key: "living" },
+  { label: EN_MESSAGES["nav.bedroom"], href: "/category/bedroom", key: "bedroom" },
+];
+
+function smartDealsBody(): string | null {
+  if (!CATS_OK || !META_OK) return null;
+  const sections: string[] = [];
+  for (const room of DEAL_ROOMS) {
+    if (!hasOwn(CATS, room.key)) continue;
+    const list = CATS[room.key];
+    if (!Array.isArray(list)) continue;
+    const handles = list.filter((h) => hasOwn(META, h) && META[h].q === true);
+    if (!handles.length) continue;
+    // In-stock deals first, like the page.
+    handles.sort((a, b) => (META[a].a === META[b].a ? 0 : META[a].a ? -1 : 1));
+    sections.push(
+      `<h2 style="font-size:1.35rem;font-weight:700;margin:28px 0 8px;"><a href="${esc(room.href)}" style="text-decoration:underline;">${esc(room.label)}</a></h2>`,
+      productLinkList(handles)
+    );
+  }
+  if (!sections.length) return null;
+  return [
+    `<div style="max-width:1100px;margin:0 auto;padding:32px 16px;font-family:system-ui,sans-serif;">`,
+    `<p style="margin:0 0 16px;"><a href="/" style="text-decoration:underline;">Forgali</a> · ${esc(TRUST_LINE)}</p>`,
+    `<h1 style="font-size:2rem;font-weight:700;margin:0 0 8px;">${esc(EN_MESSAGES["deals.title"])}</h1>`,
+    `<p style="margin:0 0 20px;line-height:1.6;">${esc(EN_MESSAGES["deals.lead"])}</p>`,
+    ...sections,
+    `</div>`,
+  ].join("\n");
+}
 
 // `subcategory` renders the filtered subset under that subcategory's own copy —
 // never the parent's list, which is why the subcategory views shipped body-less
@@ -1293,7 +1338,7 @@ export default async function middleware(request: Request) {
     } else if (hasOwn(STATIC_PAGE_SEO, pathname)) {
       const key = pathname as StaticPagePath;
       head = staticHead(key);
-      body = staticBody(key);
+      body = key === "/smart-deals" ? smartDealsBody() : staticBody(key);
     } else if (pathname === "/guides" || pathname === "/guides/") {
       head = guidesIndexHead();
       body = guidesIndexBody();

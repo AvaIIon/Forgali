@@ -90,7 +90,7 @@ async function fetchProducts() {
         seo { title description }
         featuredImage { url }
         images(first: 11) { nodes { url } }
-        variants(first: 25) { nodes { sku price { amount currencyCode } availableForSale } }
+        variants(first: 25) { nodes { sku price { amount currencyCode } compareAtPrice { amount } availableForSale } }
         specs: metafields(identifiers: [{namespace: "specs", key: "overview"}, {namespace: "specs", key: "highlights"}, {namespace: "specs", key: "dimension_table"}, {namespace: "specs", key: "material"}]) { key value }
         related: metafield(namespace: "custom", key: "related_products") { references(first: 4) { nodes { ... on Product { handle } } } }
       } } }`;
@@ -237,6 +237,20 @@ ${items.join("\n")}
     const amounts = priceable
       .map((x) => Number(x.price?.amount))
       .filter((n) => Number.isFinite(n) && n > 0);
+    // On sale, by the SPA's own rule (convertShopifyProduct): the compare-at
+    // price of the SAME cheapest-buyable variant is above its price. Lets
+    // middleware.ts server-render the /smart-deals product links (Smart
+    // Deals lists products with originalPrice > price). Only written when
+    // true, so unsold products keep their existing shape.
+    const cardVariant = priceable.reduce(
+      (min, x) =>
+        Number(x.price?.amount) > 0 && (!min || Number(x.price.amount) < Number(min.price.amount)) ? x : min,
+      undefined
+    );
+    const cardPrice = Number(cardVariant?.price?.amount);
+    const cardCompareAt = Number(cardVariant?.compareAtPrice?.amount);
+    const onSale =
+      Number.isFinite(cardPrice) && cardPrice > 0 && Number.isFinite(cardCompareAt) && cardCompareAt > cardPrice;
     meta[p.handle] = {
       t: p.title,
       // Word-boundary capped (see sameText above): the pre-hydration body shows
@@ -248,6 +262,7 @@ ${items.join("\n")}
       a: p.availableForSale === true,
       l: amounts.length ? Math.min(...amounts).toFixed(2) : null,
       f: amounts.length ? Math.max(...amounts) > Math.min(...amounts) : false,
+      ...(onSale ? { q: true } : {}),
       ...(st ? { st } : {}),
       ...(sd ? { sd } : {}),
       ...(v?.sku && String(v.sku).trim() ? { k: String(v.sku).trim() } : {}),
