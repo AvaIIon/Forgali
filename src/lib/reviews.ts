@@ -1,5 +1,5 @@
 import { REVIEWS } from "../data/reviews";
-import { SYNDICATED_REVIEW_INDEX } from "../data/syndicatedReviewIndex";
+import { SYNDICATED_REVIEW_INDEX, SYNDICATED_REVIEW_SOURCE } from "../data/syndicatedReviewIndex";
 
 // Product reviews.
 //
@@ -30,6 +30,9 @@ import { SYNDICATED_REVIEW_INDEX } from "../data/syndicatedReviewIndex";
 //   writes the reviews to public/reviews/<handle>.json (all of them, loaded by
 //   the page), src/data/syndicated-review-heads.json (the first few, for the
 //   server-rendered HTML) and src/data/syndicatedReviewIndex.ts (star counts).
+//   Reviews from Max & Lily (`source: "maxandlily"`) work the same way for the
+//   bedroom pieces: scripts/import-max-and-lily-reviews.py adds them to the
+//   same three places (owner's request, 2026-12-16).
 //   They carry no source line on the page (removed at the owner's request, 2026-12-08).
 //   Customer photos come with them (`photos`), shown as thumbnails that open
 //   larger; the pictures stay on Plank & Beam's review image host. 5-star
@@ -40,8 +43,9 @@ import { SYNDICATED_REVIEW_INDEX } from "../data/syndicatedReviewIndex";
 //   snippet rules say "Don't aggregate reviews or ratings from other
 //   websites"; if Google acts on that, the site can lose its rich results
 //   until this is undone. To undo it, set SYNDICATED_IN_SCHEMA to false below:
-//   the markup then goes back to Forgali's own reviews only. The individual
-//   `review` items in the markup are always Forgali's own.
+//   the markup then goes back to Forgali's own reviews only. The first few
+//   Plank & Beam reviews the page shows are also listed as `review` items
+//   (owner's request, 2026-12-16); the same switch removes them.
 
 // PAUSE SWITCH. While this is true the site behaves as it did before reviews
 // were added: no stars under the product title, no review section or review
@@ -71,7 +75,7 @@ export interface ProductReview {
   /** The customer was offered something in return for a review. */
   incentivized?: boolean;
   /** Set on reviews first posted on the maker's own site. */
-  source?: "plankandbeam";
+  source?: "plankandbeam" | "maxandlily";
   /** Our public answer, if we wrote one. */
   reply?: { body: string; date: string };
   /** Pictures the customer attached. Read them through reviewPhotos(). */
@@ -162,7 +166,25 @@ export function syndicatedBreakdown(handle: string): ReviewSummary["breakdown"] 
   return hasOwn(SYNDICATED_REVIEW_INDEX, handle) ? SYNDICATED_REVIEW_INDEX[handle] : null;
 }
 
-/** What the page shows: Forgali's own reviews plus the Plank & Beam ones. */
+/** Whose reviews a product's syndicated ones are: the maker's, Plank & Beam
+ *  for dining and living pieces, Max & Lily for bedroom pieces. Null when the
+ *  product has none. */
+export function syndicatedSource(handle: string): "plankandbeam" | "maxandlily" | null {
+  if (!hasOwn(SYNDICATED_REVIEW_INDEX, handle)) return null;
+  return hasOwn(SYNDICATED_REVIEW_SOURCE, handle) ? "maxandlily" : "plankandbeam";
+}
+
+/** The message key of the "Includes reviews collected by …" note, or null
+ *  when the product shows none: Max & Lily's reviews carry no note. */
+export const syndicatedNoteKey = (handle: string): "reviews.includesPb" | null =>
+  syndicatedSource(handle) === "plankandbeam" ? "reviews.includesPb" : null;
+
+/** Whether a review shows the "received a discount" line. Max & Lily's
+ *  reviews never do. */
+export const showsIncentiveNote = (r: { incentivized?: boolean; source?: string }): boolean =>
+  !!r.incentivized && r.source !== "maxandlily";
+
+/** What the page shows: Forgali's own reviews plus the maker's. */
 export function displaySummary(handle: string): ReviewSummary {
   if (REVIEWS_PAUSED) return summarize([]);
   const own = summarize(reviewsFor(handle));
@@ -188,15 +210,43 @@ const JSONLD_REVIEW_LIMIT = 10;
  *  of this file before changing it; `false` is the cautious setting. */
 export const SYNDICATED_IN_SCHEMA = true;
 
+/** The Plank & Beam reviews that go in the markup as `review` items: the
+ *  first few of the list the page shows (the same ones middleware.ts prints
+ *  in the server HTML), so every marked-up review is one a visitor can read. */
+export const SYNDICATED_JSONLD_LIMIT = 5;
+
+const reviewItem = (r: ProductReview): Record<string, unknown> => ({
+  "@type": "Review",
+  author: { "@type": "Person", name: r.author },
+  datePublished: r.date,
+  ...(r.title ? { name: r.title } : {}),
+  reviewBody: r.body,
+  reviewRating: {
+    "@type": "Rating",
+    ratingValue: String(r.rating),
+    bestRating: "5",
+    worstRating: "1",
+  },
+});
+
 /** `aggregateRating` + `review` for a product's JSON-LD. The rating is the one
  *  the page shows (displaySummary) when SYNDICATED_IN_SCHEMA is on, else
- *  Forgali's own reviews only. `review` items are always Forgali's own. Empty
- *  object when there is nothing to rate, so nothing is ever claimed. */
-export function reviewJsonLd(handle: string): Record<string, unknown> {
+ *  Forgali's own reviews only. `review` items are Forgali's own first, then
+ *  (only while SYNDICATED_IN_SCHEMA is on) the first few Plank & Beam reviews
+ *  passed in as `shown`, which must be ones the page displays. Empty object
+ *  when there is nothing to rate, so nothing is ever claimed. */
+export function reviewJsonLd(
+  handle: string,
+  shown: ProductReview[] = [],
+): Record<string, unknown> {
   if (REVIEWS_PAUSED) return {};
   const reviews = reviewsFor(handle).filter((r) => !r.source);
   const s = SYNDICATED_IN_SCHEMA ? displaySummary(handle) : summarize(reviews);
   if (!s.count) return {};
+  const extra = SYNDICATED_IN_SCHEMA
+    ? shown.filter((r) => r.source).slice(0, SYNDICATED_JSONLD_LIMIT)
+    : [];
+  const items = [...reviews, ...extra].slice(0, JSONLD_REVIEW_LIMIT);
   return {
     aggregateRating: {
       "@type": "AggregateRating",
@@ -205,23 +255,7 @@ export function reviewJsonLd(handle: string): Record<string, unknown> {
       bestRating: "5",
       worstRating: "1",
     },
-    ...(reviews.length
-      ? {
-          review: reviews.slice(0, JSONLD_REVIEW_LIMIT).map((r) => ({
-            "@type": "Review",
-            author: { "@type": "Person", name: r.author },
-            datePublished: r.date,
-            ...(r.title ? { name: r.title } : {}),
-            reviewBody: r.body,
-            reviewRating: {
-              "@type": "Rating",
-              ratingValue: String(r.rating),
-              bestRating: "5",
-              worstRating: "1",
-            },
-          })),
-        }
-      : {}),
+    ...(items.length ? { review: items.map(reviewItem) } : {}),
   };
 }
 
