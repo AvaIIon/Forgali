@@ -8,10 +8,10 @@ import { useLocale } from "@/i18n/LocaleContext";
 import { WEB3FORMS_ACCESS_KEY, WEB3FORMS_ENDPOINT } from "@/lib/web3forms";
 
 const RECIPIENT = "support@forgali.com";
-const PHONE_DISPLAY = "(365) 387-2345";
+const PHONE_DISPLAY = "(647) 527-2110";
 // tel: wants E.164 so mobile dialers and desktop click-to-call handlers both
 // resolve it; the display string stays formatted for people.
-const PHONE_E164 = "+13653872345";
+const PHONE_E164 = "+16475272110";
 
 // Delivery key and endpoint: src/lib/web3forms.ts (shared with the review form).
 // While the key is empty the form falls back to the mail-client handoff below,
