@@ -17,6 +17,7 @@ export const categorySubcategories: Record<string, Array<{ slug: string; name: s
     { slug: 'low-bunk', name: 'Low Bunk' },
     { slug: 'with-slide', name: 'With Slide' },
     { slug: 'with-stairs', name: 'With Stairs' },
+    { slug: 'with-trundle', name: 'With Trundle' },
   ],
   'loft-beds': [
     { slug: 'low-loft', name: 'Low Loft' },
@@ -81,7 +82,6 @@ const subcategoryTagPatterns: Record<string, string[]> = {
   'twin-over-twin': ['twin over twin', 'twin over twin bunk'],
   'twin-over-full': ['twin over full'],
   'full-over-full': ['full over full'],
-  'queen-bunk': ['queen'],
   'l-shaped': ['l-shaped', 'corner loft bunk'],
   'multi-bunk': ['trio', 'quad', 'triple'],
   'low-bunk': ['low bunk'],
@@ -122,6 +122,15 @@ const subcategoryTagPatterns: Record<string, string[]> = {
   'small-console-tables': ['console table - 36', 'console table with shelf - 36'],
 };
 
+// Title-only matches. The bed tags are too loose for these two: every Modern
+// Farmhouse bunk carries a 'Queen bunk bed' tag whatever its size, and the
+// storage bunks carry a 'Trundle Bed' tag, so tag matching filled the Queen
+// view with twin over twin beds.
+const subcategoryTitlePatterns: Record<string, string[]> = {
+  'queen-bunk': ['queen'],
+  'with-trundle': ['trundle'],
+};
+
 // Furniture subcategories match on Shopify productType (authoritative for the
 // Plank & Beam range) — tag patterns above are for the bed categories.
 const subcategoryTypePatterns: Record<string, string[]> = {
@@ -148,6 +157,12 @@ export const productMatchesSubcategory = (product: ConvertedProduct, subcategory
   const typePatterns = subcategoryTypePatterns[subcategory];
   if (typePatterns) {
     return typePatterns.includes((product.productType || '').toLowerCase());
+  }
+
+  const titlePatterns = subcategoryTitlePatterns[subcategory];
+  if (titlePatterns) {
+    const title = (product.matchName ?? product.name).toLowerCase();
+    return titlePatterns.some(pattern => title.includes(pattern));
   }
 
   const patterns = subcategoryTagPatterns[subcategory];

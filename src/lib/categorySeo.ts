@@ -86,7 +86,7 @@ const BED_SEO: Record<string, CategorySeo> = {
   "bunk-beds": {
     seoTitle: "Bunk Beds Canada - Solid Wood Twin, Full & Queen | Forgali",
     seoDescription:
-      "61 solid wood bunk beds from $656: twin over twin, twin over full, full over full and queen, with stairs, storage or a trundle. Free shipping and 30-day returns.",
+      "Solid wood bunk beds in twin over twin, twin over full, full over full and queen, with stairs, storage or a trundle. Free shipping and 30-day returns.",
     h1: "Bunk Beds Canada",
     lead: "Solid wood bunk beds in every size, with stairs, storage and trundle options.",
     intro: "These 61 bunk beds are solid wood, most of them solid New Zealand pine, with low-VOC finishes. Sizes run from twin over twin for a shared bedroom up to queen over queen for teens, adults and guest rooms, and most of them list a 400 lb weight capacity per bed.\n\nChoose by size, by height and by how you get to the top bunk: a ladder on the front, a ladder on the end, or a staircase. Trundle and storage versions use the space under the bottom bunk, and L-shaped bunk beds fit into a corner.",
@@ -404,6 +404,387 @@ const BED_SEO: Record<string, CategorySeo> = {
       { q: "Is shipping free?", a: "Yes. Every bunk bed ships free, with 30-day returns on unused items." },
     ],
   },
+  "bunk-beds|twin-over-twin": {
+    seoTitle: "Twin Over Twin Bunk Beds Canada - Solid Wood | Forgali",
+    seoDescription:
+      "Solid wood twin over twin bunk beds at standard and low heights, with a ladder, stairs, storage drawers or a trundle. Free shipping and 30-day returns.",
+    h1: "Twin Over Twin Bunk Beds",
+    lead: "Two twin beds stacked in the floor space of one.",
+    intro: "A twin over twin bunk bed stacks two twin mattresses in one frame, which makes it the most compact way to sleep two in a shared room. The twin over twin bunk beds here are solid wood, most of them solid New Zealand pine with low-VOC finishes.\n\nStart with the height, then choose how to climb: a ladder on the front, a ladder on the end, or a staircase. Storage drawers or a trundle use the space under the bottom bunk.",
+    sections: [
+      {
+        h2: "How big is a twin over twin bunk bed?",
+        body: "The classic twin over twin bunk bed measures 81.5 inches long, 42.5 inches wide and 65 inches high. The ladder-on-end version is 83 inches long and 42.8 inches wide. The Mid-Century Modern and Modern Farmhouse twin over twin bunk beds are a little shorter, 77.75 and 78.5 inches long, and stand 64 and 63.25 inches high.",
+        links: [
+          { label: "All bunk beds", href: "/category/bunk-beds" },
+          { label: "Twin over full bunk beds", href: "/category/bunk-beds?subcategory=twin-over-full" },
+          { label: "L-shaped bunk beds", href: "/category/bunk-beds?subcategory=l-shaped" },
+        ],
+      },
+      {
+        h2: "Low twin over twin bunk beds",
+        body: "The low twin over twin bunk beds stand 48.25 to 50.3 inches high, more than a foot lower than the standard frames, with the bottom bed close to the floor. They suit younger children and rooms with lower ceilings.",
+        links: [
+          { label: "Low bunk beds", href: "/category/bunk-beds?subcategory=low-bunk" },
+        ],
+      },
+      {
+        h2: "Stairs, storage and a trundle",
+        body: "A staircase in place of the ladder brings a twin over twin bunk bed to about 99.5 inches long. Models with storage add two drawers under the bottom bunk, and trundle models add a third twin bed that rolls out for a guest.",
+        links: [
+          { label: "Bunk beds with stairs", href: "/category/bunk-beds?subcategory=with-stairs" },
+          { label: "Bunk beds with a trundle", href: "/category/bunk-beds?subcategory=with-trundle" },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "What are the dimensions of a twin over twin bunk bed?", a: "The classic twin over twin bunk bed is 81.5 inches long, 42.5 inches wide and 65 inches high. Staircase models are about 99.5 inches long." },
+      { q: "How much weight does the bed hold?", a: "Most of these bunk beds list a 400 lb weight capacity per bed. Check the product page for the model you choose." },
+      { q: "Can a twin over twin bunk bed be separated into two beds?", a: "Some models can. The Twin Over Twin Bunk Bed With Storage separates into two free-standing beds. The product page says whether a model separates." },
+      { q: "Do I need a box spring?", a: "No. Slat rolls are included, and the mattresses sit directly on the slats." },
+      { q: "Is shipping free?", a: "Yes. Every bunk bed ships free, with 30-day returns on unused items." },
+    ],
+  },
+  "bunk-beds|twin-over-full": {
+    seoTitle: "Twin Over Full Bunk Beds Canada - Solid Wood | Forgali",
+    seoDescription:
+      "Solid wood twin over full bunk beds with a full size bottom bunk: standard, low and L-shaped, with stairs, storage or a trundle. Free shipping.",
+    h1: "Twin Over Full Bunk Beds",
+    lead: "A twin on top and a full size bed underneath.",
+    intro: "A twin over full bunk bed puts a twin mattress on top and a full size mattress on the bottom. The wider bottom bunk suits an older child, a teenager or a guest, and the frame still takes up one bed's worth of floor.\n\nThe twin over full bunk beds here are solid wood, most of them solid New Zealand pine. Choose a ladder or a staircase, a straight or L-shaped layout, and storage drawers or a trundle under the bottom bunk.",
+    sections: [
+      {
+        h2: "How big is a twin over full bunk bed?",
+        body: "The classic twin over full bunk bed measures 81.5 inches long, 57.75 inches wide and 65 inches high, about 15 inches wider than a twin over twin. The Modern Farmhouse twin over full is 78.5 by 58.5 inches and 63.25 inches high. Staircase models are 98.5 to 99.5 inches long.",
+        links: [
+          { label: "All bunk beds", href: "/category/bunk-beds" },
+          { label: "Twin over twin bunk beds", href: "/category/bunk-beds?subcategory=twin-over-twin" },
+          { label: "Full over full bunk beds", href: "/category/bunk-beds?subcategory=full-over-full" },
+        ],
+      },
+      {
+        h2: "Low and L-shaped twin over full bunk beds",
+        body: "The twin over full low bunk beds stand 50.5 inches high. In an L-shaped twin over full, the full size bottom bed sits at a right angle to the top bunk, which leaves floor under the top bunk for a bookcase or a desk. Those frames are 68.25 to 70 inches high.",
+        links: [
+          { label: "Low bunk beds", href: "/category/bunk-beds?subcategory=low-bunk" },
+          { label: "L-shaped bunk beds", href: "/category/bunk-beds?subcategory=l-shaped" },
+        ],
+      },
+      {
+        h2: "Twin over full with stairs or a trundle",
+        body: "A staircase is easier to climb than a ladder and adds about 18 inches to the length. A trundle under the full size bottom bunk adds a third bed for a guest.",
+        links: [
+          { label: "Bunk beds with stairs", href: "/category/bunk-beds?subcategory=with-stairs" },
+          { label: "Bunk beds with a trundle", href: "/category/bunk-beds?subcategory=with-trundle" },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "What are the dimensions of a twin over full bunk bed?", a: "The classic twin over full bunk bed is 81.5 inches long, 57.75 inches wide and 65 inches high. Staircase models are 98.5 to 99.5 inches long." },
+      { q: "What size mattresses does a twin over full bunk bed take?", a: "A standard twin mattress on top and a standard full mattress on the bottom, sold separately." },
+      { q: "How much weight does the bed hold?", a: "Most of these bunk beds list a 400 lb weight capacity per bed. Check the product page for the model you choose." },
+      { q: "Do I need a box spring?", a: "No. Slat rolls are included, and the mattresses sit directly on the slats." },
+      { q: "Is shipping free?", a: "Yes. Every bunk bed ships free, with 30-day returns on unused items." },
+    ],
+  },
+  "bunk-beds|full-over-full": {
+    seoTitle: "Full Over Full Bunk Beds Canada - Solid Wood | Forgali",
+    seoDescription:
+      "Solid wood full over full bunk beds: two full size beds in one frame, with storage drawers or Mid-Century Modern styling. Free shipping and 30-day returns.",
+    h1: "Full Over Full Bunk Beds",
+    lead: "Two full size beds in one solid wood frame.",
+    intro: "A full over full bunk bed stacks two full size mattresses, so both sleepers get a wider bed. It suits teenagers, guest rooms and cottages where a twin feels small.\n\nThe full over full bunk beds here are solid wood.",
+    sections: [
+      {
+        h2: "Full over full bunk bed sizes",
+        body: "The Full Over Full Bunk Bed with Storage measures 81.5 inches long, 57.5 inches wide and 65 inches high, with two storage drawers under the bottom bunk. The Mid-Century Modern Full Over Full Bunk Bed is 77.75 inches long, 70.25 inches wide and 63.75 inches high.",
+        links: [
+          { label: "Full Over Full Bunk Bed with Storage", href: "/product/max-and-lily-full-over-full-bunk-bed-with-storage" },
+          { label: "Mid-Century Modern Full Over Full Bunk Bed", href: "/product/mid-century-modern-full-over-full-bunk-bed" },
+        ],
+      },
+      {
+        h2: "Full over full or queen?",
+        body: "If a full is still not wide enough, the queen bunk beds put a queen mattress on the bottom bunk or on both levels. For a smaller room, a twin over full keeps the full size bed on the bottom only.",
+        links: [
+          { label: "Queen bunk beds", href: "/category/bunk-beds?subcategory=queen-bunk" },
+          { label: "Twin over full bunk beds", href: "/category/bunk-beds?subcategory=twin-over-full" },
+          { label: "All bunk beds", href: "/category/bunk-beds" },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "How big is a full over full bunk bed?", a: "The Full Over Full Bunk Bed with Storage is 81.5 inches long, 57.5 inches wide and 65 inches high. The Mid-Century Modern Full Over Full Bunk Bed is 77.75 by 70.25 inches and 63.75 inches high." },
+      { q: "How much weight does a full over full bunk bed hold?", a: "The Full Over Full Bunk Bed with Storage lists a 400 lb weight capacity per bed. Check the product page for the model you choose." },
+      { q: "Can a full over full bunk bed be separated?", a: "The Full Over Full Bunk Bed with Storage separates into two free-standing beds." },
+      { q: "Do I need a box spring?", a: "No. Slat rolls are included, and the mattresses sit directly on the slats." },
+      { q: "Is shipping free?", a: "Yes. Every bunk bed ships free, with 30-day returns on unused items." },
+    ],
+  },
+  "bunk-beds|queen-bunk": {
+    seoTitle: "Queen Bunk Beds Canada - Solid Wood | Forgali",
+    seoDescription:
+      "Solid wood queen bunk beds: queen over queen, twin XL over queen and an L-shaped full over queen, with a ladder or stairs. Free shipping and 30-day returns.",
+    h1: "Queen Bunk Beds",
+    lead: "Bunk beds with a queen size bed on the bottom, or on both levels.",
+    intro: "A queen bunk bed puts a queen mattress on the bottom bunk or on both levels. It is the bunk bed for teenagers, guest rooms and cottages, where the frame has to sleep grown sleepers comfortably.\n\nThe queen bunk beds here are solid wood. Three layouts are available: queen over queen, twin XL over queen, and an L-shaped full over queen.",
+    sections: [
+      {
+        h2: "Queen over queen bunk beds",
+        body: "The Queen Over Queen Bunk Bed measures 85.5 inches long, 65.25 inches wide and 65 inches high, and separates into two free-standing beds. The Modern Farmhouse version is 83.25 by 64.75 inches and 63.25 inches high, and is also available with a staircase.",
+        links: [
+          { label: "All bunk beds", href: "/category/bunk-beds" },
+          { label: "Full over full bunk beds", href: "/category/bunk-beds?subcategory=full-over-full" },
+        ],
+      },
+      {
+        h2: "Twin XL over queen bunk beds",
+        body: "A twin XL over queen bunk bed pairs a longer twin on top with a queen below. The Twin XL-Over-Queen Bunk Bed is 84 inches long, 63.3 inches wide and 65 inches high. The Modern Farmhouse version is 83.75 by 64.75 inches and 63.25 inches high, with a staircase option.",
+      },
+      {
+        h2: "Queen bunk beds with stairs",
+        body: "The Modern Farmhouse queen bunk beds with stairs are 103.75 inches long, so allow almost nine feet of wall. On the queen over queen model the stairs attach to either side of the bed.",
+        links: [
+          { label: "Bunk beds with stairs", href: "/category/bunk-beds?subcategory=with-stairs" },
+        ],
+      },
+      {
+        h2: "L-shaped full over queen",
+        body: "The Full Over Queen L-Shaped Bunk Bed sets a full size top bunk at a right angle over a queen. It measures 98.3 by 85.5 inches and 67.8 inches high.",
+        links: [
+          { label: "L-shaped bunk beds", href: "/category/bunk-beds?subcategory=l-shaped" },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "How big is a queen over queen bunk bed?", a: "The Queen Over Queen Bunk Bed is 85.5 inches long, 65.25 inches wide and 65 inches high. The Modern Farmhouse version is 83.25 by 64.75 inches and 63.25 inches high." },
+      { q: "How much weight does a queen bunk bed hold?", a: "The queen over queen bunk beds list a 400 lb weight capacity per bed. Check the product page for the model you choose." },
+      { q: "How thick can the mattress be on a queen bunk bed?", a: "It depends on the model. On the Modern Farmhouse Queen Over Queen Bunk Bed the top bunk mattress must not exceed 7 inches. The Queen Over Queen Bunk Bed has 14 inch guardrails that work with mattresses up to 9 inches thick." },
+      { q: "Will a queen bunk bed fit under an 8-foot ceiling?", a: "Yes. The queen bunk beds are 63.25 to 67.8 inches high, which leaves about 28 to 33 inches between the top of the frame and a 96-inch ceiling." },
+      { q: "Is shipping free?", a: "Yes. Every bunk bed ships free, with 30-day returns on unused items." },
+    ],
+  },
+  "bunk-beds|l-shaped": {
+    seoTitle: "L-Shaped Bunk Beds Canada - Solid Wood Corner Bunks | Forgali",
+    seoDescription:
+      "Solid wood L-shaped bunk beds for a corner: twin over twin, twin over full and full over queen, with a bookcase or a desk. Free shipping and 30-day returns.",
+    h1: "L-Shaped Bunk Beds",
+    lead: "Corner bunk beds with the bottom bed set at a right angle.",
+    intro: "An L-shaped bunk bed turns the bottom bed at a right angle to the top bunk, so the two beds form a corner. The floor under the top bunk stays open for a bookcase, a desk or play space, and the lower sleeper is not boxed in.\n\nThe L-shaped bunk beds here are solid wood, in twin over twin, twin over full and full over queen.",
+    sections: [
+      {
+        h2: "How much space does an L-shaped bunk bed need?",
+        body: "An L-shaped bunk bed needs two walls. The frames here take about 78 to 99 inches along one wall and 78 to 85.5 inches along the other, and the standard height models stand 67.8 to 70 inches high.",
+        links: [
+          { label: "All bunk beds", href: "/category/bunk-beds" },
+          { label: "Twin over twin bunk beds", href: "/category/bunk-beds?subcategory=twin-over-twin" },
+          { label: "Twin over full bunk beds", href: "/category/bunk-beds?subcategory=twin-over-full" },
+        ],
+      },
+      {
+        h2: "L-shaped bunk beds with a desk or bookcase",
+        body: "Some models fill the open corner for you. The L-shaped bunk beds with a bookcase add shelves under the top bunk, and the models with a desk add a study spot. On the Twin Over Twin L-Shaped Bunk Bed With Desk the height under the top bunk is 51.5 inches.",
+        links: [
+          { label: "Loft beds with a desk", href: "/category/loft-beds?subcategory=loft-with-desk" },
+        ],
+      },
+      {
+        h2: "L-shaped low bunk beds",
+        body: "The twin over twin L-shaped low bunk bed keeps the frame at 50 inches high, and is also available with a staircase.",
+        links: [
+          { label: "Low bunk beds", href: "/category/bunk-beds?subcategory=low-bunk" },
+          { label: "Bunk beds with stairs", href: "/category/bunk-beds?subcategory=with-stairs" },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "What is an L-shaped bunk bed?", a: "A bunk bed where the bottom bed sits at a right angle to the top bunk, so the two beds form an L in the corner of a room." },
+      { q: "Can the bottom bed be moved?", a: "On several models it can. On the L-shaped bunk beds with a desk, the free-standing bottom bed can be placed wherever it suits the room." },
+      { q: "Will an L-shaped bunk bed fit under an 8-foot ceiling?", a: "Yes. The tallest L-shaped bunk bed here is 70 inches high, which leaves 26 inches under a 96-inch ceiling." },
+      { q: "How much weight does the bed hold?", a: "Most of these bunk beds list a 400 lb weight capacity per bed. Check the product page for the model you choose." },
+      { q: "Is shipping free?", a: "Yes. Every bunk bed ships free, with 30-day returns on unused items." },
+    ],
+  },
+  "bunk-beds|with-stairs": {
+    seoTitle: "Bunk Beds with Stairs Canada - Solid Wood | Forgali",
+    seoDescription:
+      "Solid wood bunk beds with stairs: staircase bunk beds in twin over twin, twin over full and queen, with storage drawers or a trundle. Free shipping.",
+    h1: "Bunk Beds with Stairs",
+    lead: "Staircase bunk beds with steps in place of a ladder.",
+    intro: "A bunk bed with stairs replaces the ladder with a staircase at one end. Steps are easier to climb than rungs, especially at night, and the banister gives a child something to hold.\n\nThe staircase bunk beds here are solid wood, in twin over twin, twin over full and queen sizes, at standard and low heights.",
+    sections: [
+      {
+        h2: "How long is a bunk bed with stairs?",
+        body: "The staircase adds length. A straight twin over twin bunk bed with stairs is 98.5 to 99.5 inches long and 42.5 to 43.5 inches wide, about 18 inches longer than the same bunk bed with a ladder. Twin over full staircase bunk beds are 55.5 to 58.5 inches wide, and the queen staircase bunk beds are 103.75 inches long.",
+        links: [
+          { label: "All bunk beds", href: "/category/bunk-beds" },
+          { label: "Twin over twin bunk beds", href: "/category/bunk-beds?subcategory=twin-over-twin" },
+          { label: "Twin over full bunk beds", href: "/category/bunk-beds?subcategory=twin-over-full" },
+          { label: "Queen bunk beds", href: "/category/bunk-beds?subcategory=queen-bunk" },
+        ],
+      },
+      {
+        h2: "Stairs with storage",
+        body: "On the Twin Over Twin Bunk Bed with Stairs and Storage the staircase has built-in cubbies, and two drawers fit under the bottom bunk.",
+      },
+      {
+        h2: "Low bunk beds with stairs",
+        body: "The low staircase bunk beds keep the frame at 50 to 50.5 inches high, with the same staircase at the end.",
+        links: [
+          { label: "Low bunk beds", href: "/category/bunk-beds?subcategory=low-bunk" },
+        ],
+      },
+      {
+        h2: "Stairs and a trundle",
+        body: "Staircase bunk beds are also available with a twin trundle under the bottom bunk, for a third sleeper.",
+        links: [
+          { label: "Bunk beds with a trundle", href: "/category/bunk-beds?subcategory=with-trundle" },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "How long is a twin over twin bunk bed with stairs?", a: "98.5 to 99.5 inches long, about 18 inches longer than the same bunk bed with a ladder." },
+      { q: "Which side do the stairs go on?", a: "On the Modern Farmhouse Queen Over Queen Bunk Bed With Stairs the stairs attach to either side of the bed. Check the product page for other models." },
+      { q: "How much weight does the bed hold?", a: "Most of these bunk beds list a 400 lb weight capacity per bed. Check the product page for the model you choose." },
+      { q: "Do I need a box spring?", a: "No. Slat rolls are included, and the mattresses sit directly on the slats." },
+      { q: "Is shipping free?", a: "Yes. Every bunk bed ships free, with 30-day returns on unused items." },
+    ],
+  },
+  "bunk-beds|with-trundle": {
+    seoTitle: "Bunk Beds with Trundle Canada - Solid Wood | Forgali",
+    seoDescription:
+      "Solid wood bunk beds with a trundle: sleep three with a twin trundle under a twin over twin or twin over full bunk bed, with a ladder or stairs. Free shipping.",
+    h1: "Bunk Beds with a Trundle",
+    lead: "A third bed that rolls out from under the bottom bunk.",
+    intro: "A bunk bed with a trundle sleeps three in the footprint of one bed. The trundle is a low twin bed that stores under the bottom bunk and rolls out when a guest stays over.\n\nThe trundle bunk beds here are solid wood, in twin over twin and twin over full, with a ladder or a staircase.",
+    sections: [
+      {
+        h2: "How big is a bunk bed with a trundle?",
+        body: "The trundle does not change the footprint while it is stored. The Twin Over Twin Bunk Bed With Trundle is 81.5 inches long, 42.5 inches wide and 65 inches high, and the twin over full version is 57.5 inches wide. Leave clear floor beside the bed to roll the trundle out.",
+        links: [
+          { label: "All bunk beds", href: "/category/bunk-beds" },
+          { label: "Twin over twin bunk beds", href: "/category/bunk-beds?subcategory=twin-over-twin" },
+          { label: "Twin over full bunk beds", href: "/category/bunk-beds?subcategory=twin-over-full" },
+        ],
+      },
+      {
+        h2: "Which side does the trundle open on?",
+        body: "On the twin over twin trundle bunk beds the trundle sits on whichever side of the bed suits the room.",
+      },
+      {
+        h2: "Stairs and a trundle",
+        body: "The staircase bunk beds with a trundle are 98.5 to 99.5 inches long.",
+        links: [
+          { label: "Bunk beds with stairs", href: "/category/bunk-beds?subcategory=with-stairs" },
+        ],
+      },
+      {
+        h2: "Adding a trundle to a bed you own",
+        body: "The Twin Size Trundle Bed is sold on its own and is built to fit underneath Max & Lily beds and bunk beds. It rolls on casters, measures 74.5 by 40.75 inches and 10.5 inches high, and fits a standard twin mattress no more than 5 inches thick.",
+        links: [
+          { label: "Twin Size Trundle Bed", href: "/product/max-and-lily-twin-size-trundle-bed" },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "What size is the trundle on a bunk bed?", a: "The trundle is twin size." },
+      { q: "How thick a mattress fits a trundle?", a: "The Twin Size Trundle Bed fits a standard twin mattress no more than 5 inches thick. Check the product page of a trundle bunk bed for its own limit." },
+      { q: "How much weight does a bunk bed with a trundle hold?", a: "The twin over twin trundle bunk beds list 400 lb per sleeping surface. Check the product page for the model you choose." },
+      { q: "Is shipping free?", a: "Yes. Every bunk bed ships free, with 30-day returns on unused items." },
+    ],
+  },
+  "accessories|storage": {
+    seoTitle: "Dressers & Under-Bed Storage Canada - Solid Wood | Forgali",
+    seoDescription:
+      "Solid wood dressers with 3, 5 or 6 drawers, under-bed storage drawers and nightstands made to pair with our beds. Free shipping and 30-day returns.",
+    h1: "Dressers & Storage",
+    lead: "Solid wood dressers and under-bed drawers to go with the beds.",
+    intro: "These dressers, under-bed drawers and nightstands are built to pair with the beds in the range. The dressers have solid wood frames and drawer fronts.\n\nChoose by the wall you have: a tall five drawer chest for a narrow spot, or a wide six drawer dresser under a window.",
+    sections: [
+      {
+        h2: "Dresser sizes",
+        body: "The three drawer dressers are 30 to 37.25 inches wide and 32 to 33 inches high. The five drawer chests are about 30 inches wide and 42 to 51 inches high, and the 2 over 3 dresser is 37.5 inches wide and 39.5 inches high. The six drawer dressers are 52 to 59.75 inches wide and 32 to 36 inches high. All of them are about 16 inches deep.",
+        links: [
+          { label: "Nightstands", href: "/category/accessories?subcategory=nightstands" },
+          { label: "All storage and accessories", href: "/category/accessories" },
+        ],
+      },
+      {
+        h2: "Anti-tip hardware",
+        body: "The Classic and Modern Farmhouse dressers include an anti-tip kit. Fasten it to the wall as the assembly instructions describe.",
+      },
+      {
+        h2: "Under-bed storage drawers",
+        body: "Under-bed drawers come as a set of two that roll on casters under the bed. The classic set is sized to pair with Max & Lily beds and bunk beds, and the Modern Farmhouse set fits the Modern Farmhouse single beds and bunk beds.",
+        links: [
+          { label: "Bunk beds", href: "/category/bunk-beds" },
+          { label: "Single beds", href: "/category/single-beds" },
+        ],
+      },
+    ],
+    faqs: [
+      { q: "Are the dressers solid wood?", a: "The frames and drawer fronts are solid wood. On the Classic dressers the backing and drawer bottoms are engineered wood." },
+      { q: "Do the dressers come with an anti-tip kit?", a: "The Classic and Modern Farmhouse dressers include an anti-tip kit that fastens the dresser to the wall." },
+      { q: "How deep are the dressers?", a: "About 16 inches. The dressers here are 15.75 to 16.75 inches deep." },
+      { q: "Is shipping free?", a: "Yes. Dressers and storage ship free, with 30-day returns on unused items." },
+    ],
+  },
+  "accessories|nightstands": {
+    seoTitle: "Solid Wood Nightstands Canada | Forgali",
+    seoDescription:
+      "Solid wood nightstands with a drawer, shelves or a cubby, 23 to 25.5 inches high, made to sit beside our beds. Free shipping and 30-day returns.",
+    h1: "Nightstands",
+    lead: "Solid wood nightstands with a drawer, a shelf or both.",
+    intro: "A nightstand keeps a lamp, a book and a glass of water within reach of the bed. The nightstands here are made to sit alongside the beds and dressers in the range.",
+    sections: [
+      {
+        h2: "Nightstand sizes",
+        body: "The nightstands are 18 to 23 inches wide, 15.75 to 17.5 inches deep and 23 to 25.5 inches high.",
+        links: [
+          { label: "How tall should a side table be?", href: "/guides/side-table-height" },
+          { label: "Dressers and storage", href: "/category/accessories?subcategory=storage" },
+        ],
+      },
+      {
+        h2: "Drawer, shelves or a cubby",
+        body: "The one drawer nightstands have a drawer over an open shelf. The Classic Night Stand With Shelves has two open shelves and no drawer, and the Mid-Century Modern Cubby Night Stand has a cubby and an open shelf on angled legs.",
+      },
+    ],
+    faqs: [
+      { q: "Are the nightstands solid wood?", a: "Most are knot-free solid wood, New Zealand pine on several models. The Mid-Century Modern Cubby Night Stand is solid pine and engineered wood." },
+      { q: "How tall are the nightstands?", a: "23 to 25.5 inches high." },
+      { q: "Is shipping free?", a: "Yes. Nightstands ship free, with 30-day returns on unused items." },
+    ],
+  },
+  "mattresses": {
+    seoTitle: "Bunk Bed Mattresses Canada - Twin to Queen | Forgali",
+    seoDescription:
+      "Canadian-made foam mattresses 6.5 to 8.5 inches thick in Twin, Twin XL, Full and Queen, for bunk beds, loft beds and single beds. Free shipping.",
+    h1: "Mattresses",
+    lead: "Foam mattresses made in Canada, in profiles that suit bunk and loft beds.",
+    intro: "Bunk and loft beds need a thinner mattress than a regular bed, so the guardrail still does its job. These Bedsmart mattresses are made in Canada, 6.5 to 8.5 inches thick, in Twin, Twin XL, Full and Queen.",
+    sections: [
+      {
+        h2: "Which thickness for a bunk bed?",
+        body: "Check the mattress limit on the product page of your bed before you choose. On the Modern Farmhouse Queen Over Queen Bunk Bed, for example, the top bunk mattress must not exceed 7 inches, so the 6.5 inch SlimComfort fits.",
+        links: [
+          { label: "Bunk beds", href: "/category/bunk-beds" },
+          { label: "Loft beds", href: "/category/loft-beds" },
+          { label: "Single beds", href: "/category/single-beds" },
+        ],
+      },
+      {
+        h2: "Firmness and feel",
+        body: "The 7.5 inch Aurora Breeze has a medium-firm feel. The 8.5 inch Allure Cooling Gel and Genesis Noir have a cooling gel foam layer, a medium-soft feel and a removable zippered cover.",
+      },
+    ],
+    faqs: [
+      { q: "Are the mattresses made in Canada?", a: "Yes. All four Bedsmart mattresses are made in Canada." },
+      { q: "What sizes do the mattresses come in?", a: "Twin, Twin XL, Full and Queen." },
+      { q: "Is there a warranty?", a: "The Aurora Breeze, Allure Cooling Gel and Genesis Noir carry a 5-year warranty." },
+      { q: "Is shipping free?", a: "Yes. Mattresses ship free." },
+    ],
+  },
   "dining": {
     seoTitle: "Plank & Beam Dining Furniture Canada | Forgali",
     seoDescription: "Shop Plank & Beam solid wood dining tables, chairs, benches, stools and sets in Canada. Free shipping and 30-day returns.",
@@ -574,7 +955,7 @@ const BED_SEO: Record<string, CategorySeo> = {
   },
   "dining|dining-chairs": {
     seoTitle: "Solid Wood Dining Chairs Canada - Free Shipping | Forgali",
-    seoDescription: "19 Plank & Beam dining chairs and stools from $312 CAD: Windsor, spindle-back, upholstered, slipcovered and armchairs, sold singly or in sets of 2 and 4. Free shipping.",
+    seoDescription: "Plank & Beam dining chairs in solid wood: Windsor, spindle-back, upholstered, slipcovered and armchairs, sold singly or in sets of 2 and 4. Free shipping.",
     h1: "Solid Wood Dining Chairs",
     lead: "Dining chairs on solid wood frames, sold individually or in sets.",
     intro: "Plank & Beam dining chairs are built on solid rubberwood or hardwood frames with low-VOC finishes, in the same Pecan, Walnut, Blonde and Black finishes as the tables. The Windsor and Lido chairs are all-wood spindle backs, the Lido rated to 400 pounds. The Elio, Brio, Loar and Sereno chairs add an upholstered seat in Ivory, Sesame, Toffee, Terracotta, Marine or Evergreen. The Chesnee chair wears a machine-washable twill slipcover in five colours, and the Ernesto armchair is fully upholstered in microsuede for the head of the table.\n\nMost chairs are sold individually, and the Windsor, Lido and Solid Wood chairs also come in sets of two and four at a lower per-chair price. The 18-inch Smythe stool is a backless option for a kitchen table or a kids' end of the table.",
@@ -661,7 +1042,7 @@ const BED_SEO: Record<string, CategorySeo> = {
   },
   "dining|bar-counter-chairs": {
     seoTitle: "Counter & Bar Stools Canada - Solid Wood | Forgali",
-    seoDescription: "13 solid wood counter and bar stools from $344 CAD: 24 to 26 inch counter height and 30 to 31 inch bar height, backless or with backs, upholstered options. Free shipping.",
+    seoDescription: "Solid wood counter and bar stools: 24 to 26 inch counter height and 30 to 31 inch bar height, backless or with backs, upholstered options. Free shipping.",
     h1: "Counter & Bar Stools Canada",
     lead: "Counter and bar stools on solid wood frames, backless or with a back.",
     intro: "Counter stools are 24 to 26 inches to the seat and fit a standard 36-inch kitchen counter or island. Bar stools are 30 to 31 inches to the seat for a 42-inch bar. Plank & Beam makes both heights in the same designs, so you can match stools to a kitchen island and a home bar in one finish.\n\nThe Smythe and Beryl stools are backless with a contoured seat and tuck fully under the counter. The Solid Wood, Elio, Sereno, Brio and Loar chairs have backs, and the Elio, Sereno, Brio and Loar add an upholstered seat in Ivory, Sesame, Toffee, Terracotta, Marine or Evergreen. Finishes are Pecan, Walnut, Blonde and Black, with Antique White on the Sereno. Most are sold individually, and the Smythe, Beryl and Solid Wood stools come in sets of two and four.",
@@ -770,7 +1151,7 @@ const BED_SEO: Record<string, CategorySeo> = {
   },
   "dining|dining-sets": {
     seoTitle: "Solid Wood Dining Sets Canada - Table & Seating | Forgali",
-    seoDescription: "14 solid wood dining sets for 4 to 8 people from $1,238 CAD: 72-inch tables with two benches, bench plus four chairs or six chairs, and a 94-inch set for eight. Free shipping.",
+    seoDescription: "Solid wood dining sets for 4 to 8 people: 72-inch tables with two benches, a bench plus four chairs or six chairs, and a 94-inch set for eight.",
     h1: "Solid Wood Dining Sets Canada",
     lead: "Solid wood dining sets with the table and seating matched for you.",
     intro: "A dining set takes the guesswork out of matching: the table and seating arrive in the same finish, sized to fit each other. Most sets are built around the 72-inch Classic, Modern, Mid-Century Modern or Contour table, which seats six, and come with two benches, a bench plus four chairs, or six chairs. The 94-inch Classic set with two benches seats eight, and the counter height set with four chairs seats four at bar-table height.\n\nEvery set is knot-free solid wood with hand-applied, low-VOC finishes. Sets with benches start at $1,238, sets with a bench and four chairs from $1,503, and sets with six matching chairs from $1,698. Finishes are Pecan, Walnut, Blonde, Black and Coastal White, with wirebrushed versions on the Classic and Modern sets.",
@@ -1041,7 +1422,7 @@ const BED_SEO: Record<string, CategorySeo> = {
   },
   "living|side-tables": {
     seoTitle: "Solid Wood Side Tables Canada - Free Shipping | Forgali",
-    seoDescription: "13 solid wood side and end tables from $301 CAD: 18 to 25 inch round and square tables, tables with a shelf or storage, and a 32-inch corner table. Free shipping.",
+    seoDescription: "Solid wood side and end tables: 18 to 25 inch round and square tables, tables with a shelf or storage, and a 32-inch corner table. Free shipping.",
     h1: "Solid Wood Side & End Tables",
     lead: "Solid wood side and end tables for beside the sofa or an armchair.",
     intro: "A side table goes at the end of a sofa or beside an armchair and should sit level with the arm, which for most sofas means 22 to 26 inches high. These 13 are sized for that: round tables at 24 inches, square tables at 20 inches, rectangular tables at 23 to 25 inches, the 18-inch Mid-Century Modern side table with storage, which is the one melamine piece in the range, and the 32-inch Modern square corner table for the gap between two sofas in an L.\n\nEach one matches a coffee table from the same collection in the same finish: Classic, Modern, Mid-Century Modern, Verso, Contour and Forma, in Pecan, Walnut, Blonde and Black with Coastal White and wirebrushed options on Classic and Modern. All but the storage side table are solid wood with hand-applied, low-VOC finishes.",
@@ -1177,7 +1558,7 @@ const BED_SEO: Record<string, CategorySeo> = {
   },
   "living|mid-century-modern": {
     seoTitle: "Mid-Century Modern Furniture Canada - Solid Wood | Forgali",
-    seoDescription: "Plank & Beam Mid-Century Modern living room furniture in solid wood: coffee tables, side tables, console, sideboards, TV stand and entryway bench, from $176 CAD. Free shipping.",
+    seoDescription: "Plank & Beam Mid-Century Modern living room furniture in solid wood: coffee tables, side tables, console, sideboards, TV stand and entryway bench.",
     h1: "Mid-Century Modern Living Room Furniture",
     lead: "Mid-Century Modern living room pieces in solid wood, designed to match across the room.",
     intro: "The Mid-Century Modern collection is the tapered-leg, slatted-door range that gives a living room the 1950s and 60s look without vintage prices or particleboard. Every piece except the melamine side table with storage is knot-free solid wood with hand-applied, low-VOC finishes, and the cabinets use engineered wood only on the back panels.\n\nThe collection covers a 36-inch round coffee table and 40 and 48 inch rectangular coffee tables, 18 to 24 inch side tables including one with storage, a 46-inch console with storage, 49 and 59 inch sideboards with two or three doors, a TV stand for screens up to 65 inches, and the 41 and 56 inch entryway benches. Finishes are Walnut, Pecan, Blonde and Black, with the entryway bench also in White, Clay, Teal, Yellow and Natural.",

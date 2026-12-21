@@ -244,7 +244,7 @@ export const BLOG_INDEX_SEO: Record<Locale, BlogIndexSeo> = {
   en: {
     title: "Blog – Solid Wood Furniture Ideas, Sizing & Care Tips | Forgali",
     description:
-      "Room ideas, sizing help, care tips and news from Forgali, a Canadian solid wood furniture shop: bunk and loft beds, dining tables, benches, stools and living room pieces, shipped free.",
+      "Room ideas, sizing help, care tips and news from Forgali, a Canadian solid wood furniture shop: beds, dining tables, benches, stools and living room pieces.",
     path: "/blog",
     h1: "The Forgali Blog",
     lead: "Room ideas, sizing help, care tips and what's new at Forgali, written for Canadian homes.",
