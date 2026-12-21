@@ -1,4 +1,5 @@
 import { AlertTriangle, Check, ChevronRight, Gift, Minus, Plus, Trash2 } from "lucide-react";
+import { SALE_CODE, SALE_CODE_PERCENT, saleCodeActive } from "@/lib/saleCode";
 import { useLocale } from "@/i18n/LocaleContext";
 import { useEffect, useState } from "react";
 import { useNavigate } from "@/i18n/router";
@@ -244,10 +245,14 @@ export const CartDrawer = () => {
                     <span className="font-bold">-{money(SPEND_REWARD)}</span>
                   </div>
                 )}
-                {/* The delivery window used to live on the /checkout
-                    interstitial. Checkout now hands straight off to Shopify,
-                    so this drawer is the last thing the shopper reads before
-                    the payment page and has to carry it. */}
+                {/* The sale code, named where the shopper is about to need it.
+                    Hidden once the $50 claim is applied, since that is a
+                    discount code too. */}
+                {saleCodeActive() && !spendApplied && (
+                  <p className="text-sm font-semibold text-brand-positive">
+                    {t("cart.codeNote", { percent: SALE_CODE_PERCENT, code: SALE_CODE })}
+                  </p>
+                )}
                 <p className="text-sm text-muted-foreground">
                   {t(allQuickShip ? "cart.shippingNoteQuick" : "cart.shippingNote")}
                 </p>
