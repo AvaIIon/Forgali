@@ -42,7 +42,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "dining-table-size",
     title: "Dining Table Size and Height: Standard Dimensions | Forgali",
-    description: "A standard dining table is 30 inches high and 32 to 38 inches wide. Sizes by seats: 48 inches for four, 72 for six, 84 to 94 for eight. Plus round vs rectangular.",
+    description: "A standard dining table is 30 inches high and 32 to 38 inches wide. Sizes by seats: 48 inches for four, 72 for six, 84 to 94 for eight.",
     h1: "What Size Dining Table Do You Need?",
     lead: "Measure the room, count the people you feed most weeks, and the right table length follows. This guide covers seats per size, round versus rectangular, and how much clearance to leave.",
     updated: "2026-11-24",
@@ -128,7 +128,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "dining-bench-vs-chairs",
     title: "Dining Bench vs Chairs: Which Should You Buy? | Forgali",
-    description: "Benches seat more people, cost less and hide under the table. Chairs are easier to get in and out of and more comfortable for long dinners. How to decide, and how to mix both.",
+    description: "Benches seat more people and hide under the table. Chairs are easier to get in and out of and better for long dinners. How to decide, or mix both.",
     h1: "Dining Bench vs Chairs: Which Should You Buy?",
     lead: "A bench seats more people in the same length, costs less than the chairs it replaces and disappears under the table. Chairs win on comfort and on getting in and out. Most dining rooms do best with one of each.",
     updated: "2026-10-22",
@@ -181,7 +181,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "banquette-breakfast-nook",
     title: "Banquette Seating for a Breakfast Nook: Sizes and Layouts | Forgali",
-    description: "How a corner banquette fits a kitchen nook, which table shape to pair it with, how many people it seats, and what to look for in a solid wood banquette bench shipped in Canada.",
+    description: "How a corner banquette fits a kitchen nook, which table shape to pair it with, how many people it seats and what to look for in a solid wood bench.",
     h1: "Banquette Seating for a Breakfast Nook",
     lead: "A corner banquette turns the dead corner of a kitchen into seating for three or four, with a backrest, in a footprint that chairs could never use. Here is how to size one and what to put in front of it.",
     updated: "2026-11-24",
@@ -244,7 +244,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "counter-vs-bar-height-stools",
     title: "Counter Height vs Bar Height Stools: Measure Before You Buy | Forgali",
-    description: "The one measurement that decides whether you need a 24-inch counter stool or a 30-inch bar stool, how many stools fit an island, and backless versus stools with backs.",
+    description: "The one measurement that decides between a 24-inch counter stool and a 30-inch bar stool, how many stools fit an island, and backless versus backs.",
     h1: "Counter Height vs Bar Height Stools",
     lead: "Measure from the floor to the underside of your counter. If it is 36 inches you need counter stools; if it is 42 inches you need bar stools. Everything else follows from that number.",
     updated: "2026-11-24",
@@ -301,7 +301,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "coffee-table-size",
-    title: "Coffee Table Size Guide: Dimensions, Height and Distance from the Sofa | Forgali",
+    title: "Coffee Table Size Guide: Dimensions and Height | Forgali",
     description: "How long a coffee table should be for your sofa, how high it should sit, how far from the seat, and when a round table beats a rectangular one.",
     h1: "Coffee Table Size Guide",
     lead: "The right coffee table is about two-thirds the length of your sofa, level with the seat cushion, and 14 to 18 inches in front of it. This guide turns those rules into a size you can order.",
@@ -484,7 +484,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "plank-and-beam-finishes",
     title: "Plank & Beam Finishes Compared: Pecan, Walnut, Blonde, Black and More | Forgali",
-    description: "What each Plank & Beam finish looks like, which collections carry it, and how to match a table, bench, coffee table and sideboard across the dining and living range.",
+    description: "What each Plank & Beam finish looks like, which collections carry it, and how to match a table, bench, coffee table and sideboard across the range.",
     h1: "Plank & Beam Finishes Compared",
     lead: "Four core finishes run across almost the whole range, and a few collections add their own. This is what each one looks like, where you can get it, and how to keep a room consistent.",
     updated: "2026-10-22",
@@ -551,7 +551,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "tv-stand-size",
     title: "What Size TV Stand Do You Need? 55, 65 and 75 Inch TVs | Forgali",
-    description: "How wide and how tall a TV stand should be for a 55, 65 or 75 inch TV: real TV widths, the height that puts the screen at eye level, depth for a soundbar, and when to wall-mount above the stand.",
+    description: "How wide and tall a TV stand should be for a 55, 65 or 75 inch TV: real TV widths, eye-level screen height, depth for a soundbar and when to wall-mount.",
     h1: "What Size TV Stand Do You Need?",
     lead: "A TV stand should be at least as wide as the TV and should put the middle of the screen near eye level when you sit down. Here are the widths and heights that work for each screen size.",
     updated: "2026-12-08",
@@ -622,7 +622,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "sideboard-vs-buffet-vs-credenza",
     title: "Sideboard vs Buffet vs Credenza: What Is the Difference? | Forgali",
-    description: "Sideboard, buffet and credenza are three names for a long, low storage cabinet. What each name traditionally means, how they differ from a hutch or a console, and the height, depth and width to buy.",
+    description: "Sideboard, buffet and credenza are three names for a long, low storage cabinet. What each one means, and the height, depth and width to buy.",
     h1: "Sideboard vs Buffet vs Credenza",
     lead: "They are three names for the same idea: a long, low cabinet with doors. The names come from where the piece traditionally stood, and today most stores use them interchangeably. Size matters more than the label.",
     updated: "2026-12-08",
@@ -687,7 +687,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "entryway-bench-size",
     title: "Entryway Bench Size Guide: Height, Depth and Length | Forgali",
-    description: "How high, how deep and how long an entryway bench should be, how much hallway to leave in front of it, where the boots go, and how to size a bench for the end of a bed.",
+    description: "How high, how deep and how long an entryway bench should be, how much hallway to leave in front of it, and how to size a bench for the end of a bed.",
     h1: "What Size Entryway Bench Do You Need?",
     lead: "An entryway bench should be chair height, shallow enough to walk past and long enough for the people who use the door at the same time. These are the measurements that matter.",
     updated: "2026-12-08",
@@ -812,7 +812,7 @@ export const GUIDES: Guide[] = [
   {
     slug: "mantel-shelf-height",
     title: "Mantel Shelf Height: How High to Hang a Floating Mantel | Forgali",
-    description: "Standard mantel height, the clearance to check above a fireplace, how long a mantel should be for your firebox, how to hang a floating mantel and how far below a TV it should sit.",
+    description: "Standard mantel height, the clearance to check above a fireplace, how long a mantel should be for your firebox and how far below a TV it should sit.",
     h1: "How High Should a Mantel Shelf Be?",
     lead: "Most mantels sit about 54 inches from the floor. The exact height depends on your fireplace, your ceiling and whether a TV goes above it. This is how to work it out before you drill.",
     updated: "2026-12-08",
@@ -873,8 +873,8 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: "mid-century-modern-furniture",
-    title: "Mid-Century Modern Furniture: What It Is and How to Get the Look | Forgali",
-    description: "What makes furniture mid-century modern, how to recognise it, which wood tones and colours suit it, and how to furnish a living room, entryway and dining room in the style with solid wood.",
+    title: "Mid-Century Modern Furniture: How to Get the Look | Forgali",
+    description: "What makes furniture mid-century modern, which wood tones and colours suit it, and how to furnish a living room, entryway and dining room in the style.",
     h1: "Mid-Century Modern Furniture: What It Is and How to Get the Look",
     lead: "Mid-century modern is the tapered-leg, clean-lined furniture of the 1950s and 60s. It is still popular because it is simple, light on its feet and easy to live with. Here is how to recognise it and how to furnish a room with it.",
     updated: "2026-12-08",
@@ -1066,7 +1066,7 @@ export const guideJsonLd = (g: Guide): Array<Record<string, unknown>> => [
 export const GUIDES_INDEX_SEO = {
   title: "Furniture Buying Guides – Sizing, Seating & Care | Forgali",
   description:
-    "Plain-language guides to choosing solid wood furniture in Canada: dining table size, bench vs chairs, counter vs bar stools, coffee, console and side table sizing, TV stands, sideboards, entryway benches, mantels, pine care and finishes.",
+    "Plain-language guides to choosing solid wood furniture: dining table size, bench vs chairs, stool heights, coffee and console tables, TV stands and care.",
   path: "/guides",
   h1: "Furniture Buying Guides",
   lead: "Short, practical answers to the sizing and layout questions people ask before buying solid wood furniture, with the measurements that matter.",

@@ -398,7 +398,7 @@ function categorize(p) {
 // must be mirrored here or the injected list stops matching what the tab
 // hydrates into. (A plain-node prebuild script can't import the TS module.)
 const SUBCATEGORIES = {
-  "bunk-beds": ["twin-over-twin", "twin-over-full", "full-over-full", "queen-bunk", "l-shaped", "multi-bunk", "low-bunk", "with-slide", "with-stairs"],
+  "bunk-beds": ["twin-over-twin", "twin-over-full", "full-over-full", "queen-bunk", "l-shaped", "multi-bunk", "low-bunk", "with-slide", "with-stairs", "with-trundle"],
   "loft-beds": ["low-loft", "mid-loft", "high-loft", "loft-with-desk", "loft-with-slide", "corner-loft"],
   "single-beds": ["platform", "house-bed", "floor-bed", "traditional", "trundle-bed"],
   "accessories": ["storage", "desks", "bookcases-shelves", "nightstands"],
@@ -410,7 +410,6 @@ const SUB_TAG_PATTERNS = {
   "twin-over-twin": ["twin over twin", "twin over twin bunk"],
   "twin-over-full": ["twin over full"],
   "full-over-full": ["full over full"],
-  "queen-bunk": ["queen"],
   "l-shaped": ["l-shaped", "corner loft bunk"],
   "multi-bunk": ["trio", "quad", "triple"],
   "low-bunk": ["low bunk"],
@@ -446,6 +445,13 @@ const SUB_TAG_PATTERNS = {
   "small-console-tables": ["console table - 36", "console table with shelf - 36"],
 };
 
+// Title-only matches (keep in sync with subcategoryTitlePatterns in
+// src/lib/subcategories.ts): the bed tags are too loose for these two.
+const SUB_TITLE_PATTERNS = {
+  "queen-bunk": ["queen"],
+  "with-trundle": ["trundle"],
+};
+
 const SUB_TYPE_PATTERNS = {
   "dining-tables": ["dining table", "outdoor table"],
   "dining-chairs": ["dining chair"],
@@ -464,6 +470,11 @@ const SUB_TYPE_PATTERNS = {
 function matchesSubcategory(p, subcategory) {
   const typePatterns = SUB_TYPE_PATTERNS[subcategory];
   if (typePatterns) return typePatterns.includes((p.productType || "").toLowerCase());
+  const titlePatterns = SUB_TITLE_PATTERNS[subcategory];
+  if (titlePatterns) {
+    const title = (p.title || "").toLowerCase();
+    return titlePatterns.some((pattern) => title.includes(pattern));
+  }
   const patterns = SUB_TAG_PATTERNS[subcategory];
   // The TS original falls back to `product.subcategory === subcategory`, a field
   // the Storefront payload has no equivalent of — every listed subcategory has

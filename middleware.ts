@@ -895,6 +895,135 @@ function staticBody(path: StaticPagePath): string | null {
         `${esc(M["about.noteBody"])} <a href="mailto:support@forgali.com" style="text-decoration:underline;">support@forgali.com</a>.`
       )
     );
+  } else if (
+    path === "/shipping" ||
+    path === "/returns" ||
+    path === "/warranty" ||
+    path === "/assembly" ||
+    path === "/safety-standards" ||
+    path === "/smart-deals"
+  ) {
+    // The page's own text, from the same dictionary strings the component
+    // renders. The old three-bullet summaries left these pages at 40 to 80
+    // words for anything that does not run JavaScript, and /smart-deals with
+    // no body or H1 at all.
+    const M = EN_MESSAGES;
+    const h2 = (s: string) =>
+      `<h2 style="font-size:1.35rem;font-weight:700;margin:32px 0 8px;">${esc(s)}</h2>`;
+    const para = (html: string) => `<p style="margin:0 0 12px;line-height:1.6;">${html}</p>`;
+    const link = (href: string, label: string) =>
+      `<a href="${href}" style="text-decoration:underline;">${esc(label)}</a>`;
+    const mail = `<a href="mailto:support@forgali.com" style="text-decoration:underline;">support@forgali.com</a>`;
+    const list = (items: string[]) =>
+      `<ul style="list-style:disc;padding-left:20px;margin:0 0 16px;">${items
+        .map((i) => `<li style="margin:6px 0;line-height:1.6;">${i}</li>`)
+        .join("")}</ul>`;
+    if (path === "/shipping") {
+      blocks.push(
+        para(esc(M["shipping.card1Body"])),
+        h2(M["shipping.card2Title"]),
+        para(esc(M["shipping.card2Body"])),
+        h2(M["shipping.card3Title"]),
+        para(esc(M["shipping.card3Body"])),
+        h2(M["shipping.card4Title"]),
+        para(esc(M["shipping.card4Body"])),
+        h2(M["shipping.timesTitle"]),
+        para(esc(M["shipping.times1"])),
+        para(esc(M["shipping.times2"])),
+        h2(M["shipping.questionsTitle"]),
+        para(
+          `${esc(M["shipping.questions1"])} ${mail}${esc(M["shipping.questions2"])} ${link("/returns", M["shipping.returnsPolicyLink"])}.`
+        )
+      );
+    } else if (path === "/returns") {
+      blocks.push(
+        h2(M["returns.changesTitle"]),
+        para(
+          `${esc(M["returns.changes1a"])}<strong>${esc(M["returns.changes1b"])}</strong>${esc(M["returns.changes1c"])}`
+        ),
+        para(esc(M["returns.changes2"])),
+        h2(M["returns.thirtyTitle"]),
+        para(
+          `${esc(M["returns.thirty1a"])}<strong>${esc(M["returns.thirtyStrong1"])}</strong>${esc(M["returns.thirty1b"])}<strong>${esc(M["returns.thirtyStrong2"])}</strong>${esc(M["returns.thirty1c"])}`
+        ),
+        list([
+          `${esc(M["returns.step1a"])} ${mail}${esc(M["returns.step1b"])}`,
+          esc(M["returns.step2"]),
+          esc(M["returns.step3"]),
+        ]),
+        para(esc(M["returns.refund"])),
+        h2(M["returns.damagedTitle"]),
+        para(
+          `${esc(M["returns.damaged1"])}<strong>${esc(M["returns.damagedStrong"])}</strong>${esc(M["returns.damaged2"])}`
+        ),
+        h2(M["returns.missingTitle"]),
+        para(esc(M["returns.missingBody"])),
+        para(
+          `${link("/shipping", M["returns.shippingLink"])} · ${link("/warranty", M["returns.warrantyLink"])}`
+        )
+      );
+    } else if (path === "/warranty") {
+      blocks.push(
+        h2(M["warranty.limited"]),
+        para(esc(M["warranty.body"])),
+        h2(M["warranty.covered"]),
+        list([M["warranty.covered1"], M["warranty.covered2"], M["warranty.covered3"]].map(esc)),
+        h2(M["warranty.notCovered"]),
+        list(
+          [
+            M["warranty.notCovered1"],
+            M["warranty.notCovered2"],
+            M["warranty.notCovered3"],
+            M["warranty.notCovered4"],
+          ].map(esc)
+        ),
+        h2(M["warranty.claim"]),
+        para(esc(M["warranty.claimBody"]))
+      );
+    } else if (path === "/assembly") {
+      for (const n of [1, 2, 3, 4, 5] as const) {
+        blocks.push(h2(M[`assembly.tip${n}Title`]), para(esc(M[`assembly.tip${n}Text`])));
+      }
+      blocks.push(
+        h2(M["assembly.instructionsTitle"]),
+        para(`${esc(M["assembly.instructions1"])} ${mail} ${esc(M["assembly.instructions2"])}`),
+        para(
+          `${esc(M["assembly.missing1"])} ${link("/returns", M["assembly.returnsLink"])}${esc(M["assembly.missing2"])}`
+        ),
+        h2(M["assembly.safeTitle"]),
+        para(
+          `${esc(M["assembly.safe1"])} ${link("/safety-standards", M["footer.safetyStandards"])}${esc(M["assembly.safe2"])}`
+        )
+      );
+    } else if (path === "/safety-standards") {
+      blocks.push(
+        h2(M["safety.certTitle"]),
+        para(esc(M["safety.certBody"])),
+        h2(M["safety.hcTitle"]),
+        para(esc(M["safety.hcBody"])),
+        h2(M["safety.vocTitle"]),
+        para(esc(M["safety.vocBody"])),
+        h2(M["safety.structTitle"]),
+        para(esc(M["safety.structBody"])),
+        h2(M["safety.guardTitle"]),
+        para(esc(M["safety.guardBody"])),
+        h2(M["safety.tipsTitle"]),
+        list(
+          [M["safety.tip1"], M["safety.tip2"], M["safety.tip3"], M["safety.tip4"], M["safety.tip5"]].map(esc)
+        )
+      );
+    } else {
+      // /smart-deals: the sale grid is live Shopify data the edge does not
+      // hold, so the body is the page's heading and lead plus the same three
+      // room links the page ends each group with.
+      blocks.push(
+        list([
+          link("/category/dining", M["nav.dining"]),
+          link("/category/living", M["nav.living"]),
+          link("/category/bedroom", M["nav.bedroom"]),
+        ])
+      );
+    }
   } else if (p.facts?.length) {
     blocks.push(`<ul style="list-style:disc;padding-left:20px;margin:0 0 24px;">`);
     for (const fact of p.facts) {

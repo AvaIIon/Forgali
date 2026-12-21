@@ -87,7 +87,7 @@ export const STATIC_PAGE_SEO = {
     // don't run JavaScript could not connect the old name to this page.
     title: "About Forgali | Formerly Forgali Design Centre",
     description:
-      "Forgali began as Forgali Design Centre, a custom furniture showroom near Toronto. Today we sell solid wood beds, dining and living furniture online, shipped free.",
+      "Forgali began as Forgali Design Centre, a custom furniture showroom near Toronto. Today we sell solid wood beds, dining and living furniture online.",
     path: "/about",
     h1: "About Forgali",
     lead: "Formerly Forgali Design Centre, now an online-only Canadian store for solid wood beds and Plank & Beam dining and living furniture.",
