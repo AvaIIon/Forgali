@@ -1,4 +1,4 @@
-import { Gift, X } from "lucide-react";
+import { Gift, Star, X } from "lucide-react";
 import { useLocale } from "@/i18n/LocaleContext";
 import { Link } from "@/i18n/router";
 import { useState } from "react";
@@ -7,6 +7,7 @@ import { getVariantImages } from "@/services/shopifyService";
 import { optionValueLabel } from "@/i18n/messages";
 import { getFinishColor } from "@/lib/finishColors";
 import { cdnImage, cdnSrcSet, CARD_SIZES } from "@/lib/imageProxy";
+import { displaySummary, formatAverage } from "@/lib/reviews";
 
 interface CategoryProductCardProps {
   product: ConvertedProduct;
@@ -58,6 +59,9 @@ export const CategoryProductCard = ({ product }: CategoryProductCardProps) => {
     setPreviewSrc(first || null);
   };
   const shownSrc = previewSrc || imageSrc;
+
+  // Same rating the product page shows (own reviews plus the maker's).
+  const rating = displaySummary(product.handle);
 
   return (
     <div className="group block">
@@ -138,6 +142,16 @@ export const CategoryProductCard = ({ product }: CategoryProductCardProps) => {
       )}
 
       <Link to={productUrl} className="block">
+        {rating.count > 0 && (
+          <p
+            className="flex items-center gap-1 mb-1 text-xs text-muted-foreground"
+            aria-label={t("card.rating", { average: formatAverage(rating.average), count: rating.count })}
+          >
+            <Star className="w-3.5 h-3.5 fill-current text-brand-accent" aria-hidden="true" />
+            <span className="font-semibold text-foreground" aria-hidden="true">{formatAverage(rating.average)}</span>
+            <span aria-hidden="true">({rating.count})</span>
+          </p>
+        )}
         {/* Price — cheapest variant; "From" when the product spans price points.
             The strikethrough is that same variant's compare-at (paired in
             shopifyService), never borrowed from a different variant. */}
