@@ -5,7 +5,7 @@
 // so a sitemap hiccup can NEVER break a deploy. The committed public/sitemap.xml
 // stays as a fallback if this doesn't run.
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
 
@@ -27,6 +27,15 @@ const STATIC_ROUTES = [
   ["/category/loft-beds?subcategory=high-loft", "0.7"],
   ["/category/loft-beds?subcategory=loft-with-desk", "0.7"],
   ["/category/bunk-beds?subcategory=low-bunk", "0.7"],
+  ["/category/bunk-beds?subcategory=twin-over-twin", "0.7"],
+  ["/category/bunk-beds?subcategory=twin-over-full", "0.7"],
+  ["/category/bunk-beds?subcategory=full-over-full", "0.7"],
+  ["/category/bunk-beds?subcategory=queen-bunk", "0.7"],
+  ["/category/bunk-beds?subcategory=l-shaped", "0.7"],
+  ["/category/bunk-beds?subcategory=with-stairs", "0.7"],
+  ["/category/bunk-beds?subcategory=with-trundle", "0.7"],
+  ["/category/accessories?subcategory=storage", "0.7"],
+  ["/category/accessories?subcategory=nightstands", "0.7"],
   ["/category/dining?subcategory=dining-tables", "0.7"],
   ["/category/dining?subcategory=dining-chairs", "0.7"],
   ["/category/dining?subcategory=dining-benches", "0.7"],
@@ -105,6 +114,26 @@ const token =
     : PUBLIC_STOREFRONT_TOKEN;
 const API_VERSION = "2025-01";
 
+// <lastmod> per URL, where a real change date exists: Shopify's updatedAt for
+// products, publishedAt for blog posts, the guide's own `updated` field for
+// guides. Routes with no real date get no <lastmod> at all; a build-date stamp
+// on every URL teaches Google to ignore the field.
+const LASTMOD = new Map();
+const toDay = (iso) => (/^\d{4}-\d{2}-\d{2}/.test(String(iso || "")) ? String(iso).slice(0, 10) : null);
+
+// guides.ts is TypeScript, so its slug/updated pairs are read as text. A miss
+// (file moved, field renamed) just leaves the guides without a <lastmod>.
+function readGuideDates(root) {
+  try {
+    const src = readFileSync(join(root, "src", "lib", "guides.ts"), "utf-8");
+    const re = /slug:\s*"([a-z0-9-]+)"[\s\S]*?updated:\s*"(\d{4}-\d{2}-\d{2})"/g;
+    let m;
+    while ((m = re.exec(src))) LASTMOD.set(`/guides/${m[1]}`, m[2]);
+  } catch {
+    /* best-effort */
+  }
+}
+
 async function fetchHandles() {
   const url = `https://${domain}/api/${API_VERSION}/graphql.json`;
   const header = "X-Shopify-Storefront-Access-Token";
@@ -115,7 +144,7 @@ async function fetchHandles() {
   while (pages < 20) {
     pages++;
     const query = `{ products(first: 250${cursor ? `, after: "${cursor}"` : ""}) {
-      pageInfo { hasNextPage endCursor } edges { node { handle } } } }`;
+      pageInfo { hasNextPage endCursor } edges { node { handle updatedAt } } } }`;
     const controller = new AbortController();
     const t = setTimeout(() => controller.abort(), 15000);
     const res = await fetch(url, {
@@ -130,7 +159,11 @@ async function fetchHandles() {
     if (!data) break;
     for (const e of data.edges) {
       const handle = e?.node?.handle;
-      if (handle) handles.push(handle);
+      if (handle) {
+        handles.push(handle);
+        const day = toDay(e.node.updatedAt);
+        if (day) LASTMOD.set(`/product/${handle}`, day);
+      }
     }
     if (data.pageInfo?.hasNextPage) cursor = data.pageInfo.endCursor;
     else break;
@@ -148,7 +181,7 @@ async function fetchArticleHandles() {
   const url = `https://${domain}/api/${API_VERSION}/graphql.json`;
   const header = "X-Shopify-Storefront-Access-Token";
   const query = `{ blog(handle: "${BLOG_HANDLE}") { articles(first: 250, sortKey: PUBLISHED_AT, reverse: true) {
-    edges { node { handle } } } } }`;
+    edges { node { handle publishedAt } } } } }`;
   const controller = new AbortController();
   const t = setTimeout(() => controller.abort(), 15000);
   const res = await fetch(url, {
@@ -160,6 +193,10 @@ async function fetchArticleHandles() {
   clearTimeout(t);
   const json = await res.json();
   const edges = json?.data?.blog?.articles?.edges ?? [];
+  for (const e of edges) {
+    const day = toDay(e?.node?.publishedAt);
+    if (e?.node?.handle && day) LASTMOD.set(`/blog/${e.node.handle}`, day);
+  }
   return [...new Set(edges.map((e) => e?.node?.handle).filter(Boolean))];
 }
 
@@ -178,7 +215,9 @@ function buildXml(handles, articles = []) {
   const body = rows
     .map(
       ({ loc, pri }) =>
-        `  <url><loc>${SITE}${loc}</loc><changefreq>weekly</changefreq><priority>${pri}</priority></url>`
+        `  <url><loc>${SITE}${loc.replace(/&/g, "&amp;")}</loc>${
+          LASTMOD.has(loc) ? `<lastmod>${LASTMOD.get(loc)}</lastmod>` : ""
+        }<changefreq>weekly</changefreq><priority>${pri}</priority></url>`
     )
     .join("\n");
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
@@ -192,6 +231,7 @@ async function main() {
     console.warn("[sitemap] Shopify env vars not set — keeping committed sitemap.xml");
     return;
   }
+  readGuideDates(root);
   const handles = await fetchHandles();
   if (!handles.length) {
     console.warn("[sitemap] no product handles returned — keeping committed sitemap.xml");
