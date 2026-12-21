@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Seo } from "@/components/Seo";
 import { Check, Truck, Shield, Lock, RotateCcw, Minus, Plus, Loader2, X, ChevronLeft, ChevronRight } from "lucide-react";
+import { SALE_CODE, SALE_CODE_PERCENT, saleCodeActive } from "@/lib/saleCode";
 import { Button } from "@/components/ui/button";
 import { ProductInfoTabs } from "@/components/ProductInfoTabs";
 import { useCart } from "@/context/CartContext";
@@ -420,6 +421,7 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
   };
 
   const canPurchase = !!resolvedVariant && resolvedVariant.availableForSale;
+  const codeActive = saleCodeActive();
 
   // "Blonde / Set of 4": the full selected variant, used for the cart line
   // label and the phone buy bar.
@@ -448,6 +450,10 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
   };
 
   const displayPrice = resolvedVariant?.price ?? product.price;
+  // Price after the sale code, in whole cents so it never drifts a cent from
+  // what the checkout charges on a single item.
+  const priceCents = Math.round(displayPrice * 100);
+  const codePrice = (priceCents - Math.round((priceCents * SALE_CODE_PERCENT) / 100)) / 100;
   const displayCompareAt = resolvedVariant ? resolvedVariant.compareAtPrice : product.originalPrice;
 
   const discountPercent = displayCompareAt && displayCompareAt > displayPrice
@@ -668,6 +674,17 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
               )}
             </div>
 
+            {/* What the sale code brings the price to, while the code runs.
+                The top bar promises the extra percent; this is the number. */}
+            {codeActive && canPurchase && (
+              <p className="-mt-3 text-base font-semibold text-brand-positive">
+                {t("pdp.codePrice", {
+                  price: money(codePrice),
+                  code: SALE_CODE,
+                })}
+              </p>
+            )}
+
             {/* Size row (other sizes are other products) leads when the
                 product has no size axis of its own to take its place */}
             {sizeRow && !ownSizeAxis ? sizeRow : null}
@@ -786,9 +803,9 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
             {/* Shipping + risk-reversal, right at the decision point — the
                 thing furniture shoppers hesitate on. All claims true (returns
                 are 30-day but not free, so we don't say "free returns"). The
-                12-18 business day delivery window is stated in the cart
-                drawer and in the Shipping Information accordion below, not
-                here. */}
+                delivery window is stated in the Shipping tab below, not
+                here. This box is the only trust block: the icon row that
+                repeated it (and said "Fast Shipping") is gone. */}
             <div className="space-y-2.5 p-4 bg-brand-positive/10 rounded-lg">
               <div className="flex items-center gap-3">
                 <Truck className="w-5 h-5 text-brand-positive shrink-0" />
@@ -802,32 +819,16 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
                   <Lock className="w-4 h-4" /> {t("pdp.secureCheckoutLower")}
                 </span>
                 <span className="flex items-center gap-1.5 pt-2">
-                  <Check className="w-4 h-4" /> {t("pdp.solidWood")}
+                  <Shield className="w-4 h-4" /> {t("pdp.warranty5")}
                 </span>
+                {!isMattress && (
+                  <span className="flex items-center gap-1.5 pt-2">
+                    <Check className="w-4 h-4" /> {t("pdp.solidWood")}
+                  </span>
+                )}
               </div>
             </div>
 
-            {/* Trust Badges */}
-            <div className="grid grid-cols-3 gap-4 pt-4 border-t border-border">
-              <div className="text-center space-y-2">
-                <div className="w-12 h-12 mx-auto bg-secondary rounded-full flex items-center justify-center">
-                  <Truck className="w-6 h-6 text-brand" />
-                </div>
-                <p className="text-xs font-medium">{t("pdp.fastShipping")}</p>
-              </div>
-              <div className="text-center space-y-2">
-                <div className="w-12 h-12 mx-auto bg-secondary rounded-full flex items-center justify-center">
-                  <Shield className="w-6 h-6 text-brand" />
-                </div>
-                <p className="text-xs font-medium">{isMattress ? t("common.returns30") : t("pdp.solidWood100")}</p>
-              </div>
-              <div className="text-center space-y-2">
-                <div className="w-12 h-12 mx-auto bg-secondary rounded-full flex items-center justify-center">
-                  <Lock className="w-6 h-6 text-brand" />
-                </div>
-                <p className="text-xs font-medium">{t("common.secureCheckout")}</p>
-              </div>
-            </div>
           </div>
         </div>
       </div>
