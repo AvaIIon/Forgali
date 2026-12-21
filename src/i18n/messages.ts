@@ -1640,6 +1640,7 @@ const SUBCATEGORY_NAMES_FR: Record<string, string> = {
   "low-bunk": "Superposés bas",
   "with-slide": "Avec glissoire",
   "with-stairs": "Avec escalier",
+  "with-trundle": "Avec lit gigogne",
   "low-loft": "Mezzanine basse",
   "mid-loft": "Mezzanine mi-hauteur",
   "high-loft": "Mezzanine haute",
