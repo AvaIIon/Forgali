@@ -46,4 +46,4 @@ exposes them (`useLocale()` → `locale`, `lp()` for paths, `t()` for UI strings
   deploy; the `/blog` page links them regardless. A post published after a deploy
   enters the sitemap on the next one.
 - Post dates come from each article's Shopify visibility date (past dates are accepted). The sitemap only picks up new posts on the next deploy, so redeploy after publishing. The same goes for product descriptions edited in Shopify: product-page meta descriptions refresh on the next deploy.
-- The Google product feed (`/google-feed.xml`) is also built at deploy time, so redeploy after changing prices in Shopify.
+- The product feeds are also built at deploy time, so redeploy after changing prices in Shopify. `/google-merchant-feed.xml` is for Google Merchant Center (product ids capped at 50 characters); `/google-feed.xml` is for Pinterest and uses the product handle as the id, matching the site's tags.
