@@ -82,15 +82,15 @@ export const STATIC_PAGE_SEO = {
   "/about": {
     // "Forgali Design Centre" is the name people still search for (Search
     // Console: brand queries "forgali design centre" / "forgali furniture").
-    // The rendered page tells that story in Our Story, but the title, the
-    // description and the pre-hydration body never said it, so crawlers that
-    // don't run JavaScript could not connect the old name to this page.
+    // The title, the description and the older-listings note at the foot of the
+    // page carry the old name so searches for it still land here. The story and
+    // the lead leave it out on purpose: they speak for the brand as it is now.
     title: "About Forgali | Formerly Forgali Design Centre",
     description:
       "Forgali began as Forgali Design Centre, a custom furniture showroom near Toronto. Today we sell solid wood beds, dining and living furniture online.",
     path: "/about",
     h1: "About Forgali",
-    lead: "Formerly Forgali Design Centre, now an online-only Canadian store for solid wood beds and Plank & Beam dining and living furniture.",
+    lead: "Solid wood furniture for dining, living and bedroom, shipped free to your door.",
     // No `facts`: middleware.ts renders the full About copy (Our Story
     // onward) from the about.* dictionary strings instead of a summary.
   },
