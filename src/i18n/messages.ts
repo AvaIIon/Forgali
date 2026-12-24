@@ -709,16 +709,14 @@ const en = {
   // --- about page ---------------------------------------------------------
   "about.title": "About Forgali",
   "about.lead":
-    "Formerly Forgali Design Centre, now an online-only Canadian furniture store. Solid wood beds, dining and living pieces, shipped free to your door.",
-  "about.storyTitle": "Our Story: From Forgali Design Centre to Today",
-  "about.story1a": "Forgali started in furniture the long way around, as",
-  "about.story1b":
-    ", a custom-furniture showroom in the Greater Toronto Area. Years of building rooms for families taught us the same lesson over and over: the pieces people regret are almost never the ones made of real wood.",
+    "Solid wood furniture for dining, living and bedroom, shipped free to your door.",
+  "about.storyTitle": "Solid Wood for the Whole Home",
+  "about.story1":
+    "Forgali began in custom furniture, and that background still shapes what we carry. We choose every collection for its wood, construction and finish, the things that decide how a piece holds up to years of daily use.",
   "about.story2":
-    "So we closed the showroom and rebuilt the business online. No floor space to pay for, no commissioned salesperson steering you toward this week's overstock, just a catalogue we've curated ourselves and delivered free anywhere in the country.",
-  "about.story3":
-    "That last part matters more than it should. A lot of the solid wood furniture Canadians want is easy to find and painful to actually buy here, cross-border shipping fees, brokerage surprises, and return policies that quietly exclude Canada. We carry those pieces domestically so the price you see is the price you pay, and so a return is an email rather than an international shipping problem.",
-  "about.storyAlt": "Solid wood twin high loft bed with desk in a child's room",
+    "Today we furnish homes across Canada, from dining tables and banquettes to coffee tables, consoles, beds and storage. Pieces come in matching finishes, so it is easy to start with one and build a room around it.",
+  "about.storyAlt":
+    "Oval solid wood dining table with upholstered chairs in a bright dining room",
   "about.carryTitle": "What We Carry",
   "about.carryLead":
     "Two rooms, done properly, instead of a little of everything. Beds that grow with a child, and dining and living furniture built to the same standard.",
@@ -1492,16 +1490,14 @@ const fr: Record<keyof typeof en, string> = {
   // --- about page ---------------------------------------------------------
   "about.title": "À propos de Forgali",
   "about.lead":
-    "Autrefois Forgali Design Centre, aujourd'hui une boutique de meubles canadienne, en ligne seulement. Des lits, des meubles de salle à manger et de salon en bois massif, livrés gratuitement à votre porte.",
-  "about.storyTitle": "Notre histoire : de Forgali Design Centre à aujourd'hui",
-  "about.story1a": "Forgali est arrivée au meuble par le chemin le plus long : d'abord sous le nom de",
-  "about.story1b":
-    ", une salle de montre de meubles sur mesure dans la région du Grand Toronto. Des années à aménager des pièces pour des familles nous ont appris la même leçon encore et encore : les meubles que les gens regrettent ne sont presque jamais ceux en vrai bois.",
+    "Des meubles en bois massif pour la salle à manger, le salon et la chambre, livrés gratuitement à votre porte.",
+  "about.storyTitle": "Du bois massif pour toute la maison",
+  "about.story1":
+    "Forgali a commencé dans le meuble sur mesure, et cette expérience guide encore ce que nous offrons. Nous choisissons chaque collection pour son bois, sa construction et son fini, ce qui détermine comment un meuble résiste à des années d'usage quotidien.",
   "about.story2":
-    "Nous avons donc fermé la salle de montre et rebâti l'entreprise en ligne. Pas de surface à payer, pas de vendeur à commission qui vous pousse vers le surplus de la semaine : seulement un catalogue que nous avons choisi nous-mêmes, livré gratuitement partout au pays.",
-  "about.story3":
-    "Ce dernier point compte plus qu'il ne le devrait. Beaucoup des meubles en bois massif que les Canadiens veulent sont faciles à trouver et pénibles à acheter ici : frais d'expédition transfrontaliers, surprises de courtage et politiques de retour qui excluent discrètement le Canada. Nous offrons ces pièces au pays pour que le prix affiché soit le prix payé, et pour qu'un retour soit un courriel plutôt qu'un problème d'expédition internationale.",
-  "about.storyAlt": "Lit mezzanine haut simple en bois massif avec bureau dans une chambre d'enfant",
+    "Aujourd'hui, nous meublons des maisons partout au Canada : tables et banquettes de salle à manger, tables basses, consoles, lits et rangement. Les finis s'agencent d'un meuble à l'autre, alors il est facile de commencer par une pièce et de bâtir le décor autour.",
+  "about.storyAlt":
+    "Table de salle à manger ovale en bois massif avec chaises rembourrées dans une pièce lumineuse",
   "about.carryTitle": "Ce que nous offrons",
   "about.carryLead":
     "Deux pièces, faites comme il faut, plutôt qu'un peu de tout. Des lits qui grandissent avec l'enfant, et des meubles de salle à manger et de salon construits selon la même norme.",
