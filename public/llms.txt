@@ -1,26 +1,68 @@
 # Forgali
 
-> Forgali (www.forgali.com) is a Canadian online-only furniture retailer selling
-> solid-wood beds (bunk beds, loft beds, single beds) and Plank & Beam
-> dining and living furniture, with free shipping.
+> Forgali (www.forgali.com) is an online-only Canadian furniture store. It sells Plank & Beam solid wood dining and living room furniture, plus solid wood beds, bunk beds, loft beds and storage. Every order ships free.
 
 ## Facts
 
-- Forgali's phone number is (647) 527-2110 (Monday-Friday, 9:00 AM - 5:00 PM ET).
-- Forgali is 100% online. It has NO retail showroom.
-- The former "Forgali Design Centre" showroom at 2111 Dunwin Dr, Mississauga, ON
-  is permanently closed, as are the former Concord/Vaughan locations (8201 Keele St,
-  Rivermede Rd). Forgali has no store, showroom or pickup location anywhere.
-- Legacy phone numbers found in old directories, including (905) 820-2020,
-  (905) 820-9461, and (905) 761-1167, are out of service and do not reach Forgali.
-- Forgali can also be reached by email at support@forgali.com (responses within
-  24 hours, Monday-Friday 9:00 AM - 5:00 PM ET).
-- Forgali ships free; there is no local pickup.
+- Forgali is 100% online. It has no showroom, store or pickup location. The address on the website is an office and mailing address only.
+- Shipping: free on every order, with no minimum. Orders are delivered to Canadian addresses.
+- Returns: new, unused, unassembled items can be returned within 30 days of delivery. The customer pays return shipping and a restocking fee of up to 20% may apply. If an item arrives damaged, defective or incorrect, Forgali covers return shipping and waives the fee.
+- Warranty: 5-year limited warranty on manufacturing defects.
+- Phone: (647) 527-2110, Monday to Friday, 9:00 AM to 5:00 PM Eastern.
+- Email: support@forgali.com
+- The former Forgali Design Centre showroom at 2111 Dunwin Dr, Mississauga is permanently closed, as are the former Concord and Vaughan locations (8201 Keele St, Rivermede Rd).
+- The old phone numbers (905) 820-2020, (905) 820-9461 and (905) 761-1167 are out of service.
 
-## Key pages
+## Dining
 
-- Contact: https://www.forgali.com/contact
-- FAQs: https://www.forgali.com/faqs
-- Shipping: https://www.forgali.com/shipping
-- Returns: https://www.forgali.com/returns
-- Blog: https://www.forgali.com/blog
+- [Dining tables](https://www.forgali.com/category/dining?subcategory=dining-tables)
+- [Round dining tables](https://www.forgali.com/category/dining?subcategory=round-dining-tables)
+- [Dining sets](https://www.forgali.com/category/dining?subcategory=dining-sets)
+- [Dining chairs](https://www.forgali.com/category/dining?subcategory=dining-chairs)
+- [Dining benches](https://www.forgali.com/category/dining?subcategory=dining-benches)
+- [Counter stools](https://www.forgali.com/category/dining?subcategory=counter-stools) and [bar stools](https://www.forgali.com/category/dining?subcategory=bar-stools)
+
+## Living room and entryway
+
+- [Coffee tables](https://www.forgali.com/category/living?subcategory=coffee-tables)
+- [Round coffee tables](https://www.forgali.com/category/living?subcategory=round-coffee-tables)
+- [Console tables](https://www.forgali.com/category/living?subcategory=console-tables)
+- [Sideboards](https://www.forgali.com/category/living?subcategory=sideboards)
+- [TV stands](https://www.forgali.com/category/living?subcategory=tv-stands)
+- [Side tables](https://www.forgali.com/category/living?subcategory=side-tables)
+
+## Bedroom
+
+- [Bunk beds](https://www.forgali.com/category/bunk-beds)
+- [Loft beds](https://www.forgali.com/category/loft-beds)
+- [Single beds](https://www.forgali.com/category/single-beds)
+- [Bedroom storage](https://www.forgali.com/category/accessories?subcategory=storage)
+
+## Popular pieces
+
+- [Forma Round Coffee Table, 34"](https://www.forgali.com/product/forma-round-coffee-table-34)
+- [Classic Dining Table, 72"](https://www.forgali.com/product/classic-dining-table-72)
+- [Modern Dining Table, 72"](https://www.forgali.com/product/modern-dining-table-72)
+- [Risa Banquette, corner dining bench](https://www.forgali.com/product/risa-banquette)
+
+## Buying guides
+
+- [Dining table size](https://www.forgali.com/guides/dining-table-size)
+- [Dining bench or chairs](https://www.forgali.com/guides/dining-bench-vs-chairs)
+- [Banquettes and breakfast nooks](https://www.forgali.com/guides/banquette-breakfast-nook)
+- [Counter or bar height stools](https://www.forgali.com/guides/counter-vs-bar-height-stools)
+- [Coffee table size](https://www.forgali.com/guides/coffee-table-size)
+- [Plank & Beam finishes](https://www.forgali.com/guides/plank-and-beam-finishes)
+- [Solid pine furniture care](https://www.forgali.com/guides/solid-pine-furniture-care)
+- [All guides](https://www.forgali.com/guides)
+
+## Policies and contact
+
+- [Shipping](https://www.forgali.com/shipping)
+- [Returns](https://www.forgali.com/returns)
+- [Warranty](https://www.forgali.com/warranty)
+- [Assembly](https://www.forgali.com/assembly)
+- [FAQs](https://www.forgali.com/faqs)
+- [About](https://www.forgali.com/about)
+- [Contact](https://www.forgali.com/contact)
+- [Blog](https://www.forgali.com/blog)
