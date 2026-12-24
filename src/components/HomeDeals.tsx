@@ -4,6 +4,8 @@ import { useLocale } from "@/i18n/LocaleContext";
 import { HolidayDivider } from "@/components/HolidayLights";
 import { CategoryProductCard } from "@/components/CategoryProductCard";
 import { useShopifyProducts } from "@/hooks/useShopifyProducts";
+import type { ConvertedProduct } from "@/services/shopifyService";
+import { displaySummary } from "@/lib/reviews";
 
 // Sale row right under the hero, desktop and tablet only. Contentsquare
 // (Nov 7 to Dec 6, 2026): 80% of desktop homepage visits left without a
@@ -12,30 +14,56 @@ import { useShopifyProducts } from "@/hooks/useShopifyProducts";
 // The sale itself only showed up as products far down the page.
 //
 // Same rules as /smart-deals: a real compare-at price above the price, and
-// Storage & Accessories left out. In stock only. Each room (Dining, Living,
-// Bedroom) gives its biggest markdown first, then the rooms' runners-up fill
-// the row, so one room can't take every card. Most of the catalog shares one
-// percentage, so within a room ties go to the larger dollar saving, and
-// between runners-up a tie goes to the earlier room below. Renders nothing
-// while the catalog loads or when fewer than four pieces are on sale.
+// Storage & Accessories left out. In stock only, and well reviewed only
+// (owner's request, 2026-12-23): at least MIN_AVERAGE stars from at least
+// MIN_REVIEWS reviews, the same rating the card prints. Each room (Dining,
+// Living, Bedroom) gives its biggest markdown first, then the best of the
+// rooms' runners-up fills the row, so one room can't take every card. Most of
+// the catalog shares one percentage, so ties go to the piece with more
+// reviews, then to the larger dollar saving. Sizes and sets of one design
+// share the same reviews, so a runner-up with its room leader's exact rating
+// is skipped: it would be the same piece twice.
+//
+// If fewer than four pieces qualify (reviews paused in lib/reviews.ts, for
+// example) the row falls back to every piece on sale, with a lead line that
+// says nothing about ratings. Renders nothing while the catalog loads or when
+// fewer than four pieces are on sale.
 const ROOMS: string[][] = [["dining"], ["living"], ["bunk-beds", "loft-beds", "single-beds"]];
 const SHOWN = 4;
+const MIN_AVERAGE = 4.7;
+const MIN_REVIEWS = 25;
 
-type Priced = { price: number; originalPrice?: number };
-const saving = (p: Priced) => (p.originalPrice ? p.originalPrice - p.price : 0);
-const percent = (p: Priced) => (p.originalPrice ? Math.round((saving(p) / p.originalPrice) * 100) : 0);
-const bestFirst = (a: Priced, b: Priced) => percent(b) - percent(a) || saving(b) - saving(a);
+const saving = (p: ConvertedProduct) => (p.originalPrice ? p.originalPrice - p.price : 0);
+const percent = (p: ConvertedProduct) => (p.originalPrice ? Math.round((saving(p) / p.originalPrice) * 100) : 0);
+const reviewCount = (p: ConvertedProduct) => displaySummary(p.handle).count;
+const bestFirst = (a: ConvertedProduct, b: ConvertedProduct) =>
+  percent(b) - percent(a) || reviewCount(b) - reviewCount(a) || saving(b) - saving(a);
+
+const wellReviewed = (p: ConvertedProduct) => {
+  const { average, count } = displaySummary(p.handle);
+  return average >= MIN_AVERAGE && count >= MIN_REVIEWS;
+};
+const sameReviews = (a: ConvertedProduct, b: ConvertedProduct) => {
+  const x = displaySummary(a.handle);
+  const y = displaySummary(b.handle);
+  return x.count > 0 && x.count === y.count && x.average === y.average;
+};
+
+const pickRow = (pool: ConvertedProduct[]) => {
+  const byRoom = ROOMS.map(categories => pool.filter(p => categories.includes(p.category)).sort(bestFirst));
+  const leaders = byRoom.flatMap(room => room.slice(0, 1));
+  const runnersUp = byRoom.flatMap(([leader, ...rest]) => rest.filter(p => !sameReviews(p, leader)).slice(0, 1));
+  return [...leaders.sort(bestFirst), ...runnersUp.sort(bestFirst)].slice(0, SHOWN);
+};
 
 export const HomeDeals = () => {
   const { t } = useLocale();
   const { products } = useShopifyProducts();
 
-  const deals = useMemo(() => {
+  const { deals, rated } = useMemo(() => {
     const onSale = products.filter(p => p.availableForSale && p.originalPrice && p.originalPrice > p.price);
-    const byRoom = ROOMS.map(categories => onSale.filter(p => categories.includes(p.category)).sort(bestFirst));
-    const leaders = byRoom.flatMap(room => room.slice(0, 1));
-    const runnersUp = byRoom.flatMap(room => room.slice(1, 2)).sort((a, b) => percent(b) - percent(a));
-    return [...leaders.sort(bestFirst), ...runnersUp].slice(0, SHOWN);
+    const best = pickRow(onSale.filter(wellReviewed));
+    return best.length === SHOWN ? { deals: best, rated: true } : { deals: pickRow(onSale), rated: false };
   }, [products]);
 
   if (deals.length < SHOWN) return null;
@@ -49,7 +77,7 @@ export const HomeDeals = () => {
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-3">{t("deals.title")}</h2>
         <HolidayDivider className="mb-4" />
         <p className="text-center text-muted-foreground max-w-xl mx-auto mb-8">
-          {t("home.dealsLead")}
+          {t(rated ? "home.dealsLeadRated" : "home.dealsLead")}
         </p>
         <div className="grid grid-cols-4 gap-6">
           {deals.map(product => (
