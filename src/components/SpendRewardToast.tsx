@@ -8,6 +8,7 @@ import {
   SPEND_REWARD,
   SPEND_THRESHOLD,
   isSpendRewardClaimed,
+  spendRewardOffered,
   wholeDollars,
 } from "@/lib/spendReward";
 
@@ -15,7 +16,8 @@ import {
 // mark, so the offer is seen without reading the card at the foot of the cart
 // drawer: past SPEND_NUDGE_FROM it says how much is left, past SPEND_THRESHOLD
 // it says the reward is ready to claim. Only an upward crossing fires it; a
-// cart restored from storage on page load does not.
+// cart restored from storage on page load does not. Silent while a sale code
+// runs, like the card itself.
 export const SpendRewardToast = () => {
   const { t, money } = useLocale();
   const { getTotalPrice } = useCart();
@@ -25,7 +27,7 @@ export const SpendRewardToast = () => {
   useEffect(() => {
     const before = previous.current;
     previous.current = subtotal;
-    if (subtotal <= before) return;
+    if (subtotal <= before || !spendRewardOffered()) return;
 
     const reward = wholeDollars(money(SPEND_REWARD));
     let message: string | null = null;

@@ -16,6 +16,7 @@ import {
   SPEND_THRESHOLD,
   isSpendRewardClaimed,
   setSpendRewardClaimed,
+  spendRewardOffered,
   wholeDollars,
 } from "@/lib/spendReward";
 
@@ -50,7 +51,8 @@ export const CartDrawer = () => {
   // The card shows from SPEND_NUDGE_FROM and stays past the threshold: below
   // $1,000 it counts down, at $1,000 and up it offers the Claim button, and
   // once claimed it confirms the discount (checkout then sends the code).
-  const showSpendNudge = subtotal >= SPEND_NUDGE_FROM;
+  // While a sale code runs the offer is off (spendRewardOffered); only a
+  // shopper who had already claimed the $50 still sees it confirmed.
   const spendReached = spendRemaining <= 0;
   const [spendClaimed, setSpendClaimed] = useState(false);
   useEffect(() => {
@@ -61,6 +63,7 @@ export const CartDrawer = () => {
     setSpendClaimed(true);
   };
   const spendApplied = spendReached && spendClaimed;
+  const showSpendNudge = subtotal >= SPEND_NUDGE_FROM && (spendRewardOffered() || spendApplied);
   const spendReward = wholeDollars(money(SPEND_REWARD));
   const spendGoal = wholeDollars(money(SPEND_THRESHOLD));
   // The sentence split around its amounts, so each can be set in bold
