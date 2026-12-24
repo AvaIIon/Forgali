@@ -13,6 +13,7 @@ import { useCart } from "@/context/CartContext";
 import { useShopifyProduct, useShopifyProducts, getRelatedProducts } from "@/hooks/useShopifyProducts";
 import { getVariantImages, ConvertedProduct } from "@/services/shopifyService";
 import { getFinishColor } from "@/lib/finishColors";
+import { mainSize } from "@/lib/mainSize";
 import { findSizeSiblings, isSizeLikeOption, sizeLabel } from "@/lib/sizeSiblings";
 import { cdnImage, cdnSrcSet, CARD_SIZES } from "@/lib/imageProxy";
 import { categorySubcategories, productMatchesSubcategory } from "@/lib/subcategories";
@@ -461,6 +462,7 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
     : 0;
 
   const isMattress = product.category === "mattresses";
+  const size = mainSize(product, selections);
 
   // The rating under the title: Forgali's own reviews plus the Plank & Beam
   // ones shown in <ProductReviews> (src/lib/reviews.ts).
@@ -564,8 +566,10 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
               </Link>
             </>
           )}
-          <span>/</span>
-          <span className="text-foreground">{product.name}</span>
+          {/* The page's own name is left off on phones: the title says it
+              again just below, and here it wrapped to three lines. */}
+          <span className="hidden md:inline">/</span>
+          <span className="hidden md:inline text-foreground">{product.name}</span>
         </nav>
       </div>
 
@@ -573,8 +577,9 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
       <div className="max-w-rail mx-auto px-4 pb-16">
         {/* minmax(0,·) keeps the 3:2 tracks rigid — bare fr tracks grow to the
             thumbnail strip's min-content, so the layout jumped when a variant
-            switch changed the image count */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-12">
+            switch changed the image count. The gap is tighter on phones so the
+            title, rating and price clear the buy bar on the first screen. */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] gap-6 md:gap-12">
 
           {/* Image Gallery */}
           <div className="space-y-4 min-w-0">
@@ -612,9 +617,11 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
               )}
             </div>
 
-            {/* Thumbnail Gallery */}
+            {/* Thumbnail Gallery. Not on phones: the arrows and the counter on
+                the photo cover it there, and the strip pushed the price off
+                the first screen. */}
             {finishImages.length > 1 && (
-              <div className="flex gap-3 overflow-x-auto pb-2">
+              <div className="hidden md:flex gap-3 overflow-x-auto pb-2">
                 {finishImages.map((img, index) => (
                   <button
                     key={index}
@@ -682,6 +689,16 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
                   price: money(codePrice),
                   code: SALE_CODE,
                 })}
+              </p>
+            )}
+
+            {/* Overall size, from the Details tab's numbers. Low ratings often
+                say a piece came smaller than expected, so it sits by the price.
+                Nothing shows when the product has no size on file. */}
+            {size && (
+              <p className="text-sm md:text-base text-muted-foreground">
+                <span className="font-medium text-foreground">{t("pdp.dimensions")}{t("pdp.optionColon")}</span>{" "}
+                {size.kind === "round" ? t("pdp.sizeRound", size) : t("pdp.sizeBox", size)}
               </p>
             )}
 
