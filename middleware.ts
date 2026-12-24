@@ -846,9 +846,8 @@ function staticBody(path: StaticPagePath): string | null {
       `<a href="${href}" style="text-decoration:underline;">${esc(label)}</a>`;
     blocks.push(
       h2(M["about.storyTitle"]),
-      para(`${esc(M["about.story1a"])} <strong>Forgali Design Centre</strong>${esc(M["about.story1b"])}`),
+      para(esc(M["about.story1"])),
       para(esc(M["about.story2"])),
-      para(esc(M["about.story3"])),
       h2(M["about.carryTitle"]),
       para(esc(M["about.carryLead"]))
     );
