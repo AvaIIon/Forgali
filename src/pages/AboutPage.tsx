@@ -19,6 +19,7 @@ import {
   Mail,
   ArrowRight,
 } from "lucide-react";
+import storyImage from "@/assets/hero-dining.jpg";
 import { cdnImage, cdnSrcSet } from "@/lib/imageProxy";
 import { useLocale } from "@/i18n/LocaleContext";
 import type { MessageKey } from "@/i18n/messages";
@@ -102,33 +103,19 @@ const AboutPage = () => {
       <GuaranteeStrip />
 
       {/* Our Story */}
-      <section className="py-16 px-4">
-        <div className="max-w-rail mx-auto grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-14">
-          <div>
-            <h2 className="text-3xl font-bold mb-4">{t("about.storyTitle")}</h2>
-            <div className="space-y-4 text-muted-foreground leading-relaxed">
-              <p>
-                {t("about.story1a")}{" "}
-                <strong className="text-foreground font-semibold">
-                  Forgali Design Centre
-                </strong>
-                {t("about.story1b")}
-              </p>
-              <p>
-                {t("about.story2")}
-              </p>
-              <p>
-                {t("about.story3")}
-              </p>
-            </div>
-          </div>
-          <div className="aspect-[4/3] overflow-hidden rounded-2xl bg-brand-tint">
-            <img
-              src="https://cdn.shopify.com/s/files/1/0972/6492/6995/files/62468465-180427-002__1.jpg?v=1773962209"
-              alt={t("about.storyAlt")}
-              loading="lazy"
-              className="h-full w-full object-cover"
-            />
+      <section>
+        <img
+          src={storyImage}
+          alt={t("about.storyAlt")}
+          width={2560}
+          height={800}
+          className="aspect-[4/3] w-full object-cover md:aspect-[16/5]"
+        />
+        <div className="max-w-4xl mx-auto px-4 py-16 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold mb-6">{t("about.storyTitle")}</h2>
+          <div className="space-y-4 text-muted-foreground md:text-lg leading-relaxed">
+            <p>{t("about.story1")}</p>
+            <p>{t("about.story2")}</p>
           </div>
         </div>
       </section>
