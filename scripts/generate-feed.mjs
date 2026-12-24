@@ -5,9 +5,17 @@
 // <g:id> here — keep the two equal or catalog ads can't match a visit to a
 // product.
 //
+// Google caps <g:id> at 50 characters and rejects anything longer, which kept
+// 62 of 297 products (mostly bunk and loft beds, whose handles run long) out of
+// Merchant Center. So Google reads its own copy, public/google-merchant-feed.xml:
+// the same items, except a handle over 50 characters is replaced by the
+// product's numeric Shopify id (short, unique, never changes). Shorter handles
+// keep the handle, so the items Google already approved keep their history.
+// Merchant Center's data source must point at google-merchant-feed.xml.
+//
 // Same contract as generate-sitemap.mjs: runs in npm `prebuild`, best-effort —
 // any failure exits 0 so a feed hiccup can NEVER break a deploy; the committed
-// public/google-feed.xml stays as a fallback. (Deliberately fail-soft: unlike a
+// copies of both files stay as a fallback. (Deliberately fail-soft: unlike a
 // prerender, a stale feed is harmless — GMC refetches on its own schedule.)
 //
 // Item shape: one item per product. Price = the variant the PDP actually
@@ -120,36 +128,41 @@ async function fetchProducts() {
 const selectedVariant = (p) =>
   p.variants.nodes.find((v) => v.availableForSale) ?? p.variants.nodes[0];
 
+// Merchant Center's limit on <g:id>, in characters.
+const GOOGLE_ID_MAX = 50;
+const googleId = (p) =>
+  p.handle.length <= GOOGLE_ID_MAX ? p.handle : String(p.id).split("/").pop();
+
 async function main() {
   if (!domain || !token) return;
   const products = await fetchProducts();
   if (!products.length) return;
 
-  const items = products
+  const feedProducts = products
     // checkout-test-item is a $2 payment-path fixture. It is currently excluded only
     // incidentally (no featured image) — name it explicitly so adding an image can
     // never push a test product into Merchant Center.
     .filter((p) => p.handle !== "checkout-test-item")
-    .filter((p) => p.featuredImage && p.variants.nodes.length)
-    .map((p) => {
-      const v = selectedVariant(p);
-      const price = `${Number(v.price.amount).toFixed(2)} ${v.price.currencyCode}`;
-      // Brand must match what the landing page shows: titles that name the
-      // manufacturer keep it; de-branded titles sell under the store brand.
-      const brand = /plank\s*(?:\+|&|and)\s*beam/i.test(p.title) ? "Plank & Beam"
-        : /maxtrix/i.test(p.title) ? "Maxtrix"
-        : "Forgali";
-      // Up to 10 extra photos (both Google and Pinterest cap it there);
-      // Pinterest turns each one into its own product Pin.
-      const extraImages = (p.images?.nodes ?? [])
-        .map((img) => img.url)
-        .filter((url) => url && url !== p.featuredImage.url)
-        .slice(0, 10)
-        .map((url) => `\n    <g:additional_image_link>${esc(url)}</g:additional_image_link>`)
-        .join("");
-      const googleCategory = GOOGLE_CATEGORY[(p.productType || "").toLowerCase()];
-      return `  <item>
-    <g:id>${esc(p.handle)}</g:id>
+    .filter((p) => p.featuredImage && p.variants.nodes.length);
+  const renderItem = (p, id) => {
+    const v = selectedVariant(p);
+    const price = `${Number(v.price.amount).toFixed(2)} ${v.price.currencyCode}`;
+    // Brand must match what the landing page shows: titles that name the
+    // manufacturer keep it; de-branded titles sell under the store brand.
+    const brand = /plank\s*(?:\+|&|and)\s*beam/i.test(p.title) ? "Plank & Beam"
+      : /maxtrix/i.test(p.title) ? "Maxtrix"
+      : "Forgali";
+    // Up to 10 extra photos (both Google and Pinterest cap it there);
+    // Pinterest turns each one into its own product Pin.
+    const extraImages = (p.images?.nodes ?? [])
+      .map((img) => img.url)
+      .filter((url) => url && url !== p.featuredImage.url)
+      .slice(0, 10)
+      .map((url) => `\n    <g:additional_image_link>${esc(url)}</g:additional_image_link>`)
+      .join("");
+    const googleCategory = GOOGLE_CATEGORY[(p.productType || "").toLowerCase()];
+    return `  <item>
+    <g:id>${esc(id)}</g:id>
     <g:title>${esc(p.title)}</g:title>
     <g:description>${esc((p.description || p.title).slice(0, 4900))}</g:description>
     <g:link>${SITE}/product/${esc(p.handle)}</g:link>
@@ -168,22 +181,24 @@ async function main() {
       <g:price>0.00 CAD</g:price>
     </g:shipping>
   </item>`;
-    });
+  };
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+  const renderFeed = (idOf) => `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
 <channel>
   <title>Forgali</title>
   <link>${SITE}</link>
   <description>Solid wood furniture for every room, free shipping.</description>
-${items.join("\n")}
+${feedProducts.map((p) => renderItem(p, idOf(p))).join("\n")}
 </channel>
 </rss>
 `;
 
-  const out = join(dirname(fileURLToPath(import.meta.url)), "..", "public", "google-feed.xml");
-  writeFileSync(out, xml);
-  console.log(`google-feed.xml: ${items.length} items`);
+  const publicDir = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
+  writeFileSync(join(publicDir, "google-feed.xml"), renderFeed((p) => p.handle));
+  writeFileSync(join(publicDir, "google-merchant-feed.xml"), renderFeed(googleId));
+  const shortened = feedProducts.filter((p) => googleId(p) !== p.handle).length;
+  console.log(`google-feed.xml + google-merchant-feed.xml: ${feedProducts.length} items (${shortened} with a short Google id)`);
 
   // Same fetch, second consumer: src/data/product-meta.json feeds middleware.ts,
   // which injects each product's real head (title/description/OG/JSON-LD) into
