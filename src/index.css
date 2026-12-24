@@ -313,3 +313,100 @@
     animation: none;
   }
 }
+
+/* Sketch-to-room slider (components/SketchToRoom.tsx): pencil sketch over the
+   room photo with a drag handle. --x is how much of the width shows the sketch,
+   in percent; --k keeps the handle inside the picture at either end. */
+.sk-hand { display: inline-block; font-family: "Architects Daughter", cursive; font-weight: 400; letter-spacing: -0.035em; margin-right: 0.06em; }
+.sk-lead { text-wrap: balance; }
+.sk-band {
+  --x: 100;
+  --k: -42px;
+  --ky: calc(100% - 38px);
+  --paper: #f4f0e7;
+  --pencil: #a3242f;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 7 / 3;
+  max-height: 1000px;
+  overflow: hidden;
+  background: var(--paper);
+  cursor: ew-resize;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sk-band[data-dragging], .sk-band[data-dragging] .sk-knob { cursor: grabbing; }
+.sk-band img, .sk-notes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: left center;
+  pointer-events: none;
+}
+.sk-ink { position: absolute; inset: 0; background: var(--paper); clip-path: inset(0 calc(100% - var(--x) * 1%) 0 0); }
+
+.sk-split { position: absolute; z-index: 5; top: 0; bottom: 0; left: calc(var(--x) * 1%); width: 0; }
+.sk-split::before { content: ""; position: absolute; inset: 0 -1px; background: #fff; box-shadow: 0 0 10px rgb(0 0 0 / 0.28); }
+.sk-knob {
+  position: absolute;
+  top: var(--ky);
+  left: var(--k);
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin: -28px;
+  border-radius: 50%;
+  background: hsl(var(--brand));
+  box-shadow: 0 0 0 3px #fff, 0 3px 14px rgb(0 0 0 / 0.35);
+  cursor: grab;
+  touch-action: none;
+}
+.sk-knob:focus-visible, .sk-cta a:focus-visible { outline: 3px solid hsl(var(--brand-accent)); outline-offset: 4px; }
+.sk-knob svg { width: 26px; height: 26px; fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.sk-tag {
+  position: absolute;
+  top: var(--ky);
+  transform: translateY(-50%);
+  border-radius: 4px;
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+.sk-tag-l { right: calc(42px - var(--k)); padding: 6px 10px; font: 18px/1 "Architects Daughter", cursive; background: var(--paper); color: #2b2a2c; }
+.sk-tag-r { left: calc(42px + var(--k)); padding: 4px 11px; font-size: 14px; font-weight: 600; line-height: 1.5; background: rgb(24 40 33 / 0.82); color: #fff; }
+.sk-band[data-hide-left] .sk-tag-l, .sk-band[data-hide-right] .sk-tag-r { opacity: 0; }
+.sk-band[data-used] .sk-hint, .sk-band:not([data-used]) .sk-name { display: none; }
+
+.sk-notes text { font: 25px "Architects Daughter", cursive; fill: var(--pencil); stroke: var(--paper); stroke-width: 7px; stroke-linejoin: round; paint-order: stroke; }
+.sk-notes .sk-clear { stroke-width: 15px; } /* sits on the curtain lines */
+.sk-notes path { fill: none; stroke: var(--pencil); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.sk-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding: 28px 16px 0; }
+.sk-cta a {
+  padding: 0.7em 1.7em;
+  border-radius: 99px;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  background: #fff;
+  color: hsl(var(--brand));
+  box-shadow: inset 0 0 0 1px #cfd6d1;
+  transition: background-color 0.15s;
+}
+.sk-cta a:hover { background: hsl(var(--brand-tint)); }
+.sk-cta a:first-child { background: hsl(var(--brand)); color: #fff; box-shadow: none; }
+.sk-cta a:first-child:hover { background: hsl(var(--brand-hover)); }
+
+@media (max-width: 1259px) { .sk-side { display: none; } }
+@media (max-width: 1099px) { .sk-notes text { font-size: 31px; } .sk-tag-l { font-size: 16px; } }
+/* Phones: square crop of the dining side; the notes wait for the first drag so
+   they do not crowd the hint. */
+@media (max-width: 599px) {
+  .sk-band { aspect-ratio: 1; }
+  .sk-wide, .sk-band:not([data-used]) .sk-notes { display: none; }
+}

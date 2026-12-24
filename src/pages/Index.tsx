@@ -4,6 +4,7 @@ import { BrandStatement } from "@/components/BrandStatement";
 import { ProductGrid } from "@/components/ProductGrid";
 import { Footer } from "@/components/Footer";
 import { FeaturedCategories } from "@/components/FeaturedCategories";
+import { SketchToRoom } from "@/components/SketchToRoom";
 import { ShopTheLook } from "@/components/ShopTheLook";
 import { PromoBanner } from "@/components/PromoBanner";
 import { GuaranteeStrip } from "@/components/GuaranteeStrip";
@@ -27,6 +28,7 @@ const Index = () => {
         <GuaranteeStrip />
         <HomeDeals />
         <FeaturedCategories />
+        <SketchToRoom />
         <ShopTheLook />
         {/* Brand block separates the two full-bleed image sections and tells
             the "why solid wood / priced fair" story before the hard sell */}
