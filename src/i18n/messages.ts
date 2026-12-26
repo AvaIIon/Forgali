@@ -77,6 +77,12 @@ const en = {
   "nav.storage.shop": "Shop Storage & Accessories →",
   "nav.storage.alt": "Shop Storage & Accessories",
   "nav.smartDeals": "Smart Deals",
+  // Shown instead of nav.smartDeals and deals.title during the Boxing sale
+  // (saleCopy in src/lib/saleCode.ts).
+  "nav.saleDay": "Boxing Day Sale",
+  "nav.saleWeek": "Boxing Week Sale",
+  // Printed on the packing tape where the title already names the sale.
+  "common.saleTape": "UP TO 40% OFF",
   "nav.diningTables": "Dining Tables",
   "nav.diningChairs": "Dining Chairs",
   "nav.diningBenches": "Dining Benches",
@@ -858,6 +864,9 @@ const fr: Record<keyof typeof en, string> = {
   "nav.storage.shop": "Magasiner le rangement et les accessoires →",
   "nav.storage.alt": "Magasiner le rangement et les accessoires",
   "nav.smartDeals": "Aubaines",
+  "nav.saleDay": "Soldes d'après-Noël",
+  "nav.saleWeek": "Soldes d'après-Noël",
+  "common.saleTape": "JUSQU'À 40\u00a0% DE RABAIS",
   "nav.diningTables": "Tables de salle à manger",
   "nav.diningChairs": "Chaises de salle à manger",
   "nav.diningBenches": "Bancs de salle à manger",
