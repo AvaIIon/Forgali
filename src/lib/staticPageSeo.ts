@@ -133,12 +133,12 @@ export const STATIC_PAGE_SEO = {
     ],
   },
   "/smart-deals": {
-    title: "Christmas Sale: Solid Wood Furniture | Forgali",
+    title: "Smart Deals: Solid Wood Furniture on Sale | Forgali",
     description:
-      "Christmas sale prices on solid wood bunk beds, loft beds, and furniture for every room, with free shipping.",
+      "Save on solid wood bunk beds, loft beds, and furniture for every room. Sale prices with free shipping.",
     path: "/smart-deals",
-    h1: "Christmas Sale",
-    lead: "Christmas sale prices on solid wood beds and furniture, with free shipping.",
+    h1: "Smart Deals",
+    lead: "Current sale prices on solid wood beds and furniture, with free shipping.",
   },
   "/privacy": {
     title: "Privacy Policy | Forgali",
