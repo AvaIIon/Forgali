@@ -7,6 +7,7 @@ import { CategoryProductCard } from "@/components/CategoryProductCard";
 import { useShopifyProductSearch } from "@/hooks/useShopifyProducts";
 import { Seo } from "@/components/Seo";
 import { useLocale } from "@/i18n/LocaleContext";
+import { saleCopy } from "@/lib/saleCode";
 import type { MessageKey } from "@/i18n/messages";
 import { trackPinterest } from "@/lib/pinterest";
 import { trackMeta } from "@/lib/meta";
@@ -90,7 +91,7 @@ const SearchPage = () => {
                     to={cat.href}
                     className="inline-flex items-center rounded-full border border-border bg-background px-4 py-2 text-sm font-medium hover:border-brand-accent hover:text-brand-accent transition-colors"
                   >
-                    {t(cat.label)}
+                    {t(cat.label === "nav.smartDeals" ? saleCopy().sale : cat.label)}
                   </Link>
                 ))}
               </div>

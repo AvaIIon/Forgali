@@ -5,10 +5,12 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CategoryProductCard } from "@/components/CategoryProductCard";
 import { CategoryHeader } from "@/components/CategoryHeader";
+import { TapeLabel } from "@/components/PackingTape";
 import { useShopifyProducts } from "@/hooks/useShopifyProducts";
 import { Seo } from "@/components/Seo";
 import { seoProps } from "@/lib/staticPageSeo";
 import { useLocale } from "@/i18n/LocaleContext";
+import { saleCopy } from "@/lib/saleCode";
 import type { MessageKey } from "@/i18n/messages";
 import type { ProductCategory } from "@/services/shopifyService";
 
@@ -46,6 +48,7 @@ const shuffled = <T,>(arr: T[]): T[] => {
 
 const SmartDealsPage = () => {
   const { t } = useLocale();
+  const copy = saleCopy();
   const { products: allProducts, loading, error } = useShopifyProducts();
   const [searchParams, setSearchParams] = useSearchParams();
 
@@ -93,7 +96,11 @@ const SmartDealsPage = () => {
       />
       <Header />
 
-      <CategoryHeader title={t("deals.title")} description={t("deals.lead")} />
+      <CategoryHeader
+        title={t(copy.boxing ? copy.sale : "deals.title")}
+        description={t("deals.lead")}
+        label={<TapeLabel text="common.saleTape" className="mb-3 md:mb-5" />}
+      />
 
       <section className="py-8 px-4">
         <div className="max-w-rail mx-auto">
