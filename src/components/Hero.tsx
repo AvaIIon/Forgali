@@ -1,5 +1,6 @@
 import { Link } from "@/i18n/router";
 import { useLocale } from "@/i18n/LocaleContext";
+import { TapeLabel } from "@/components/PackingTape";
 import { SALE_CODE, saleCopy } from "@/lib/saleCode";
 import {
   HERO_DESKTOP as heroDining,
@@ -29,9 +30,13 @@ export const Hero = () => {
       <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
       <div className="absolute bottom-16 left-8 right-8 md:left-16 max-w-xl">
-        <span className="inline-block bg-brand-accent text-white text-xs font-semibold tracking-wider px-3 py-1 rounded mb-2">
-          {t(copy.kicker)}
-        </span>
+        {copy.boxing ? (
+          <TapeLabel className="mb-3" />
+        ) : (
+          <span className="inline-block bg-brand-accent text-white text-xs font-semibold tracking-wider px-3 py-1 rounded mb-2">
+            {t(copy.kicker)}
+          </span>
+        )}
         {/* The page's one H1. The homepage had none at all (every section
             title is an H2), so Google had no main heading to read. */}
         <h1 className="text-white text-3xl md:text-4xl font-bold mb-3">
@@ -50,7 +55,7 @@ export const Hero = () => {
             to="/smart-deals"
             className="hidden md:inline-block bg-brand-accent text-white px-6 py-2.5 rounded-full text-sm font-semibold hover:bg-brand-accent-hover transition-colors"
           >
-            {t("nav.smartDeals")}
+            {t(copy.sale)}
           </Link>
           <Link
             to="/category/dining"

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Search, User, ShoppingCart, Menu, ChevronDown, LogOut } from "lucide-react";
+import { Search, User, ShoppingCart, Menu, ChevronDown, LogOut, Package } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Link, useNavigate } from "@/i18n/router";
 import { useLocale } from "@/i18n/LocaleContext";
@@ -154,6 +154,9 @@ export const Header = () => {
   const { t } = useLocale();
   const [searchQuery, setSearchQuery] = useState("");
   const codeActive = saleCodeActive();
+  const copy = saleCopy();
+  // The sale link takes the running sale's name (saleCopy).
+  const navLabel = (label: MessageKey) => t(label === "nav.smartDeals" ? copy.sale : label);
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -180,7 +183,8 @@ export const Header = () => {
         }`}
       >
         <div>
-          <Link to="/smart-deals" className="underline-offset-4 hover:underline">{t(saleCopy().bar)}</Link>
+          {copy.boxing && <Package className="mr-2 inline-block h-4 w-4 -translate-y-px" aria-hidden="true" />}
+          <Link to="/smart-deals" className="underline-offset-4 hover:underline">{t(copy.bar)}</Link>
           <span className="hidden sm:inline">
             {" · "}
             <span className="whitespace-nowrap">{t("common.freeShipping")}</span>
@@ -233,12 +237,12 @@ export const Header = () => {
                               to={item.href}
                               className="flex-1 py-3 text-sm font-medium hover:text-brand-accent transition-colors"
                             >
-                              {t(item.label)}
+                              {navLabel(item.label)}
                             </Link>
                           </SheetClose>
                           <CollapsibleTrigger
                             className="p-3 text-muted-foreground"
-                            aria-label={t("header.expand", { label: t(item.label) })}
+                            aria-label={t("header.expand", { label: navLabel(item.label) })}
                           >
                             <ChevronDown className="w-4 h-4 transition-transform [[data-state=open]_&]:rotate-180" />
                           </CollapsibleTrigger>
@@ -264,7 +268,7 @@ export const Header = () => {
                             item.highlight ? "text-brand-accent" : ""
                           }`}
                         >
-                          {t(item.label)}
+                          {navLabel(item.label)}
                         </Link>
                       </SheetClose>
                     )
@@ -391,7 +395,7 @@ export const Header = () => {
                           item.highlight ? 'text-brand-accent font-medium' : ''
                         }`}
                       >
-                        {t(item.label)}
+                        {navLabel(item.label)}
                       </NavigationMenuTrigger>
                       <NavigationMenuContent>
                         {/* border/shadow/rounding come from the shared viewport */}
@@ -400,7 +404,7 @@ export const Header = () => {
                             {/* Subcategories */}
                             <div className="space-y-4">
                               <h3 className="font-semibold text-sm text-muted-foreground uppercase tracking-wider">
-                                {t(item.label)}
+                                {navLabel(item.label)}
                               </h3>
                               <ul className="space-y-2">
                                 {item.subcategories.map((sub) => (
@@ -455,7 +459,7 @@ export const Header = () => {
                         ${item.highlight ? 'text-brand-accent font-medium' : ''}
                       `}
                     >
-                      {t(item.label)}
+                      {navLabel(item.label)}
                     </Link>
                   )}
                 </NavigationMenuItem>

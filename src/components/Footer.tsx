@@ -1,3 +1,4 @@
+import { saleCopy } from "@/lib/saleCode";
 import { Link } from "@/i18n/router";
 import { useLocale } from "@/i18n/LocaleContext";
 import { Facebook, Instagram, Twitter, Youtube } from "lucide-react";
@@ -34,7 +35,7 @@ export const Footer = () => {
               <li><Link to="/category/living?subcategory=sideboards" className="hover:text-background">{t("nav.sideboards")}</Link></li>
               <li><Link to="/category/living?subcategory=tv-stands" className="hover:text-background">{t("nav.tvStands")}</Link></li>
               <li><Link to="/category/bedroom" className="hover:text-background">{t("nav.bedroom")}</Link></li>
-              <li><Link to="/smart-deals" className="hover:text-background">{t("nav.smartDeals")}</Link></li>
+              <li><Link to="/smart-deals" className="hover:text-background">{t(saleCopy().sale)}</Link></li>
             </ul>
           </div>
           

@@ -5,7 +5,7 @@ import { SALE_CODE, SALE_CODE_END } from "@/lib/saleCode";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * Top-bar pill: "Extra 10% with code NEWYEAR10 ends in 5d 06h 46m 17s", ticking
+ * Top-bar pill: "Extra 10% with code BOXING10 ends in 5d 06h 46m 17s", ticking
  * every second. Renders nothing once the code has ended (src/lib/saleCode.ts).
  * Sizes here are mirrored by .fg-pill in middleware.ts.
  */
