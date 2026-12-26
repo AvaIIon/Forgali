@@ -93,7 +93,6 @@ const SmartDealsPage = () => {
       />
       <Header />
 
-      {/* Christmas 2026: shares the festive category banner. */}
       <CategoryHeader title={t("deals.title")} description={t("deals.lead")} />
 
       <section className="py-8 px-4">
