@@ -4,7 +4,9 @@ import { useLocale } from "@/i18n/LocaleContext";
 import { CategoryProductCard } from "@/components/CategoryProductCard";
 import { useShopifyProducts } from "@/hooks/useShopifyProducts";
 import type { ConvertedProduct } from "@/services/shopifyService";
+import { TapeStrip } from "@/components/PackingTape";
 import { displaySummary } from "@/lib/reviews";
+import { saleCopy } from "@/lib/saleCode";
 
 // Sale row right under the hero, desktop and tablet only. Contentsquare
 // (Nov 7 to Dec 6, 2026): 80% of desktop homepage visits left without a
@@ -63,6 +65,7 @@ const pickRow = (pool: ConvertedProduct[]) => {
 export const HomeDeals = () => {
   const { t } = useLocale();
   const { products } = useShopifyProducts();
+  const copy = saleCopy();
 
   const { deals, rated } = useMemo(() => {
     const onSale = products.filter(p => p.availableForSale && p.originalPrice && p.originalPrice > p.price);
@@ -75,11 +78,22 @@ export const HomeDeals = () => {
   return (
     <section className="hidden md:block px-7 py-7">
       <div className="mx-auto max-w-[1920px] xl:grid xl:grid-cols-[clamp(272px,20vw,380px)_minmax(0,1fr)] xl:gap-4">
-        <div className="mb-5 grid grid-cols-[auto_1fr_auto] items-center gap-x-5 xl:mb-0 xl:flex xl:flex-col xl:items-start xl:justify-center xl:rounded-2xl xl:bg-brand xl:p-6 2xl:p-8">
-          <p className="col-span-3 mb-1 text-xs font-semibold tracking-[0.2em] text-brand-accent xl:mb-3 xl:text-brand-accent-light">
+        {/* During the Boxing sale the tape takes the kicker's place on the xl
+            panel, and the extra top padding keeps the text clear of it. */}
+        <div
+          className={`mb-5 grid grid-cols-[auto_1fr_auto] items-center gap-x-5 xl:mb-0 xl:flex xl:flex-col xl:items-start xl:justify-center xl:relative xl:overflow-hidden xl:rounded-2xl xl:bg-brand xl:p-6 2xl:p-8 ${
+            copy.boxing ? "xl:pt-20 2xl:pt-20" : ""
+          }`}
+        >
+          <TapeStrip className="top-6 hidden xl:block" />
+          <p
+            className={`col-span-3 mb-1 text-xs font-semibold tracking-[0.2em] text-brand-accent xl:mb-3 xl:text-brand-accent-light ${
+              copy.boxing ? "xl:hidden" : ""
+            }`}
+          >
             {t("home.dealsKicker")}
           </p>
-          <h2 className="text-4xl font-bold xl:mb-4 xl:text-white 2xl:text-5xl">{t("deals.title")}</h2>
+          <h2 className="text-4xl font-bold xl:mb-4 xl:text-white 2xl:text-5xl">{t(copy.boxing ? copy.sale : "deals.title")}</h2>
           <p className="text-muted-foreground xl:mb-6 xl:text-white/80">
             {t(rated ? "home.dealsLeadRated" : "home.dealsLead")}
           </p>

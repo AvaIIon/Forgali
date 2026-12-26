@@ -111,6 +111,17 @@
   }
 }
 
+/* Kraft packing tape with torn ends (PackingTape.tsx and the hero label in
+   middleware.ts). */
+.packing-tape {
+  background: linear-gradient(to bottom, hsl(33 52% 74%), hsl(33 48% 66%));
+  color: hsl(var(--brand));
+  clip-path: polygon(
+    0 0, 100% 0, calc(100% - 4px) 17%, 100% 33%, calc(100% - 4px) 50%, 100% 67%, calc(100% - 4px) 83%, 100% 100%,
+    0 100%, 4px 83%, 0 67%, 4px 50%, 0 33%, 4px 17%
+  );
+}
+
 /* Star rating styles */
 .star-filled {
   color: hsl(var(--kidkraft-pink));
