@@ -4,7 +4,6 @@ import { Link } from "@/i18n/router";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useShopifyProducts, getProductByHandle } from "@/hooks/useShopifyProducts";
 import { cdnImage, getProxiedImage } from "@/lib/imageProxy";
-import { HolidayDivider, HolidayLights } from "@/components/HolidayLights";
 import type { MessageKey } from "@/i18n/messages";
 // The look photo is cropped by Shopify's CDN (crop=region) straight from the
 // Risa Banquette's own product image, so no copy lives in src/assets.
@@ -214,14 +213,10 @@ export const ShopTheLook = () => {
   });
 
   return (
-    // Christmas 2026: evergreen section with string lights. The photo and its
-    // pieces sit side by side from lg up so the band has no empty green, and
-    // three more rooms follow. The "Add the Whole Look to Cart" button was
-    // removed on Daniel's call (2026-12-02): shoppers add each piece from its
-    // own page. The regular section was white ("py-16"), an h2 alone, a
-    // full-bleed photo and two plain text links.
-    <section aria-label={t("look.aria")} className="relative overflow-hidden bg-brand pt-14 pb-10 text-white">
-      <HolidayLights />
+    // Dark brand band. The photo and its pieces sit side by side from lg up so
+    // the band has no empty colour, and three more rooms follow. No "add the
+    // whole look" button: shoppers add each piece from its own page.
+    <section aria-label={t("look.aria")} className="bg-brand py-14 text-white">
       <div className="mx-auto max-w-[1720px] px-4 md:px-7">
         <div className="grid grid-cols-1 items-center gap-7 lg:grid-cols-[minmax(0,2.1fr)_minmax(300px,1fr)]">
           <div className="relative w-full overflow-hidden rounded-2xl shadow-2xl ring-1 ring-brand-accent-light/50 aspect-[2/3] md:aspect-[20/9]">
@@ -252,7 +247,6 @@ export const ShopTheLook = () => {
               {t("look.aria")}
             </p>
             <h2 className="text-3xl font-bold leading-tight md:text-4xl">{t("look.title")}</h2>
-            <HolidayDivider onDark className="mt-3 !justify-start" />
             <p className="mt-4 mb-5 text-white/80">{t("look.lead")}</p>
             {resolved.map(({ spot, title, price, originalPrice, image }) => (
               <Link

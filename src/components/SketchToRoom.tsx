@@ -170,7 +170,7 @@ export const SketchToRoom = () => {
   }, []);
 
   return (
-    <section className="pb-14">
+    <section className="pb-14 md:pt-12">
       <div className="px-4 pb-8 text-center">
         <h2 className="mb-3 text-3xl font-bold md:text-4xl">
           <span className="sk-hand">{t("sketch.line1")}</span> <span className="inline-block">{t("sketch.line2")}</span>

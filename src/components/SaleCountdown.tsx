@@ -5,7 +5,7 @@ import { SALE_CODE, SALE_CODE_END } from "@/lib/saleCode";
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /**
- * Top-bar pill: "Extra 10% with code NOEL ends in 5d 06h 46m 17s", ticking
+ * Top-bar pill: "Extra 10% with code NEWYEAR10 ends in 5d 06h 46m 17s", ticking
  * every second. Renders nothing once the code has ended (src/lib/saleCode.ts).
  * Sizes here are mirrored by .fg-pill in middleware.ts.
  */
@@ -32,7 +32,7 @@ export const SaleCountdown = () => {
   return (
     <span
       role="timer"
-      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-brand-accent-light bg-brand px-3 py-1 text-xs sm:text-sm font-semibold text-white"
+      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-brand-accent-light bg-brand px-3 py-1 text-xs max-[359px]:text-[11px] sm:text-sm font-semibold text-white"
     >
       <span>
         {t("common.saleCodeBefore")} <strong className="font-extrabold text-brand-accent-light">{SALE_CODE}</strong>
@@ -40,8 +40,8 @@ export const SaleCountdown = () => {
       </span>
       <span className="tabular-nums font-bold text-brand-accent-light">
         {clock}
-        {/* Seconds are dropped on the narrowest phones so the pill fits. */}
-        <span className="max-[359px]:hidden">{` ${pad(seconds)}${s}`}</span>
+        {/* Seconds are dropped below 375px so the pill fits. */}
+        <span className="max-[374px]:hidden">{` ${pad(seconds)}${s}`}</span>
       </span>
     </span>
   );

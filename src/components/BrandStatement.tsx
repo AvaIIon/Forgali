@@ -12,7 +12,7 @@ const BRAND_IMG =
 export const BrandStatement = () => {
   const { t } = useLocale();
   return (
-    <section className="py-16 px-4 bg-brand-tint/60">
+    <section className="py-16 px-4 bg-brand-tint">
       <div className="max-w-rail mx-auto grid grid-cols-1 items-center gap-10 md:grid-cols-2 md:gap-14">
         <div className="text-center md:text-left">
           <h2 className="mb-4 text-3xl font-bold">{t("brand.title")}</h2>
