@@ -1,9 +1,8 @@
 import { Link } from "@/i18n/router";
 import { useLocale } from "@/i18n/LocaleContext";
-import { Gift, ArrowRight } from "lucide-react";
-import { HolidayDivider } from "@/components/HolidayLights";
+import { ArrowRight } from "lucide-react";
 import type { MessageKey } from "@/i18n/messages";
-import { cdnImage, cdnSrcSet, CARD_SIZES } from "@/lib/imageProxy";
+import { cdnImage, cdnSrcSet } from "@/lib/imageProxy";
 import { useShopifyProducts } from "@/hooks/useShopifyProducts";
 
 // Mirrors the top-nav category structure: Dining · Living · Bedroom ·
@@ -11,13 +10,33 @@ import { useShopifyProducts } from "@/hooks/useShopifyProducts";
 // have tabs on its category page). All imagery on Forgali's own Shopify CDN.
 // `match` lists the product categories each card covers, the same grouping
 // the category pages use (Bedroom aggregates the three bed categories).
-const categories: Array<{ name: MessageKey; href: string; match: string[]; sub: MessageKey[]; image: string }> = [
+//
+// Phones: framed square cards, two per row. From md up (owner's pick,
+// 2026-12-26) the photos fill the tiles edge to edge: Dining tall on the left,
+// Living wide on the right, Bedroom and Storage under it. `tile` places each
+// one, `focus` moves the crop where the tile is far from the photo's square
+// shape, and `sizes` matches the width the tile really gets.
+const HALF_TILE = "50vw";
+const QUARTER_TILE = "(max-width: 767px) 50vw, 25vw";
+
+const categories: Array<{
+  name: MessageKey;
+  href: string;
+  match: string[];
+  sub: MessageKey[];
+  image: string;
+  sizes: string;
+  tile?: string;
+  focus?: string;
+}> = [
   {
     name: "nav.dining",
     href: "/category/dining",
     match: ["dining"],
     sub: ["nav.diningTables", "nav.diningChairs", "nav.diningBenches"],
     image: "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/3400388400-155__1.jpg?v=1783608444",
+    sizes: HALF_TILE,
+    tile: "md:row-span-2",
   },
   {
     name: "nav.living",
@@ -25,6 +44,9 @@ const categories: Array<{ name: MessageKey; href: string; match: string[]; sub: 
     match: ["living"],
     sub: ["nav.coffeeTables", "nav.consoleTables", "nav.sideboards"],
     image: "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/2600567600-016__1.jpg?v=1783608423",
+    sizes: HALF_TILE,
+    tile: "md:col-span-2",
+    focus: "md:object-[50%_78%]",
   },
   {
     name: "nav.bedroom",
@@ -32,6 +54,7 @@ const categories: Array<{ name: MessageKey; href: string; match: string[]; sub: 
     match: ["bunk-beds", "loft-beds", "single-beds"],
     sub: ["nav.bunkBeds", "nav.loftBeds", "nav.singleBeds"],
     image: "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/88ebbdad-195271-181__2.jpg?v=1773962026",
+    sizes: QUARTER_TILE,
   },
   {
     name: "nav.storage",
@@ -39,6 +62,7 @@ const categories: Array<{ name: MessageKey; href: string; match: string[]; sub: 
     match: ["accessories"],
     sub: ["nav.dressersStorage", "nav.nightstands", "nav.desks"],
     image: "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/99a332ac-solid-wood-max-and-lily-6-drawer-dresser-in-white-finish.jpg?v=1773961846",
+    sizes: QUARTER_TILE,
   },
 ];
 
@@ -55,51 +79,50 @@ export const FeaturedCategories = () => {
     return prices.length ? Math.min(...prices) : undefined;
   };
   return (
-    <section className="py-16 px-4">
-      <div className="max-w-rail mx-auto">
-        {/* Christmas 2026: kicker, lead and framed cards with a gift tag and
-            three sub-category names each. The regular section was just the
-            h2 (mb-12) over four bare image tiles. */}
-        <p className="text-center text-xs font-semibold tracking-[0.2em] text-brand-accent mb-3">
-          {t("home.categoryKicker")}
-        </p>
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-3">{t("home.shopByCategory")}</h2>
-        <HolidayDivider className="mb-4" />
-        <p className="text-center text-muted-foreground max-w-xl mx-auto mb-10">
-          {t("home.categoryLead")}
-        </p>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+    <section className="py-16 px-4 md:bg-brand-tint md:px-7 md:py-9">
+      <div className="max-w-[1920px] mx-auto">
+        <div className="md:mb-5 md:flex md:flex-wrap md:items-baseline md:gap-x-5">
+          <p className="text-center text-xs font-semibold tracking-[0.2em] text-brand-accent mb-3 md:mb-1 md:w-full md:text-left">
+            {t("home.categoryKicker")}
+          </p>
+          <h2 className="text-3xl md:text-4xl font-bold text-center mb-3 md:mb-0 md:text-left">{t("home.shopByCategory")}</h2>
+          <p className="text-center text-muted-foreground max-w-xl mx-auto mb-10 md:mx-0 md:mb-0 md:max-w-none md:text-left">
+            {t("home.categoryLead")}
+          </p>
+        </div>
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-[2fr_1fr_1fr] md:grid-rows-[repeat(2,clamp(210px,18vw,370px))]">
           {categories.map((category) => {
             const from = fromPrice(category.match);
             return (
             <Link
               key={category.name}
               to={category.href}
-              className="group rounded-2xl bg-white p-2 shadow-md ring-1 ring-brand/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:ring-brand-accent/40"
+              className={`group grid grid-cols-1 content-start rounded-2xl bg-white p-2 shadow-md ring-1 ring-brand/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:ring-brand-accent/40 md:grid-rows-[1fr_auto] md:overflow-hidden md:p-0 ${category.tile ?? ""}`}
             >
-              <div className="relative aspect-square rounded-xl overflow-hidden bg-brand-tint">
+              {/* The photo shares its grid cell with the name below it. From md
+                  up it also spans the sub-category row, so the photo fills the
+                  whole tile and all the text sits on it. */}
+              <div className="relative col-start-1 row-start-1 aspect-square rounded-xl overflow-hidden bg-brand-tint md:row-end-3 md:aspect-auto md:rounded-none">
                 <img
                   src={cdnImage(category.image, 600)}
-                  srcSet={cdnSrcSet(category.image, [300, 450, 600, 900])}
-                  sizes={CARD_SIZES}
+                  srcSet={cdnSrcSet(category.image, [300, 450, 600, 900, 1200, 1600, 2000])}
+                  sizes={category.sizes}
                   alt={t(category.name)}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className={`absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${category.focus ?? ""}`}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-brand/80 via-transparent to-transparent" />
-                <span className="absolute top-3 left-3 flex h-8 w-8 items-center justify-center rounded-full bg-brand-accent text-white shadow-md">
-                  <Gift className="w-4 h-4" aria-hidden="true" />
-                </span>
-                <div className="absolute bottom-3 left-4 right-4">
-                  <h3 className="text-white font-bold text-lg md:text-xl leading-tight">{t(category.name)}</h3>
-                  {from !== undefined && (
-                    <p className="mt-0.5 text-sm font-semibold text-brand-accent-light">
-                      {t("from")}{money(from)}
-                    </p>
-                  )}
-                </div>
+                <div className="absolute inset-0 bg-gradient-to-t from-brand/80 via-transparent to-transparent md:from-brand/90 md:via-brand/45 md:via-40% md:to-80%" />
               </div>
-              <div className="flex items-center justify-between gap-2 px-2 pt-3 pb-2">
-                <p className="text-xs md:text-sm text-muted-foreground leading-snug">
+              <div className="relative col-start-1 row-start-1 self-end px-4 pb-3 md:px-5 md:pb-4 lg:pb-0">
+                <h3 className="text-white font-bold text-lg leading-tight md:text-xl md:leading-tight xl:text-2xl xl:leading-tight 2xl:text-3xl 2xl:leading-tight">{t(category.name)}</h3>
+                {from !== undefined && (
+                  <p className="mt-0.5 text-sm font-semibold text-brand-accent-light">
+                    {t("from")}{money(from)}
+                  </p>
+                )}
+              </div>
+              {/* Left out on tablets: the two small tiles are too narrow for it. */}
+              <div className="relative col-start-1 row-start-2 flex items-center justify-between gap-2 px-2 pt-3 pb-2 md:hidden lg:flex lg:px-5 lg:pt-1 lg:pb-4">
+                <p className="text-xs md:text-sm text-muted-foreground leading-snug lg:text-white/90">
                   {category.sub.map((key, i) => (
                     <span key={key}>
                       {i > 0 ? " · " : ""}

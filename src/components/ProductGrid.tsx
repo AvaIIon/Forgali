@@ -1,7 +1,6 @@
 import { Link } from "@/i18n/router";
 import { useLocale } from "@/i18n/LocaleContext";
-import { Gift, Loader2 } from "lucide-react";
-import { HolidayDivider } from "@/components/HolidayLights";
+import { Loader2 } from "lucide-react";
 import { ProductCard } from "./ProductCard";
 import { useFeaturedProducts } from "@/hooks/useShopifyProducts";
 
@@ -40,17 +39,12 @@ export const ProductGrid = () => {
   }
 
   return (
-    // Christmas 2026: tinted band, centred kicker and heading, framed cards
-    // with a gift tag, and an outlined "Shop All" button. The regular section
-    // was white with the h2 and a text "Shop All" link on one row above bare
-    // cards.
-    <section className="py-16 px-4 bg-brand-tint/60">
+    <section className="py-16 px-4">
       <div className="max-w-rail mx-auto">
         <p className="text-center text-xs font-semibold tracking-[0.2em] text-brand-accent mb-3">
           {t("home.featuredKicker")}
         </p>
         <h2 className="text-3xl md:text-4xl font-bold text-center mb-3">{t("home.featured")}</h2>
-        <HolidayDivider className="mb-4" />
         <p className="text-center text-muted-foreground max-w-xl mx-auto mb-10">
           {t("home.featuredLead")}
         </p>
@@ -59,11 +53,8 @@ export const ProductGrid = () => {
             <Link
               key={product.id}
               to={`/product/${product.handle}`}
-              className="relative block rounded-2xl bg-white p-2 pb-3 shadow-md ring-1 ring-brand/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:ring-brand-accent/40"
+              className="block rounded-2xl bg-white p-2 pb-3 shadow-md ring-1 ring-brand/10 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:ring-brand-accent/40"
             >
-              <span className="absolute left-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full bg-brand-accent text-white shadow-md">
-                <Gift className="w-4 h-4" aria-hidden="true" />
-              </span>
               <ProductCard
                 name={product.name}
                 price={product.price}

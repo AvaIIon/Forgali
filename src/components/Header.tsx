@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Search, User, ShoppingCart, Menu, ChevronDown, LogOut, Snowflake } from "lucide-react";
+import { Search, User, ShoppingCart, Menu, ChevronDown, LogOut } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Link, useNavigate } from "@/i18n/router";
 import { useLocale } from "@/i18n/LocaleContext";
@@ -38,7 +38,7 @@ import {
 } from "@/components/ui/collapsible";
 import { cdnImage, cdnSrcSet } from "@/lib/imageProxy";
 import { SaleCountdown } from "@/components/SaleCountdown";
-import { saleCodeActive } from "@/lib/saleCode";
+import { saleCodeActive, saleCopy } from "@/lib/saleCode";
 
 // Category imagery is served from Forgali's own Shopify CDN — the previous
 // bedsmart.ca hotlinks (via a free no-SLA proxy) coupled the storefront to the
@@ -168,22 +168,19 @@ export const Header = () => {
     <header className="w-full">
       {/* Top banner — the universal risk-reversal (applies to the bed traffic
           that actually lands here). */}
-      {/* Christmas 2026: cranberry bar with a gold rule, sale line links to
-          /smart-deals (40% off: Beryl bar stool singles + MCM side table 23",
-          since Nov 30). Revert = back to bg-primary text-xs sm:text-sm
-          font-medium, drop the sale link and the snowflakes (keep
-          middleware.ts fg-bar in step). */}
+      {/* Brass bar; the sale line links to /smart-deals (40% off: Beryl bar
+          stool singles + MCM side table 23", since Nov 30). Keep the
+          middleware.ts fg-bar in step. */}
       {/* Sale-code countdown pill (SaleCountdown.tsx): under the sale line
           below xl, beside it from xl up. It removes itself when the code ends
           (src/lib/saleCode.ts) and the bar is the single line it was. */}
       <div
-        className={`bg-brand-accent text-white text-center text-sm sm:text-base font-semibold px-4 border-b-2 border-brand-accent-light ${
+        className={`bg-brand-accent text-white text-center text-sm sm:text-base font-semibold px-4 ${
           codeActive ? "py-2 flex flex-col xl:flex-row items-center justify-center gap-y-1.5 gap-x-4" : "py-2.5"
         }`}
       >
         <div>
-          <Snowflake className="inline-block w-4 h-4 mr-2 -mt-0.5 text-brand-accent-light" aria-hidden="true" />
-          <Link to="/smart-deals" className="underline-offset-4 hover:underline">{t("common.holidaySale")}</Link>
+          <Link to="/smart-deals" className="underline-offset-4 hover:underline">{t(saleCopy().bar)}</Link>
           <span className="hidden sm:inline">
             {" · "}
             <span className="whitespace-nowrap">{t("common.freeShipping")}</span>
@@ -192,7 +189,6 @@ export const Header = () => {
             {" · "}
             <span className="whitespace-nowrap">{t("common.returns30")}</span>
           </span>
-          <Snowflake className="inline-block w-4 h-4 ml-2 -mt-0.5 text-brand-accent-light" aria-hidden="true" />
         </div>
         {codeActive && <SaleCountdown />}
       </div>

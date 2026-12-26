@@ -1,4 +1,4 @@
-import { Gift, Star, X } from "lucide-react";
+import { Star, X } from "lucide-react";
 import { useLocale } from "@/i18n/LocaleContext";
 import { Link } from "@/i18n/router";
 import { useState } from "react";
@@ -80,8 +80,7 @@ export const CategoryProductCard = ({ product }: CategoryProductCardProps) => {
             </span>
           )}
           {product.badge === "sale" && (
-            <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-brand-accent text-white text-xs font-semibold px-3 py-1.5 rounded-full z-10">
-              <Gift className="w-3.5 h-3.5" aria-hidden="true" />
+            <span className="absolute top-3 left-3 bg-primary text-primary-foreground text-xs font-semibold px-3 py-1.5 rounded-full z-10">
               {t("product.sale")}
             </span>
           )}

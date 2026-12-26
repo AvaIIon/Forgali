@@ -1,7 +1,6 @@
 import { useMemo } from "react";
 import { Link } from "@/i18n/router";
 import { useLocale } from "@/i18n/LocaleContext";
-import { HolidayDivider } from "@/components/HolidayLights";
 import { CategoryProductCard } from "@/components/CategoryProductCard";
 import { useShopifyProducts } from "@/hooks/useShopifyProducts";
 import type { ConvertedProduct } from "@/services/shopifyService";
@@ -28,6 +27,11 @@ import { displaySummary } from "@/lib/reviews";
 // example) the row falls back to every piece on sale, with a lead line that
 // says nothing about ratings. Renders nothing while the catalog loads or when
 // fewer than four pieces are on sale.
+//
+// Layout (owner's pick, 2026-12-26: the centred heading, narrow rail and
+// button underneath left too much empty space): from xl up, a dark panel with
+// the heading and button sits beside the four cards. Below xl the panel would
+// squeeze the cards, so the same block becomes one heading row above them.
 const ROOMS: string[][] = [["dining"], ["living"], ["bunk-beds", "loft-beds", "single-beds"]];
 const SHOWN = 4;
 const MIN_AVERAGE = 4.7;
@@ -69,17 +73,24 @@ export const HomeDeals = () => {
   if (deals.length < SHOWN) return null;
 
   return (
-    <section className="hidden md:block border-b border-border px-4 pt-10 pb-12">
-      <div className="max-w-rail mx-auto">
-        <p className="text-center text-xs font-semibold tracking-[0.2em] text-brand-accent mb-3">
-          {t("home.dealsKicker")}
-        </p>
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-3">{t("deals.title")}</h2>
-        <HolidayDivider className="mb-4" />
-        <p className="text-center text-muted-foreground max-w-xl mx-auto mb-8">
-          {t(rated ? "home.dealsLeadRated" : "home.dealsLead")}
-        </p>
-        <div className="grid grid-cols-4 gap-6">
+    <section className="hidden md:block px-7 py-7">
+      <div className="mx-auto max-w-[1920px] xl:grid xl:grid-cols-[clamp(272px,20vw,380px)_minmax(0,1fr)] xl:gap-4">
+        <div className="mb-5 grid grid-cols-[auto_1fr_auto] items-center gap-x-5 xl:mb-0 xl:flex xl:flex-col xl:items-start xl:justify-center xl:rounded-2xl xl:bg-brand xl:p-6 2xl:p-8">
+          <p className="col-span-3 mb-1 text-xs font-semibold tracking-[0.2em] text-brand-accent xl:mb-3 xl:text-brand-accent-light">
+            {t("home.dealsKicker")}
+          </p>
+          <h2 className="text-4xl font-bold xl:mb-4 xl:text-white 2xl:text-5xl">{t("deals.title")}</h2>
+          <p className="text-muted-foreground xl:mb-6 xl:text-white/80">
+            {t(rated ? "home.dealsLeadRated" : "home.dealsLead")}
+          </p>
+          <Link
+            to="/smart-deals"
+            className="inline-block whitespace-nowrap rounded-full bg-brand-accent px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-accent-hover"
+          >
+            {t("home.dealsSeeAll")}
+          </Link>
+        </div>
+        <div className="grid grid-cols-4 gap-4">
           {deals.map(product => (
             <div
               key={product.id}
@@ -88,14 +99,6 @@ export const HomeDeals = () => {
               <CategoryProductCard product={product} />
             </div>
           ))}
-        </div>
-        <div className="mt-8 text-center">
-          <Link
-            to="/smart-deals"
-            className="inline-block rounded-full bg-brand-accent px-8 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-brand-accent-hover"
-          >
-            {t("home.dealsSeeAll")}
-          </Link>
         </div>
       </div>
     </section>
