@@ -29,9 +29,9 @@ const en = {
   "common.continueShopping": "Continue Shopping",
   "common.freeShipping": "Free Shipping",
   "common.saleBar": "Smart Deals: Up to 40% Off",
-  // Boxing Day / Boxing Week wording, picked by saleCopy (src/lib/saleCode.ts).
+  // Boxing Day / New Year wording, picked by saleCopy (src/lib/saleCode.ts).
   "common.saleBarDay": "Boxing Day Sale: Up to 40% Off",
-  "common.saleBarWeek": "Boxing Week Sale: Up to 40% Off",
+  "common.saleBarNewYear": "New Year Sale: Up to 40% Off",
   "common.returns30": "30-Day Returns",
   "common.saleCodeBefore": "Extra 10% with code",
   "common.saleCodeAfter": " ends in",
@@ -77,11 +77,11 @@ const en = {
   "nav.storage.shop": "Shop Storage & Accessories →",
   "nav.storage.alt": "Shop Storage & Accessories",
   "nav.smartDeals": "Smart Deals",
-  // Shown instead of nav.smartDeals and deals.title during the Boxing sale
+  // Shown instead of nav.smartDeals and deals.title during a seasonal sale
   // (saleCopy in src/lib/saleCode.ts).
   "nav.saleDay": "Boxing Day Sale",
-  "nav.saleWeek": "Boxing Week Sale",
-  // Printed on the packing tape where the title already names the sale.
+  "nav.saleNewYear": "New Year Sale",
+  // Sale label text where the title already names the sale (SaleTheme.tsx).
   "common.saleTape": "UP TO 40% OFF",
   "nav.diningTables": "Dining Tables",
   "nav.diningChairs": "Dining Chairs",
@@ -175,12 +175,12 @@ const en = {
   "hero.kicker": "SOLID WOOD FOR EVERY ROOM",
   "hero.title": "Solid Wood Furniture Families Trust, from Bedroom to Dining Room",
   "hero.lead": "Solid wood dining, living and bedroom pieces, with free shipping.",
-  // Shown instead of the three above while the sale code runs (saleCopy in
+  // Shown instead of the three above during a seasonal sale (saleCopy in
   // src/lib/saleCode.ts).
   "hero.kickerDay": "BOXING DAY SALE",
-  "hero.kickerWeek": "BOXING WEEK SALE",
+  "hero.kickerNewYear": "NEW YEAR SALE",
   "hero.titleDay": "Up to 40% Off Solid Wood Furniture for Boxing Day",
-  "hero.titleWeek": "Up to 40% Off Solid Wood Furniture for Boxing Week",
+  "hero.titleNewYear": "Start 2027 with Solid Wood Furniture, Up to 40% Off",
   "hero.leadCode": "Plus an extra 10% off every piece with code {code} at checkout, through December 31, with free shipping.",
   "hero.ctaDining": "Shop Dining & Living",
   "hero.ctaBeds": "Shop Bedroom",
@@ -818,7 +818,7 @@ const fr: Record<keyof typeof en, string> = {
   "common.freeShipping": "Livraison gratuite",
   "common.saleBar": "Aubaines\u00a0: jusqu'à 40\u00a0% de rabais",
   "common.saleBarDay": "Après-Noël\u00a0: jusqu'à 40\u00a0% de rabais",
-  "common.saleBarWeek": "Après-Noël\u00a0: jusqu'à 40\u00a0% de rabais",
+  "common.saleBarNewYear": "Nouvel An\u00a0: jusqu'à 40\u00a0% de rabais",
   "common.returns30": "Retours sous 30 jours",
   "common.saleCodeBefore": "Code",
   "common.saleCodeAfter": "\u00a0: 10\u00a0% de plus, encore",
@@ -865,7 +865,7 @@ const fr: Record<keyof typeof en, string> = {
   "nav.storage.alt": "Magasiner le rangement et les accessoires",
   "nav.smartDeals": "Aubaines",
   "nav.saleDay": "Soldes d'après-Noël",
-  "nav.saleWeek": "Soldes d'après-Noël",
+  "nav.saleNewYear": "Soldes du Nouvel An",
   "common.saleTape": "JUSQU'À 40\u00a0% DE RABAIS",
   "nav.diningTables": "Tables de salle à manger",
   "nav.diningChairs": "Chaises de salle à manger",
@@ -960,9 +960,9 @@ const fr: Record<keyof typeof en, string> = {
   "hero.title": "Des meubles en bois massif auxquels les familles font confiance, de la chambre à la salle à manger",
   "hero.lead": "Des meubles de salle à manger, de salon et de chambre en bois massif, avec livraison gratuite.",
   "hero.kickerDay": "SOLDES D'APRÈS-NOËL",
-  "hero.kickerWeek": "SOLDES D'APRÈS-NOËL",
+  "hero.kickerNewYear": "SOLDES DU NOUVEL AN",
   "hero.titleDay": "Jusqu'à 40\u00a0% de rabais sur les meubles en bois massif",
-  "hero.titleWeek": "Jusqu'à 40\u00a0% de rabais sur les meubles en bois massif",
+  "hero.titleNewYear": "Commencez 2027 en bois massif\u00a0: jusqu'à 40\u00a0% de rabais",
   "hero.leadCode": "Plus 10\u00a0% additionnel sur chaque pièce avec le code {code} à la caisse, jusqu'au 31 décembre, avec livraison gratuite.",
   "hero.ctaDining": "Magasiner la salle à manger et le salon",
   "hero.ctaBeds": "Magasiner la chambre",
