@@ -6,7 +6,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Seo } from "@/components/Seo";
 import { Check, Truck, Shield, Lock, RotateCcw, Minus, Plus, Loader2, X, ChevronLeft, ChevronRight } from "lucide-react";
-import { SALE_CODE, SALE_CODE_PERCENT, saleCodeActive } from "@/lib/saleCode";
+import { SALE_CODE_PERCENT, saleCode, saleCodeActive } from "@/lib/saleCode";
 import { Button } from "@/components/ui/button";
 import { ProductInfoTabs } from "@/components/ProductInfoTabs";
 import { useCart } from "@/context/CartContext";
@@ -687,7 +687,7 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
               <p className="-mt-3 text-base font-semibold text-brand-positive">
                 {t("pdp.codePrice", {
                   price: money(codePrice),
-                  code: SALE_CODE,
+                  code: saleCode(),
                 })}
               </p>
             )}

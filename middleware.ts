@@ -35,7 +35,7 @@ import { cdnImage, cdnSrcSet } from "./src/lib/imageProxy";
 import { faqPageJsonLd, getBedSeo } from "./src/lib/categorySeo";
 import { categorySubcategories } from "./src/lib/subcategories";
 import { SITE_FAQS } from "./src/lib/siteFaqs";
-import { SALE_CODE, SALE_CODE_END, saleCodeActive, saleCopy } from "./src/lib/saleCode";
+import { SALE_CODE_END, saleCode, saleCodeActive, saleCopy } from "./src/lib/saleCode";
 import { OFFER_TERMS_JSONLD } from "./src/lib/merchantPolicy";
 import { findSizeSiblings, sizeLabel } from "./src/lib/sizeSiblings";
 import {
@@ -1302,21 +1302,31 @@ function homeBody(): string {
   // code has ended.
   const codeLeft = Math.floor((SALE_CODE_END - Date.now()) / 1000);
   const two = (n: number) => String(n).padStart(2, "0");
-  // Box icon (lucide "package") and the hero's packing-tape label, the same as
-  // PackingTape.tsx and .packing-tape in src/index.css.
-  const boxIcon = (size: number, style = "") =>
-    `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="${style}"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/></svg>`;
-  const kicker = copy.boxing
-    ? `<p style="display:inline-flex;align-items:center;gap:6px;transform:rotate(-2deg);margin:0 0 12px;padding:4px 16px;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.05em;color:hsl(314 13% 14%);background:linear-gradient(to bottom,hsl(33 52% 74%),hsl(33 48% 66%));clip-path:polygon(0 0,100% 0,calc(100% - 4px) 17%,100% 33%,calc(100% - 4px) 50%,100% 67%,calc(100% - 4px) 83%,100% 100%,0 100%,4px 83%,0 67%,4px 50%,0 33%,4px 17%);">${boxIcon(16)}${esc(EN[copy.kicker])}</p>`
+  // The seasonal look, the same as SaleTheme.tsx: its icon (lucide "package" or
+  // the cut log), the hero label (.packing-tape in src/index.css or the plum
+  // pill) and the bar and code-pill colours. The bar's growth rings are left
+  // to React, which animates them in.
+  const newYear = copy.theme === "newYear";
+  const ICONS = {
+    boxing: `<path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><path d="m3.3 7 7.703 4.734a2 2 0 0 0 1.994 0L20.7 7"/><path d="m7.5 4.27 9 5.15"/>`,
+    newYear: `<circle cx="12" cy="12" r="10"/><circle cx="11.2" cy="12.8" r="5.8"/><circle cx="10.6" cy="13.4" r="1.6"/>`,
+  };
+  const saleIcon = (size: number, style = "") =>
+    copy.theme &&
+    `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="${style}">${ICONS[copy.theme]}</svg>`;
+  const kicker = newYear
+    ? `<p style="display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;padding:4px 12px;border:1px solid hsl(33 60% 70%);border-radius:9999px;background:hsl(314 13% 14%);color:hsl(33 60% 70%);font-size:12px;line-height:16px;font-weight:700;letter-spacing:.05em;">${saleIcon(16)}${esc(EN[copy.kicker])}</p>`
+    : copy.theme === "boxing"
+    ? `<p style="display:inline-flex;align-items:center;gap:6px;transform:rotate(-2deg);margin:0 0 12px;padding:4px 16px;font-size:12px;line-height:16px;font-weight:700;letter-spacing:.05em;color:hsl(314 13% 14%);background:linear-gradient(to bottom,hsl(33 52% 74%),hsl(33 48% 66%));clip-path:polygon(0 0,100% 0,calc(100% - 4px) 17%,100% 33%,calc(100% - 4px) 50%,100% 67%,calc(100% - 4px) 83%,100% 100%,0 100%,4px 83%,0 67%,4px 50%,0 33%,4px 17%);">${saleIcon(16)}${esc(EN[copy.kicker])}</p>`
     : `<p style="display:inline-block;margin:0 0 8px;padding:4px 12px;border-radius:4px;background:hsl(33 72% 36%);font-size:12px;font-weight:600;letter-spacing:.05em;">${esc(EN[copy.kicker])}</p>`;
   const codePill = saleCodeActive()
-    ? `<span class="fg-pill"><span>${esc(EN["common.saleCodeBefore"])} <b>${esc(SALE_CODE)}</b>${esc(EN["common.saleCodeAfter"])}</span><b>${Math.floor(codeLeft / 86400)}d ${two(Math.floor((codeLeft % 86400) / 3600))}h ${two(Math.floor((codeLeft % 3600) / 60))}m<span class="fg-sec"> ${two(codeLeft % 60)}s</span></b></span>`
+    ? `<span class="fg-pill${newYear ? " fg-pill-ny" : ""}"><span>${esc(EN["common.saleCodeBefore"])} <b>${esc(saleCode())}</b>${esc(EN["common.saleCodeAfter"])}</span><b>${Math.floor(codeLeft / 86400)}d ${two(Math.floor((codeLeft % 86400) / 3600))}h ${two(Math.floor((codeLeft % 3600) / 60))}m<span class="fg-sec"> ${two(codeLeft % 60)}s</span></b></span>`
     : "";
 
   return [
     // 600px tall on phones, 700px from md up — Hero.tsx's h-[600px] md:h-[700px].
-    `<style>.fg-hero{height:600px}.fg-hero-text{left:32px}.fg-bar{height:40px;font-size:14px}.fg-bar-ret{display:none}.fg-logo{height:73px}.fg-nav{display:none}.fg-h1{font-size:1.875rem}.fg-lead{font-size:1rem}@media (min-width:768px){.fg-h1{font-size:2.25rem}.fg-lead{font-size:1.125rem}.fg-hero{height:700px}.fg-hero-text{left:64px}.fg-bar{height:44px;font-size:16px}.fg-bar-ret{display:inline}.fg-logo{height:84px}.fg-nav{display:flex}}.fg-bar.fg-code{height:68px;flex-direction:column;gap:6px 16px}.fg-pill{display:inline-flex;gap:6px;border-radius:9999px;border:1px solid hsl(33 60% 70%);background:hsl(314 13% 14%);padding:4px 12px;font-size:12px;line-height:16px}.fg-pill b{color:hsl(33 60% 70%)}@media (max-width:374px){.fg-sec{display:none}}@media (max-width:359px){.fg-pill{font-size:11px}}@media (min-width:640px){.fg-bar.fg-code{height:76px;font-size:16px}.fg-pill{font-size:14px;line-height:20px}}@media (min-width:1280px){.fg-bar.fg-code{height:46px;flex-direction:row}}</style>`,
-    `<div class="fg-bar${codePill ? " fg-code" : ""}" style="display:flex;align-items:center;justify-content:center;background:hsl(33 72% 36%);box-sizing:border-box;color:#fff;font-family:Manrope,system-ui,sans-serif;font-weight:600;white-space:nowrap;"><span>${copy.boxing ? boxIcon(16, "display:inline-block;vertical-align:-3px;margin-right:8px;") : ""}${esc(EN[copy.bar])}<span class="fg-bar-ret"> · ${esc(EN["common.freeShipping"])} · ${esc(EN["common.returns30"])}</span></span>${codePill}</div>`,
+    `<style>.fg-hero{height:600px}.fg-hero-text{left:32px}.fg-bar{height:40px;font-size:14px}.fg-bar-ret{display:none}.fg-logo{height:73px}.fg-nav{display:none}.fg-h1{font-size:1.875rem}.fg-lead{font-size:1rem}@media (min-width:768px){.fg-h1{font-size:2.25rem}.fg-lead{font-size:1.125rem}.fg-hero{height:700px}.fg-hero-text{left:64px}.fg-bar{height:44px;font-size:16px}.fg-bar-ret{display:inline}.fg-logo{height:84px}.fg-nav{display:flex}}.fg-bar.fg-code{height:68px;flex-direction:column;gap:6px 16px}.fg-pill{display:inline-flex;gap:6px;border-radius:9999px;border:1px solid hsl(33 60% 70%);background:hsl(314 13% 14%);padding:4px 12px;font-size:12px;line-height:16px}.fg-pill b{color:hsl(33 60% 70%)}.fg-pill.fg-pill-ny{background:hsl(33 60% 70%);color:hsl(314 13% 14%)}.fg-pill-ny b{color:inherit}@media (max-width:374px){.fg-sec{display:none}}@media (max-width:359px){.fg-pill{font-size:11px}}@media (min-width:640px){.fg-bar.fg-code{height:76px;font-size:16px}.fg-pill{font-size:14px;line-height:20px}}@media (min-width:1280px){.fg-bar.fg-code{height:46px;flex-direction:row}}</style>`,
+    `<div class="fg-bar${codePill ? " fg-code" : ""}" style="display:flex;align-items:center;justify-content:center;background:${newYear ? "hsl(314 13% 14%)" : "hsl(33 72% 36%)"};box-sizing:border-box;color:#fff;font-family:Manrope,system-ui,sans-serif;font-weight:600;white-space:nowrap;"><span>${saleIcon(16, "display:inline-block;vertical-align:-3px;margin-right:8px;") || ""}${esc(EN[copy.bar])}<span class="fg-bar-ret"> · ${esc(EN["common.freeShipping"])} · ${esc(EN["common.returns30"])}</span></span>${codePill}</div>`,
     `<div class="fg-logo" style="display:flex;align-items:center;justify-content:center;background:#fff;"><a href="/"><img src="/forgali-logo-dark.png" alt="Forgali" width="140" height="28" style="display:block;height:28px;width:auto;"/></a></div>`,
     `<div class="fg-nav" style="height:41px;align-items:center;justify-content:center;background:#fff;font:14px Manrope,system-ui,sans-serif;">${nav}</div>`,
     `<div class="fg-hero" style="position:relative;width:100%;overflow:hidden;background:#3b3b3b;">`,
@@ -1327,7 +1337,7 @@ function homeBody(): string {
     `<div class="fg-hero-text" style="position:absolute;bottom:64px;right:32px;max-width:576px;color:#fff;font-family:Manrope,system-ui,sans-serif;">`,
     kicker,
     `<h1 class="fg-h1" style="line-height:1.2;font-weight:700;margin:0 0 12px;">${esc(EN[copy.title])}</h1>`,
-    `<p class="fg-lead" style="line-height:1.5;margin:0 0 24px;text-shadow:0 1px 8px rgba(0,0,0,.5);">${esc(EN[copy.lead].replace("{code}", SALE_CODE))}</p>`,
+    `<p class="fg-lead" style="line-height:1.5;margin:0 0 24px;text-shadow:0 1px 8px rgba(0,0,0,.5);">${esc(EN[copy.lead].replace("{code}", saleCode()))}</p>`,
     `<a href="/category/dining" style="${PILL}background:hsl(33 72% 36%);color:#fff;">${esc(EN["hero.ctaDining"])}</a>`,
     `<a href="/category/bedroom" style="${PILL}background:#fff;color:hsl(314 13% 14%);">${esc(EN["hero.ctaBeds"])}</a>`,
     `</div>`,

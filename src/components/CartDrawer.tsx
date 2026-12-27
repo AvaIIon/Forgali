@@ -1,5 +1,5 @@
 import { AlertTriangle, Check, ChevronRight, Gift, Minus, Plus, Trash2 } from "lucide-react";
-import { SALE_CODE, SALE_CODE_PERCENT, saleCodeActive } from "@/lib/saleCode";
+import { SALE_CODE_PERCENT, saleCode, saleCodeActive } from "@/lib/saleCode";
 import { useLocale } from "@/i18n/LocaleContext";
 import { useEffect, useState } from "react";
 import { useNavigate } from "@/i18n/router";
@@ -253,7 +253,7 @@ export const CartDrawer = () => {
                     discount code too. */}
                 {saleCodeActive() && !spendApplied && (
                   <p className="text-sm font-semibold text-brand-positive">
-                    {t("cart.codeNote", { percent: SALE_CODE_PERCENT, code: SALE_CODE })}
+                    {t("cart.codeNote", { percent: SALE_CODE_PERCENT, code: saleCode() })}
                   </p>
                 )}
                 <p className="text-sm text-muted-foreground">

@@ -5,7 +5,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { CategoryProductCard } from "@/components/CategoryProductCard";
 import { CategoryHeader } from "@/components/CategoryHeader";
-import { TapeLabel } from "@/components/PackingTape";
+import { SaleLabel } from "@/components/SaleTheme";
 import { useShopifyProducts } from "@/hooks/useShopifyProducts";
 import { Seo } from "@/components/Seo";
 import { seoProps } from "@/lib/staticPageSeo";
@@ -97,9 +97,9 @@ const SmartDealsPage = () => {
       <Header />
 
       <CategoryHeader
-        title={t(copy.boxing ? copy.sale : "deals.title")}
+        title={t(copy.theme ? copy.sale : "deals.title")}
         description={t("deals.lead")}
-        label={<TapeLabel text="common.saleTape" className="mb-3 md:mb-5" />}
+        label={<SaleLabel text="common.saleTape" className="mb-3 md:mb-5" />}
       />
 
       <section className="py-8 px-4">

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocale } from "@/i18n/LocaleContext";
-import { SALE_CODE, SALE_CODE_END } from "@/lib/saleCode";
+import { SALE_CODE_END, saleCode, saleCopy } from "@/lib/saleCode";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
@@ -21,6 +21,9 @@ export const SaleCountdown = () => {
   const left = SALE_CODE_END - now;
   if (left <= 0) return null;
 
+  // Dark pill on the brass bar; brass pill on the New Year look's dark bar.
+  const onDark = saleCopy(now).theme === "newYear";
+  const strong = onDark ? "" : "text-brand-accent-light";
   const total = Math.floor(left / 1000);
   const days = Math.floor(total / 86400);
   const hours = Math.floor((total % 86400) / 3600);
@@ -32,13 +35,15 @@ export const SaleCountdown = () => {
   return (
     <span
       role="timer"
-      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-brand-accent-light bg-brand px-3 py-1 text-xs max-[359px]:text-[11px] sm:text-sm font-semibold text-white"
+      className={`relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-brand-accent-light px-3 py-1 text-xs max-[359px]:text-[11px] sm:text-sm font-semibold ${
+        onDark ? "bg-brand-accent-light text-brand" : "bg-brand text-white"
+      }`}
     >
       <span>
-        {t("common.saleCodeBefore")} <strong className="font-extrabold text-brand-accent-light">{SALE_CODE}</strong>
+        {t("common.saleCodeBefore")} <strong className={`font-extrabold ${strong}`}>{saleCode(now)}</strong>
         {t("common.saleCodeAfter")}
       </span>
-      <span className="tabular-nums font-bold text-brand-accent-light">
+      <span className={`tabular-nums font-bold ${strong}`}>
         {clock}
         {/* Seconds are dropped below 375px so the pill fits. */}
         <span className="max-[374px]:hidden">{` ${pad(seconds)}${s}`}</span>

@@ -1,50 +1,56 @@
-// The sale code shown in the top bar's countdown pill (Header.tsx and the
-// middleware.ts stand-in bar), the homepage hero line, the cart and the
-// product pages. BOXING10 = extra 10% off the order, a Shopify discount code
-// that ends 2026-12-31 23:59 EST. Once the end passes, all of them go back to
-// their regular wording on their own; for a new code, change the values here
-// and the date in hero.leadCode (src/i18n/messages.ts, EN + FR).
-export const SALE_CODE = "BOXING10";
+// The sale calendar: which code the site shows, which seasonal look is on
+// (SaleTheme.tsx) and the wording that goes with it. Everything switches by the
+// clock, and goes back to the regular look and wording when the dates pass.
+//
+//   to 2026-12-26 23:59 EST   Boxing Day look, code BOXING10
+//   to 2026-12-31 23:59 EST   New Year look, code NEWYEAR10
+//   to 2027-01-03 23:59 EST   New Year look, no code
+//
+// Both codes are Shopify discount codes for an extra 10% off the order that end
+// 2026-12-31 23:59 EST. For a new end date, change it in Shopify, here, and in
+// hero.leadCode (src/i18n/messages.ts, EN + FR).
+const BOXING_DAY_END = Date.UTC(2026, 11, 27, 4, 59, 59);
+const NEW_YEAR_END = Date.UTC(2027, 0, 4, 4, 59, 59);
+export const SALE_CODE_END = Date.UTC(2027, 0, 1, 4, 59, 59);
+
 // Percent the code takes off, for the "with code" price on product pages.
 export const SALE_CODE_PERCENT = 10;
-export const SALE_CODE_END = Date.UTC(2027, 0, 1, 4, 59, 59);
+
+export const saleCode = (now: number = Date.now()): string => (now < BOXING_DAY_END ? "BOXING10" : "NEWYEAR10");
 
 export const saleCodeActive = (now: number = Date.now()): boolean => now < SALE_CODE_END;
 
-// Sale wording as message keys (top bar, homepage hero, sale links and titles),
-// shared by the components and the middleware.ts stand-in so they always agree:
-// "Boxing Day" until the end of 2026-12-26 EST, "Boxing Week" while the code
-// still runs after that, then the regular wording. `boxing` also turns on the
-// packing tape (PackingTape.tsx) and the small box icons, so the whole theme
-// comes down by itself with the code.
-const BOXING_DAY_END = Date.UTC(2026, 11, 27, 4, 59, 59);
-
+// The look and its wording as message keys (top bar, homepage hero, sale links
+// and titles), shared by the components and the middleware.ts stand-in so they
+// always agree.
 export const saleCopy = (now: number = Date.now()) => {
-  if (!saleCodeActive(now)) {
+  const lead = saleCodeActive(now) ? "hero.leadCode" : "hero.lead";
+  if (now < BOXING_DAY_END) {
     return {
-      boxing: false,
-      bar: "common.saleBar",
-      kicker: "hero.kicker",
-      title: "hero.title",
-      lead: "hero.lead",
-      sale: "nav.smartDeals",
+      theme: "boxing",
+      bar: "common.saleBarDay",
+      kicker: "hero.kickerDay",
+      title: "hero.titleDay",
+      lead,
+      sale: "nav.saleDay",
     } as const;
   }
-  return now < BOXING_DAY_END
-    ? ({
-        boxing: true,
-        bar: "common.saleBarDay",
-        kicker: "hero.kickerDay",
-        title: "hero.titleDay",
-        lead: "hero.leadCode",
-        sale: "nav.saleDay",
-      } as const)
-    : ({
-        boxing: true,
-        bar: "common.saleBarWeek",
-        kicker: "hero.kickerWeek",
-        title: "hero.titleWeek",
-        lead: "hero.leadCode",
-        sale: "nav.saleWeek",
-      } as const);
+  if (now < NEW_YEAR_END) {
+    return {
+      theme: "newYear",
+      bar: "common.saleBarNewYear",
+      kicker: "hero.kickerNewYear",
+      title: "hero.titleNewYear",
+      lead,
+      sale: "nav.saleNewYear",
+    } as const;
+  }
+  return {
+    theme: null,
+    bar: "common.saleBar",
+    kicker: "hero.kicker",
+    title: "hero.title",
+    lead,
+    sale: "nav.smartDeals",
+  } as const;
 };

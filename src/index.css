@@ -122,6 +122,31 @@
   );
 }
 
+/* Growth rings (GrowthRings.tsx), the New Year look: centred on the top right
+   corner of the deals panel and on both ends of the top bar. The newest ring
+   grows out from the one before it when the page opens. */
+.growth-rings {
+  color: hsl(var(--brand-accent-light));
+  stroke-width: 1px;
+}
+.growth-rings path { opacity: 0.35; }
+.growth-rings .growth-ring-new {
+  opacity: 1;
+  stroke-width: 2px;
+  transform-origin: 300px 300px;
+  animation: growth-ring 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.3s both;
+}
+@keyframes growth-ring {
+  from { opacity: 0; transform: scale(0.94); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .growth-rings .growth-ring-new { animation: none; }
+}
+.growth-rings-panel { top: 0; right: 0; width: 110%; transform: translate(50%, -50%); }
+.growth-rings-bar { top: 50%; width: 260px; }
+.growth-rings-bar-left { left: 0; transform: translate(-50%, -50%); }
+.growth-rings-bar-right { right: 0; transform: translate(50%, -50%) scaleX(-1); }
+
 /* Star rating styles */
 .star-filled {
   color: hsl(var(--kidkraft-pink));
