@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Search, User, ShoppingCart, Menu, ChevronDown, LogOut, Package } from "lucide-react";
+import { Search, User, ShoppingCart, Menu, ChevronDown, LogOut } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Link, useNavigate } from "@/i18n/router";
 import { useLocale } from "@/i18n/LocaleContext";
@@ -38,6 +38,7 @@ import {
 } from "@/components/ui/collapsible";
 import { cdnImage, cdnSrcSet } from "@/lib/imageProxy";
 import { SaleCountdown } from "@/components/SaleCountdown";
+import { SaleBarArt, SaleIcon } from "@/components/SaleTheme";
 import { saleCodeActive, saleCopy } from "@/lib/saleCode";
 
 // Category imagery is served from Forgali's own Shopify CDN — the previous
@@ -171,19 +172,20 @@ export const Header = () => {
     <header className="w-full">
       {/* Top banner — the universal risk-reversal (applies to the bed traffic
           that actually lands here). */}
-      {/* Brass bar; the sale line links to /smart-deals (40% off: Beryl bar
+      {/* Brass bar, plum during the New Year look; the sale line links to /smart-deals (40% off: Beryl bar
           stool singles + MCM side table 23", since Nov 30). Keep the
           middleware.ts fg-bar in step. */}
       {/* Sale-code countdown pill (SaleCountdown.tsx): under the sale line
           below xl, beside it from xl up. It removes itself when the code ends
           (src/lib/saleCode.ts) and the bar is the single line it was. */}
       <div
-        className={`bg-brand-accent text-white text-center text-sm sm:text-base font-semibold px-4 ${
+        className={`${copy.theme === "newYear" ? "bg-brand" : "bg-brand-accent"} relative overflow-hidden text-white text-center text-sm sm:text-base font-semibold px-4 ${
           codeActive ? "py-2 flex flex-col xl:flex-row items-center justify-center gap-y-1.5 gap-x-4" : "py-2.5"
         }`}
       >
-        <div>
-          {copy.boxing && <Package className="mr-2 inline-block h-4 w-4 -translate-y-px" aria-hidden="true" />}
+        <SaleBarArt />
+        <div className="relative">
+          <SaleIcon className="mr-2 inline-block h-4 w-4 -translate-y-px" />
           <Link to="/smart-deals" className="underline-offset-4 hover:underline">{t(copy.bar)}</Link>
           <span className="hidden sm:inline">
             {" · "}

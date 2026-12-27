@@ -1,4 +1,4 @@
-import { Package, Star, X } from "lucide-react";
+import { Star, X } from "lucide-react";
 import { useLocale } from "@/i18n/LocaleContext";
 import { Link } from "@/i18n/router";
 import { useState } from "react";
@@ -8,7 +8,7 @@ import { optionValueLabel } from "@/i18n/messages";
 import { getFinishColor } from "@/lib/finishColors";
 import { cdnImage, cdnSrcSet, CARD_SIZES } from "@/lib/imageProxy";
 import { displaySummary, formatAverage } from "@/lib/reviews";
-import { saleCopy } from "@/lib/saleCode";
+import { SaleIcon } from "@/components/SaleTheme";
 
 interface CategoryProductCardProps {
   product: ConvertedProduct;
@@ -82,7 +82,7 @@ export const CategoryProductCard = ({ product }: CategoryProductCardProps) => {
           )}
           {product.badge === "sale" && (
             <span className="absolute top-3 left-3 inline-flex items-center gap-1.5 bg-primary text-primary-foreground text-xs font-semibold px-3 py-1.5 rounded-full z-10">
-              {saleCopy().boxing && <Package className="h-3.5 w-3.5" aria-hidden="true" />}
+              <SaleIcon className="h-3.5 w-3.5" />
               {t("product.sale")}
             </span>
           )}

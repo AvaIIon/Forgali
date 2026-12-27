@@ -1,7 +1,7 @@
 import { Link } from "@/i18n/router";
 import { useLocale } from "@/i18n/LocaleContext";
-import { TapeLabel } from "@/components/PackingTape";
-import { SALE_CODE, saleCopy } from "@/lib/saleCode";
+import { SaleLabel } from "@/components/SaleTheme";
+import { saleCode, saleCopy } from "@/lib/saleCode";
 import {
   HERO_DESKTOP as heroDining,
   HERO_MOBILE as heroDiningMobile,
@@ -30,8 +30,8 @@ export const Hero = () => {
       <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent" />
       <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
       <div className="absolute bottom-16 left-8 right-8 md:left-16 max-w-xl">
-        {copy.boxing ? (
-          <TapeLabel className="mb-3" />
+        {copy.theme ? (
+          <SaleLabel className="mb-3" />
         ) : (
           <span className="inline-block bg-brand-accent text-white text-xs font-semibold tracking-wider px-3 py-1 rounded mb-2">
             {t(copy.kicker)}
@@ -43,7 +43,7 @@ export const Hero = () => {
           {t(copy.title)}
         </h1>
         <p className="text-white/90 text-base md:text-lg mb-6 [text-shadow:0_1px_8px_rgba(0,0,0,0.5)]">
-          {t(copy.lead, { code: SALE_CODE })}
+          {t(copy.lead, { code: saleCode() })}
         </p>
         <div className="flex flex-wrap gap-3">
           {/* Desktop and tablet: the sale leads. Contentsquare (Nov 7 to
