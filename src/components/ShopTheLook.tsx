@@ -7,50 +7,53 @@ import { cdnImage, getProxiedImage } from "@/lib/imageProxy";
 import { cardPhoto } from "@/lib/cardPhoto";
 import type { MessageKey } from "@/i18n/messages";
 // The look photo is cropped by Shopify's CDN (crop=region) straight from the
-// Risa Banquette's own product image, so no copy lives in src/assets.
-// Hotspot positions are percentages of these exact crops — if either crop
-// changes, the coordinates must be redone.
+// Modern Dining Set with Bench + 4 Chairs' own product image, so no copy lives
+// in src/assets. Hotspot positions are percentages of these exact crops — if
+// either crop changes, the coordinates must be redone.
 const LOOK_PHOTO =
-  "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/2700336007-p05__2.jpg?v=1783708283";
-// Desktop crop is 20:9 (2000x900), the same crop as the homepage hero, so the
-// photo fills its half of the split layout.
-const lookDesktop = `${LOOK_PHOTO}&crop=region&crop_left=0&crop_top=960&crop_width=2000&crop_height=900`;
-const lookMobile = `${LOOK_PHOTO}&width=1000&height=1500&crop=region&crop_left=145&crop_top=0&crop_width=1333&crop_height=2000`;
+  "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/2772bmc1170-197__1.jpg";
+// Desktop crop is 20:9 (2000x900), so the photo fills its half of the split
+// layout.
+const lookDesktop = `${LOOK_PHOTO}?crop=region&crop_left=0&crop_top=900&crop_width=2000&crop_height=900`;
+const lookMobile = `${LOOK_PHOTO}?width=1000&height=1500&crop=region&crop_left=200&crop_top=0&crop_width=1333&crop_height=2000`;
 
 // The static title/price/image values are fallbacks so the section renders
 // even if the Storefront fetch fails; live catalog data replaces them once
-// the shared products cache loads. `options` + `lookPrice` describe the exact
-// variant in the photo, which is what "Add the Whole Look" puts in the cart.
+// the shared products cache loads. The images show the finish in the photo:
+// table and bench in Pecan Wirebrush, chairs in Black.
 const HOTSPOTS = [
   {
     number: 1,
-    handle: "risa-banquette",
-    title: "Plank & Beam Risa Banquette",
-    price: 794.9,
-    originalPrice: 880,
-    fromPrice: true, // four finishes, with or without cushions
-    sku: "2700336007-P05", // the exact variant in the photo (Pecan / Cream cushions)
-    options: { Finish: "Pecan", "Cushion Addition": "Cream" } as Record<string, string>,
-    lookPrice: 1024.9,
-    image:
-      "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/2700336000-007__1.jpg?v=1783608427",
-    desktop: { top: "63%", left: "26%" },
-    mobile: { top: "68%", left: "21%" },
+    handle: "modern-dining-table-72",
+    title: 'Plank & Beam Modern Dining Table - 72"',
+    price: 758.9,
+    originalPrice: 960.19,
+    fromPrice: true, // Seashell is priced below the other finishes
+    image: "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/2700301000-197__1_2e91e7c1-3e18-4ffd-a133-f3e9b9032c76.jpg?v=1783608621",
+    desktop: { top: "20%", left: "47%" },
+    mobile: { top: "54%", left: "56%" },
   },
   {
     number: 2,
-    handle: "verso-round-dining-table-47",
-    title: 'Plank & Beam Verso Round Dining Table - 47"',
-    price: 440.9,
-    originalPrice: 490,
-    fromPrice: true, // Black is priced below Pecan and Blonde
-    sku: "2900306000-007", // Pecan — the finish in the photo
-    options: { Finish: "Pecan" } as Record<string, string>,
-    lookPrice: 670.9,
-    image:
-      "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/2900306000-007__1_eba921e7-237e-49aa-b44e-63af1dc7b0f9.jpg?v=1783608513",
-    desktop: { top: "44%", left: "53%" },
-    mobile: { top: "60%", left: "66%" },
+    handle: "modern-dining-bench-61",
+    title: 'Plank & Beam Modern Dining Bench - 61"',
+    price: 490.06,
+    originalPrice: 620.29,
+    fromPrice: true,
+    image: "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/230220-197__1.jpg?v=1783608620",
+    desktop: { top: "50%", left: "66%" },
+    mobile: { top: "68%", left: "83%" },
+  },
+  {
+    number: 3,
+    handle: "solid-wood-dining-chair-set-of-2",
+    title: "Plank & Beam Solid Wood Dining Chair (Set of 2)",
+    price: 624.98,
+    originalPrice: 790.79,
+    fromPrice: true,
+    image: "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/2720320000-170__1_96591d8e-9e5b-4288-bd78-edc2cdac89bd.jpg?v=1783608608",
+    desktop: { top: "49%", left: "22%" },
+    mobile: { top: "67%", left: "18%" },
   },
 ];
 
@@ -164,9 +167,9 @@ const HotspotPopover = ({
 const ROOMS: Array<{ room: MessageKey; handle: string; href: string; image: string }> = [
   {
     room: "look.roomDining",
-    handle: "classic-dining-set-with-walnut-chairs-72",
+    handle: "72-classic-solid-wood-dining-table-set-6-chairs",
     href: "/category/dining?subcategory=dining-sets",
-    image: "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/2872mc1008-150__1.jpg",
+    image: "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/2872mc1007-197__1.jpg",
   },
   {
     room: "look.roomEntry",
@@ -202,7 +205,8 @@ export const ShopTheLook = () => {
           title: live.name,
           price: live.price,
           originalPrice: live.originalPrice,
-          image: cardPhoto(live) || spot.image,
+          // The finish in the photo, while it can be bought.
+          image: cardPhoto({ ...live, image: spot.image }) || spot.image,
         }
       : {
           spot,
