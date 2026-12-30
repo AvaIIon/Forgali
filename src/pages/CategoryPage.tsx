@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Link, useParams, useSearchParams } from "@/i18n/router";
+import { Link, useNavigate, useParams, useSearchParams } from "@/i18n/router";
 import { Loader2 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -52,6 +52,16 @@ const CategoryPage = () => {
       : allCategoryProducts,
     [allCategoryProducts, subcategory]
   );
+
+  // A view with no products (say every low loft was unpublished) shows the
+  // whole category instead of an empty grid. middleware.ts does the same for
+  // direct visits; this covers links clicked inside the site.
+  const navigate = useNavigate();
+  const emptyView =
+    !!subcategory && !loading && !error && allCategoryProducts.length > 0 && subcategoryProducts.length === 0;
+  useEffect(() => {
+    if (emptyView) navigate(`/category/${category}`, { replace: true });
+  }, [emptyView, category, navigate]);
 
   // Filter by other filters
   const filteredProducts = useMemo(() => {
