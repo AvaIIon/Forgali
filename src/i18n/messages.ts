@@ -221,7 +221,7 @@ const en = {
   "look.roomEntry": "Entryway",
   "look.roomLiving": "Living room",
   "look.alt":
-    "Plank & Beam breakfast nook: Risa corner banquette in Pecan with cream cushions and a Verso round dining table",
+    "Plank & Beam dining room: Modern dining table and bench in Pecan Wirebrush with black solid wood chairs",
   "look.adding": "Adding the look…",
   "look.added": "Look added to cart ✓",
   "look.partial": "Added {added} of {total} pieces",
@@ -999,7 +999,7 @@ const fr: Record<keyof typeof en, string> = {
   "look.roomDining": "Salle à manger",
   "look.roomEntry": "Entrée",
   "look.roomLiving": "Salon",
-  "look.alt": "Coin repas Plank & Beam : banquette d'angle Risa en pécan avec coussins crème et table ronde Verso",
+  "look.alt": "Salle à manger Plank & Beam : table et banc modernes au fini pécan brossé avec chaises noires en bois massif",
   "look.adding": "Ajout du look…",
   "look.added": "Look ajouté au panier ✓",
   "look.partial": "{added} pièces sur {total} ajoutées",
