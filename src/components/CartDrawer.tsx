@@ -9,6 +9,8 @@ import { isShopifyConfigured } from "@/services/shopifyService";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { cdnImage } from "@/lib/imageProxy";
+import { withCardPhoto } from "@/lib/cardPhoto";
+import { getProductByHandle, useShopifyProducts } from "@/hooks/useShopifyProducts";
 
 import {
   SPEND_NUDGE_FROM,
@@ -19,6 +21,57 @@ import {
   spendRewardOffered,
   wholeDollars,
 } from "@/lib/spendReward";
+
+// "Complete the room" cross-sells: curated related products of what's in the
+// cart (custom.related_products), minus anything already added. A saved cart
+// keeps these from the day the item was added, so the catalogue decides which
+// can still be bought and in which colour. It mounts only while the drawer is
+// open, and waits for the catalogue so no sold-out colour flashes first.
+const CartSuggestions = ({ onSelect }: { onSelect: (handle: string) => void }) => {
+  const { t, money } = useLocale();
+  const { items } = useCart();
+  const { products, loading } = useShopifyProducts();
+  if (loading) return null;
+
+  const inCart = new Set(items.map(i => i.product.handle));
+  const crossSells = items
+    .flatMap(i => i.product.relatedProducts ?? [])
+    .filter(r => (getProductByHandle(products, r.handle) ?? r).availableForSale && r.image && !inCart.has(r.handle))
+    .filter((r, idx, arr) => arr.findIndex(x => x.handle === r.handle) === idx)
+    .slice(0, 3)
+    .map(r => withCardPhoto(r, products));
+  if (crossSells.length === 0) return null;
+
+  return (
+    <div className="border-t border-border pt-3">
+      <h4 className="text-sm font-semibold mb-2">{t("cart.completeRoom")}</h4>
+      <div className="space-y-1">
+        {crossSells.map(ref => (
+          <button
+            key={ref.handle}
+            type="button"
+            onClick={() => onSelect(ref.handle)}
+            className="flex w-full items-center gap-3 rounded-lg p-2 text-left hover:bg-secondary/50 transition-colors"
+          >
+            <img
+              src={cdnImage(ref.image, 120)}
+              alt={ref.title}
+              className="h-12 w-12 shrink-0 rounded object-cover bg-brand-tint"
+              loading="lazy"
+            />
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm">{ref.title}</span>
+              <span className="text-sm font-semibold text-brand-accent">
+                {ref.fromPrice ? t("from") : ""}{money(ref.price)}
+              </span>
+            </span>
+            <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
+          </button>
+        ))}
+      </div>
+    </div>
+  );
+};
 
 export const CartDrawer = () => {
   const { t, money } = useLocale();
@@ -33,18 +86,10 @@ export const CartDrawer = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isCartOpen]);
 
-  // "Complete the room" cross-sells: curated related products of what's in
-  // the cart (custom.related_products), minus anything already added.
   // Fast note only when every purchasable line is in our warehouse; one
   // made-to-order line and the whole order waits on it (same rule as checkout).
   const buyableLines = items.filter(i => !i.unavailable);
   const allQuickShip = buyableLines.length > 0 && buyableLines.every(i => i.quickShip === true);
-  const inCart = new Set(items.map(i => i.product.handle));
-  const crossSells = items
-    .flatMap(i => i.product.relatedProducts ?? [])
-    .filter(r => r.availableForSale && r.image && !inCart.has(r.handle))
-    .filter((r, idx, arr) => arr.findIndex(x => x.handle === r.handle) === idx)
-    .slice(0, 3);
 
   const subtotal = getTotalPrice();
   const spendRemaining = SPEND_THRESHOLD - subtotal;
@@ -153,35 +198,7 @@ export const CartDrawer = () => {
 
                 {/* Inside the scroll region so it can never push Checkout
                     below the fold on short viewports */}
-                {crossSells.length > 0 && (
-                  <div className="border-t border-border pt-3">
-                    <h4 className="text-sm font-semibold mb-2">{t("cart.completeRoom")}</h4>
-                    <div className="space-y-1">
-                      {crossSells.map(ref => (
-                        <button
-                          key={ref.handle}
-                          type="button"
-                          onClick={() => goToProduct(ref.handle)}
-                          className="flex w-full items-center gap-3 rounded-lg p-2 text-left hover:bg-secondary/50 transition-colors"
-                        >
-                          <img
-                            src={cdnImage(ref.image, 120)}
-                            alt={ref.title}
-                            className="h-12 w-12 shrink-0 rounded object-cover bg-brand-tint"
-                            loading="lazy"
-                          />
-                          <span className="min-w-0 flex-1">
-                            <span className="block truncate text-sm">{ref.title}</span>
-                            <span className="text-sm font-semibold text-brand-accent">
-                              {ref.fromPrice ? t("from") : ""}{money(ref.price)}
-                            </span>
-                          </span>
-                          <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground" />
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                )}
+                <CartSuggestions onSelect={goToProduct} />
               </div>
 
               <div className="border-t border-border pt-4 pb-6 space-y-4">
