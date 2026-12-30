@@ -394,8 +394,7 @@ const en = {
 
   // --- smart deals --------------------------------------------------------
   "deals.title": "Smart Deals",
-  "deals.lead":
-    "Sale prices on solid wood furniture for every room: dining, living and bedroom, with free shipping.",
+  "deals.lead": "Sale prices on solid wood furniture, with free shipping.",
   "deals.loading": "Loading deals...",
   "deals.all": "All Deals",
   "deals.countOne": "{count} deal",
@@ -1173,8 +1172,7 @@ const fr: Record<keyof typeof en, string> = {
 
   // --- smart deals --------------------------------------------------------
   "deals.title": "Aubaines",
-  "deals.lead":
-    "Prix réduits sur des meubles en bois massif pour chaque pièce : salle à manger, salon et chambre, avec livraison gratuite.",
+  "deals.lead": "Prix réduits sur des meubles en bois massif, avec livraison gratuite.",
   "deals.loading": "Chargement des aubaines...",
   "deals.all": "Toutes les aubaines",
   "deals.countOne": "{count} aubaine",
