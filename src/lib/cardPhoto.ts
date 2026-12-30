@@ -42,3 +42,15 @@ export const cardPhoto = (product: ConvertedProduct): string => {
   if (inThatColour.length === 0) return main;
   return inThatColour.reduce((best, v) => (sameVersion(v) > sameVersion(best) ? v : best)).image || main;
 };
+
+/**
+ * A curated suggestion (custom.related_products) carries only a main photo.
+ * This gives it the card photo once the catalogue has loaded.
+ */
+export const withCardPhoto = <T extends { handle: string; image: string }>(
+  suggestion: T,
+  catalogue: ConvertedProduct[]
+): T => {
+  const full = catalogue.find(p => p.handle === suggestion.handle);
+  return full ? { ...suggestion, image: cardPhoto(full) || suggestion.image } : suggestion;
+};
