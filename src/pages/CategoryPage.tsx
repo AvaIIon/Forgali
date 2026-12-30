@@ -9,16 +9,37 @@ import { CategoryFilters, SortOption, FilterState } from "@/components/CategoryF
 import { CategoryProductCard } from "@/components/CategoryProductCard";
 import { SubcategoryTabs } from "@/components/SubcategoryTabs";
 import { useShopifyProductsByCategory } from "@/hooks/useShopifyProducts";
-import { ProductCategory } from "@/services/shopifyService";
+import { ConvertedProduct, ProductCategory } from "@/services/shopifyService";
 import { productMatchesSubcategory } from "@/lib/subcategories";
 import { productHasFinishFamily } from "@/lib/finishFamilies";
 import { faqPageJsonLd, getBedSeo } from "@/lib/categorySeo";
 import { categoryInfoMap } from "@/lib/categoryInfo";
+import { mixBedroom, photoFinish } from "@/lib/bedroomOrder.mjs";
 import { useLocale } from "@/i18n/LocaleContext";
 import { trackPinterest } from "@/lib/pinterest";
 
 // Category info for headers lives in @/lib/categoryInfo — shared with
 // middleware.ts so the edge and the SPA agree on which categories exist.
+
+// In-stock products first, each group mixed on its own. generate-feed.mjs builds
+// the crawlable list the same way.
+const FINISH_NAMES = ["finish", "color", "wood finish"];
+const mixedBedroom = (products: ConvertedProduct[]): ConvertedProduct[] => {
+  const mix = (list: ConvertedProduct[]) =>
+    mixBedroom(list, p => ({
+      title: p.matchName ?? p.name,
+      productType: p.productType,
+      finish: photoFinish(
+        p.image,
+        p.variants.map(v => ({
+          sku: v.sku,
+          image: v.image,
+          finish: v.options.find(o => FINISH_NAMES.includes(o.name.toLowerCase()))?.value,
+        }))
+      ),
+    }));
+  return [...mix(products.filter(p => p.availableForSale)), ...mix(products.filter(p => !p.availableForSale))];
+};
 
 const CategoryPage = () => {
   const { t } = useLocale();
@@ -119,6 +140,8 @@ const CategoryPage = () => {
         break;
       case 'featured':
       default:
+        // Shop Bedroom shows a range instead of one collection after another.
+        if (category === 'bedroom') return mixedBedroom(sorted);
         break;
     }
     // Always push out-of-stock products to the end, preserving the chosen order
@@ -127,7 +150,7 @@ const CategoryPage = () => {
       a.availableForSale === b.availableForSale ? 0 : a.availableForSale ? -1 : 1
     );
     return sorted;
-  }, [filteredProducts, sortBy]);
+  }, [filteredProducts, sortBy, category]);
 
   // Pinterest 'viewcategory' — per category/subcategory view, not per filter change.
   useEffect(() => {
