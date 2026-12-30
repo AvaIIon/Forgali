@@ -3,6 +3,7 @@ import { useLocale } from "@/i18n/LocaleContext";
 import { Loader2 } from "lucide-react";
 import { ProductCard } from "./ProductCard";
 import { useFeaturedProducts } from "@/hooks/useShopifyProducts";
+import { cardPhoto } from "@/lib/cardPhoto";
 
 export const ProductGrid = () => {
   const { t } = useLocale();
@@ -60,7 +61,7 @@ export const ProductGrid = () => {
                 price={product.price}
                 originalPrice={product.originalPrice}
                 fromPrice={product.fromPrice}
-                image={product.image}
+                image={cardPhoto(product)}
               />
             </Link>
           ))}
