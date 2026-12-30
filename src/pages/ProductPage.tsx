@@ -14,7 +14,7 @@ import { useShopifyProduct, useShopifyProducts, getRelatedProducts } from "@/hoo
 import { getVariantImages, ConvertedProduct } from "@/services/shopifyService";
 import { getFinishColor } from "@/lib/finishColors";
 import { choiceSoldOut, selectionAfterClick, soldOutLast, valueSoldOut } from "@/lib/variantStock";
-import { cardPhoto } from "@/lib/cardPhoto";
+import { cardPhoto, withCardPhoto } from "@/lib/cardPhoto";
 import { SoldOutCross } from "@/components/SoldOutCross";
 import { mainSize } from "@/lib/mainSize";
 import { findSizeSiblings, isSizeLikeOption, sizeLabel } from "@/lib/sizeSiblings";
@@ -393,10 +393,7 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
     () =>
       (product?.relatedProducts ?? [])
         .filter(r => r.availableForSale && r.image)
-        .map(r => {
-          const full = allProducts.find(p => p.handle === r.handle);
-          return full ? { ...r, image: cardPhoto(full) || r.image } : r;
-        }),
+        .map(r => withCardPhoto(r, allProducts)),
     [product, allProducts]
   );
 
