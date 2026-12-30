@@ -95,7 +95,8 @@ const navItems: NavItem[] = [
   {
     label: "nav.bedroom",
     href: "/category/bedroom",
-    image: "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/88ebbdad-195271-181__2.jpg?v=1773962026",
+    // Harbor Canopy Bed, King, Walnut.
+    image: "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/3700225300-458__2.jpg?v=1787945313",
     shopAll: "nav.bedroom.shopAll",
     shop: "nav.bedroom.shop",
     alt: "nav.bedroom.alt",
@@ -123,6 +124,11 @@ const navItems: NavItem[] = [
   { label: "nav.smartDeals", href: "/smart-deals", highlight: true },
 ];
 
+// Dropdown panel width: 860px, or 92% of the window when that is narrower. The
+// panel's own style and the centering math in handleNavValueChange both use it.
+const PANEL_WIDTH = 860;
+const PANEL_WINDOW_SHARE = 0.92;
+
 interface HeaderProps {
   /** The homepage's slightly bigger logo. Every other page keeps the compact
       one so its content stays high on the screen. */
@@ -147,9 +153,11 @@ export const Header = ({ largeLogo = false }: HeaderProps) => {
     if (!trigger || !root) return;
     const t = trigger.getBoundingClientRect();
     const rootRect = root.getBoundingClientRect();
-    const panelW = Math.min(600, window.innerWidth * 0.92);
+    const panelW = Math.min(PANEL_WIDTH, window.innerWidth * PANEL_WINDOW_SHARE);
     const minLeft = 16 - rootRect.left;
-    const maxLeft = window.innerWidth - 16 - panelW - rootRect.left;
+    // clientWidth leaves out the scrollbar, which innerWidth counts: without it
+    // a right-edge panel sticks out and gives the page a sideways scrollbar.
+    const maxLeft = document.documentElement.clientWidth - 16 - panelW - rootRect.left;
     const centered = t.left - rootRect.left + t.width / 2 - panelW / 2;
     setDropdownLeft(Math.round(Math.max(minLeft, Math.min(centered, maxLeft))));
   };
@@ -409,20 +417,23 @@ export const Header = ({ largeLogo = false }: HeaderProps) => {
                       </NavigationMenuTrigger>
                       <NavigationMenuContent>
                         {/* border/shadow/rounding come from the shared viewport */}
-                        <div className="w-[600px] max-w-[92vw] p-6 bg-background">
-                          <div className="grid grid-cols-2 gap-8">
+                        <div
+                          className="p-8 bg-background"
+                          style={{ width: PANEL_WIDTH, maxWidth: `${PANEL_WINDOW_SHARE * 100}vw` }}
+                        >
+                          <div className="grid grid-cols-[2fr_3fr] gap-10">
                             {/* Subcategories */}
-                            <div className="space-y-4">
-                              <h3 className="font-semibold text-sm text-muted-foreground uppercase tracking-wider">
+                            <div className="flex flex-col">
+                              <h3 className="text-2xl font-semibold text-foreground">
                                 {navLabel(item.label)}
                               </h3>
-                              <ul className="space-y-2">
+                              <ul className="my-4 space-y-1">
                                 {item.subcategories.map((sub) => (
                                   <li key={sub.name}>
                                     <NavigationMenuLink asChild>
                                       <Link
                                         to={sub.href}
-                                        className="block text-sm py-1 hover:text-brand-accent transition-colors"
+                                        className="block text-lg py-2 hover:text-brand-accent transition-colors"
                                       >
                                         {t(sub.name)}
                                       </Link>
@@ -432,7 +443,7 @@ export const Header = ({ largeLogo = false }: HeaderProps) => {
                               </ul>
                               <Link
                                 to={item.href}
-                                className="inline-block text-sm font-medium text-brand-accent hover:underline mt-2"
+                                className="mt-auto border-t border-border pt-4 text-base font-semibold text-brand-accent hover:underline"
                               >
                                 {t(item.shopAll)}
                               </Link>
@@ -442,18 +453,18 @@ export const Header = ({ largeLogo = false }: HeaderProps) => {
                               <NavigationMenuLink asChild>
                                 <Link
                                   to={item.href}
-                                  className="relative block rounded-lg overflow-hidden group"
+                                  className="relative block aspect-[11/10] rounded-lg overflow-hidden group"
                                 >
                                   <img
-                                    src={cdnImage(item.image, 600)}
-                                    srcSet={cdnSrcSet(item.image, [400, 600, 900])}
-                                    sizes="300px"
+                                    src={cdnImage(item.image, 900)}
+                                    srcSet={cdnSrcSet(item.image, [600, 900, 1200])}
+                                    sizes="(min-width: 935px) 454px, 50vw"
                                     alt={t(item.alt)}
-                                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                                   />
-                                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
-                                  <div className="absolute bottom-4 left-4 text-white">
-                                    <p className="font-semibold group-hover:underline">{t(item.shop)}</p>
+                                  <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/70 to-transparent" />
+                                  <div className="absolute bottom-6 left-6 right-6 text-white">
+                                    <p className="text-xl font-semibold group-hover:underline">{t(item.shop)}</p>
                                   </div>
                                 </Link>
                               </NavigationMenuLink>
