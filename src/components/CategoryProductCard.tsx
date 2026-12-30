@@ -6,7 +6,7 @@ import type { ConvertedProduct } from "@/services/shopifyService";
 import { getVariantImages } from "@/services/shopifyService";
 import { optionValueLabel } from "@/i18n/messages";
 import { getFinishColor } from "@/lib/finishColors";
-import { valueSoldOut } from "@/lib/variantStock";
+import { soldOutLast, valueSoldOut } from "@/lib/variantStock";
 import { SoldOutCross } from "@/components/SoldOutCross";
 import { cdnImage, cdnSrcSet, CARD_SIZES } from "@/lib/imageProxy";
 import { displaySummary, formatAverage } from "@/lib/reviews";
@@ -20,8 +20,6 @@ export const CategoryProductCard = ({ product }: CategoryProductCardProps) => {
   const { t, money, locale } = useLocale();
   // Use finishes array for color swatches
   const finishes = product.finishes || [];
-  const displayFinishes = finishes.slice(0, 4);
-  const remainingFinishes = finishes.length - 4;
   
   const [imageError, setImageError] = useState(false);
   const [imageSrc, setImageSrc] = useState(product.image);
@@ -51,6 +49,13 @@ export const CategoryProductCard = ({ product }: CategoryProductCardProps) => {
     product.variants
       .flatMap(v => v.options)
       .find(o => o.name === finishOption && o.value.toLowerCase() === finish.toLowerCase())?.value;
+  const finishSoldOut = (finish: string) => {
+    const value = optionValueFor(finish);
+    return !!value && !!finishOption && valueSoldOut(product.variants, finishOption, value);
+  };
+  // Sold-out finishes go last, so the four dots on the card are ones to buy.
+  const displayFinishes = soldOutLast(finishes, finishSoldOut).slice(0, 4);
+  const remainingFinishes = finishes.length - 4;
   const finishLabel = (value: string) =>
     optionValueLabel(locale, value, finishOption ? product.optionLabels?.options[finishOption]?.values[value] : undefined);
 
@@ -120,7 +125,7 @@ export const CategoryProductCard = ({ product }: CategoryProductCardProps) => {
         <div className="flex items-center gap-1 mb-2" onMouseLeave={() => setPreviewSrc(null)}>
           {displayFinishes.map((finish, index) => {
             const value = optionValueFor(finish);
-            const soldOut = !!value && !!finishOption && valueSoldOut(product.variants, finishOption, value);
+            const soldOut = finishSoldOut(finish);
             const label = `${finishLabel(value || finish)}${soldOut ? `, ${t("pdp.outOfStock")}` : ""}`;
             return (
               <Link
