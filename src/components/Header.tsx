@@ -103,9 +103,6 @@ const navItems: NavItem[] = [
       { name: "nav.bunkBeds", href: "/category/bunk-beds" },
       { name: "nav.loftBeds", href: "/category/loft-beds" },
       { name: "nav.singleBeds", href: "/category/single-beds" },
-      { name: "nav.bedsWithSlide", href: "/category/loft-beds?subcategory=loft-with-slide" },
-      { name: "nav.bedsWithStairs", href: "/category/bunk-beds?subcategory=with-stairs" },
-      { name: "nav.toddlerFloorBeds", href: "/category/single-beds?subcategory=floor-bed" },
     ]
   },
   {
