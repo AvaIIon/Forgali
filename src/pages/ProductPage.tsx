@@ -14,6 +14,7 @@ import { useShopifyProduct, useShopifyProducts, getRelatedProducts } from "@/hoo
 import { getVariantImages, ConvertedProduct } from "@/services/shopifyService";
 import { getFinishColor } from "@/lib/finishColors";
 import { choiceSoldOut, selectionAfterClick, soldOutLast, valueSoldOut } from "@/lib/variantStock";
+import { cardPhoto } from "@/lib/cardPhoto";
 import { SoldOutCross } from "@/components/SoldOutCross";
 import { mainSize } from "@/lib/mainSize";
 import { findSizeSiblings, isSizeLikeOption, sizeLabel } from "@/lib/sizeSiblings";
@@ -385,9 +386,18 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
   }, [product, allProducts]);
 
   // Curated same-style cross-sells (custom.related_products metafield);
-  // when present these replace the generic category-based fallback below
-  const completeTheRoom = (product?.relatedProducts ?? []).filter(
-    r => r.availableForSale && r.image
+  // when present these replace the generic category-based fallback below. The
+  // references carry only a main photo, so the in-stock one comes from the
+  // catalogue once it has loaded.
+  const completeTheRoom = useMemo(
+    () =>
+      (product?.relatedProducts ?? [])
+        .filter(r => r.availableForSale && r.image)
+        .map(r => {
+          const full = allProducts.find(p => p.handle === r.handle);
+          return full ? { ...r, image: cardPhoto(full) || r.image } : r;
+        }),
+    [product, allProducts]
   );
 
   const handleImageError = (index: number) => {
@@ -929,8 +939,8 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
                 >
                   <div className="aspect-square rounded-lg overflow-hidden bg-brand-tint mb-3">
                     <img
-                      src={cdnImage(relatedProduct.image, 600)}
-                      srcSet={cdnSrcSet(relatedProduct.image, [300, 450, 600])}
+                      src={cdnImage(cardPhoto(relatedProduct), 600)}
+                      srcSet={cdnSrcSet(cardPhoto(relatedProduct), [300, 450, 600])}
                       sizes={CARD_SIZES}
                       alt={relatedProduct.name}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
