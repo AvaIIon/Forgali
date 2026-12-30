@@ -13,6 +13,8 @@ import { useCart } from "@/context/CartContext";
 import { useShopifyProduct, useShopifyProducts, getRelatedProducts } from "@/hooks/useShopifyProducts";
 import { getVariantImages, ConvertedProduct } from "@/services/shopifyService";
 import { getFinishColor } from "@/lib/finishColors";
+import { choiceSoldOut, selectionAfterClick, valueSoldOut } from "@/lib/variantStock";
+import { SoldOutCross } from "@/components/SoldOutCross";
 import { mainSize } from "@/lib/mainSize";
 import { findSizeSiblings, isSizeLikeOption, sizeLabel } from "@/lib/sizeSiblings";
 import { cdnImage, cdnSrcSet, CARD_SIZES } from "@/lib/imageProxy";
@@ -238,31 +240,10 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
     return product.variants.find(v => variantMatches(v, selections));
   }, [product, options, selections]);
 
-  // Selecting a value keeps the other axes when that combination exists;
-  // otherwise snap to a variant carrying the clicked value — preferring an
-  // IN-STOCK one so a click never lands on a sold-out variant when an
-  // available sibling with the same value exists.
-  const handleSelect = (optionName: string, value: string) => {
-    const next = { ...selections, [optionName]: value };
-    if (!product.variants.some(v => variantMatches(v, next))) {
-      const hasValue = (v: ConvertedProduct["variants"][number]) =>
-        v.options.some(o => o.name === optionName && o.value === value);
-      const carrier =
-        product.variants.find(v => v.availableForSale && hasValue(v)) ||
-        product.variants.find(hasValue);
-      if (carrier) {
-        const snapped: Record<string, string> = {};
-        carrier.options.forEach(o => {
-          if (o.value !== "Default Title") snapped[o.name] = o.value;
-        });
-        setSelections(snapped);
-      } else {
-        setSelections(next);
-      }
-    } else {
-      setSelections(next);
-    }
-  };
+  // The rules (keep the other choices, never land a colour on a sold-out set
+  // when another set of it is in stock) live in src/lib/variantStock.ts.
+  const handleSelect = (optionName: string, value: string) =>
+    setSelections(selectionAfterClick(product.variants, selections, optionName, value, isFinishLike(optionName)));
 
   // Option names/values stay English for matching (variants, swatches, gallery);
   // these two only change what the shopper SEES on a translated storefront.
@@ -718,21 +699,27 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
                       <span className="text-muted-foreground">{valueLabel(option.name, selectedValue)}</span>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      {option.values.map(value => (
-                        <button
-                          key={value}
-                          onClick={() => handleSelect(option.name, value)}
-                          aria-label={`${optionLabel(option.name)}: ${valueLabel(option.name, value)}`}
-                          aria-pressed={selectedValue === value}
-                          className={`w-10 h-10 rounded-full border-2 transition-all ${
-                            selectedValue === value
-                              ? "border-brand ring-2 ring-brand ring-offset-2"
-                              : "border-border hover:border-muted-foreground"
-                          }`}
-                          style={{ backgroundColor: getFinishColor(value) }}
-                          title={valueLabel(option.name, value)}
-                        />
-                      ))}
+                      {option.values.map(value => {
+                        const soldOut = valueSoldOut(product.variants, option.name, value);
+                        const label = `${valueLabel(option.name, value)}${soldOut ? `, ${t("pdp.outOfStock")}` : ""}`;
+                        return (
+                          <button
+                            key={value}
+                            onClick={() => handleSelect(option.name, value)}
+                            aria-label={`${optionLabel(option.name)}: ${label}`}
+                            aria-pressed={selectedValue === value}
+                            className={`relative w-10 h-10 rounded-full border-2 transition-all ${
+                              selectedValue === value
+                                ? "border-brand ring-2 ring-brand ring-offset-2"
+                                : "border-border hover:border-muted-foreground"
+                            }`}
+                            style={{ backgroundColor: getFinishColor(value) }}
+                            title={label}
+                          >
+                            {soldOut && <SoldOutCross />}
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
                 );
@@ -744,20 +731,25 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
                     <span className="text-muted-foreground">{valueLabel(option.name, selectedValue)}</span>
                   </div>
                   <div className="flex flex-wrap gap-2">
-                    {option.values.map(value => (
-                      <button
-                        key={value}
-                        onClick={() => handleSelect(option.name, value)}
-                        aria-pressed={selectedValue === value}
-                        className={`px-4 py-2 rounded-lg border text-sm font-medium transition-colors ${
-                          selectedValue === value
-                            ? "border-brand bg-brand text-white"
-                            : "border-border hover:border-muted-foreground"
-                        }`}
-                      >
-                        {valueLabel(option.name, value)}
-                      </button>
-                    ))}
+                    {option.values.map(value => {
+                      const soldOut =
+                        option.values.length > 1 && choiceSoldOut(product.variants, selections, option.name, value);
+                      return (
+                        <button
+                          key={value}
+                          onClick={() => handleSelect(option.name, value)}
+                          aria-pressed={selectedValue === value}
+                          className={`px-4 py-2 rounded-lg border text-sm font-medium transition-colors ${
+                            selectedValue === value
+                              ? "border-brand bg-brand text-white"
+                              : `border-border hover:border-muted-foreground ${soldOut ? "text-muted-foreground" : ""}`
+                          } ${soldOut ? "line-through" : ""}`}
+                          title={soldOut ? t("pdp.outOfStock") : undefined}
+                        >
+                          {valueLabel(option.name, value)}
+                        </button>
+                      );
+                    })}
                   </div>
                 </div>
               );
