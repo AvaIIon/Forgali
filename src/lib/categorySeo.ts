@@ -37,33 +37,38 @@ export interface CategorySeo {
 
 const BED_SEO: Record<string, CategorySeo> = {
   "loft-beds": {
-    seoTitle: "Loft Beds Canada - Solid Wood Twin & Full | Forgali",
+    seoTitle: "Loft Beds Canada - Twin, Full & Queen | Forgali",
     seoDescription:
-      "26 solid wood loft beds from $544: low lofts about 50 inches high and high lofts about 68 inches, with a desk, bookcase, stairs or slide. Free shipping.",
+      "Loft beds in Twin, Full and Queen with open floor underneath for a desk, a dresser or a sofa. Ladder or staircase. Free shipping and 30-day returns.",
     h1: "Loft Beds",
-    lead: "Solid wood loft beds that free up the floor for a desk, shelves or storage.",
-    intro: "A loft bed lifts one bed off the floor so the space underneath can do a second job: storage, a play area, a reading corner or a desk. These 26 are solid wood, most of them solid New Zealand pine with low-VOC finishes.\n\nThe main choice is height. A low loft keeps the mattress within reach from the floor, and a high loft clears enough room underneath for a desk or a dresser. After that, choose a ladder or a staircase, and whether you want a desk, a bookcase or a slide built in.",
+    lead: "Loft beds that free up the floor for a desk, shelves or a place to sit.",
+    intro: "A loft bed lifts one bed high enough to use the floor underneath, so a small room can hold a desk, a dresser or a sofa without giving up the bed. Sizes run from Twin and Twin XL to Full and Queen.\n\nMost of our loft beds have solid wood frames, mainly pine, with low-VOC finishes. The Lane lofts are high-grade plywood, and some of the others pair pine with engineered wood or melamine parts. Start with the mattress size, then choose a ladder or a staircase, and whether you want a desk included.",
     sections: [
       {
-        h2: "Low loft or high loft?",
-        body: "The 16 low loft beds stand 34.75 to 50.3 inches high and start at $544. They are all Twin, and they suit a younger child or a room with a lower ceiling. The 10 high loft beds stand 68.25 to 70 inches high and start at $662, in Twin and Full, with enough height underneath for a desk, a dresser or a lounge area.",
+        h2: "How much room is there under a loft bed?",
+        body: "The Peyton lofts have 51.5 inches of height under the bed, the Parker lofts 53.25, the Harbor lofts 54.25 and the Lane lofts about 57. That is enough for a desk and a chair: the Harbor desk, for example, is 29.75 inches high.",
         links: [
-          { label: "Low loft beds", href: "/category/loft-beds?subcategory=low-loft" },
           { label: "High loft beds", href: "/category/loft-beds?subcategory=high-loft" },
-          { label: "Low loft or high loft: ceiling height and what fits underneath", href: "/blog/low-loft-or-high-loft-ceiling-height-and-what-fits-underneath" },
         ],
       },
       {
         h2: "Loft beds with a desk",
-        body: "Nine loft beds come with a desk or can be ordered with one, from $697. The Twin low loft with desk has a pull-out desk, and larger models add bookcases or dressers. On the Twin high loft with desk, the desk attaches to the outside of the bed, so the bed and the desk share one footprint.",
+        body: "The Harbor and Rustic lofts come with a desk, and the Modern Farmhouse loft can be ordered with one. The Parker and Peyton lofts are available with a wraparound desk that has two storage shelves on each side.",
         links: [
           { label: "Loft beds with a desk", href: "/category/loft-beds?subcategory=loft-with-desk" },
-          { label: "Loft beds with a slide", href: "/category/loft-beds?subcategory=loft-with-slide" },
         ],
       },
       {
-        h2: "Twin and Full loft beds",
-        body: "Twenty-three of the loft beds are Twin. Three high loft beds are Full, from $1,009: the Full high loft with bookcase, the Mid-Century Modern Full high loft, and the Full high loft with bookcase and desk. The Full lofts are 70 to 75 inches wide, so check the wall you plan to use.",
+        h2: "Loft beds with stairs",
+        body: "The Peyton Loft Bed with Stairs is Full size, with three storage cubbies in the staircase, and the stairs can go on either end. It is 100.75 inches long. The Lane loft with stairs comes in Twin XL and Queen, with storage built into the steps, and is 102.75 inches long. Measure the wall before you choose a staircase.",
+        links: [
+          { label: "Peyton Loft Bed with Stairs, Full", href: "/product/peyton-loft-bed-with-stairs-full" },
+          { label: "Lane Loft Bed with Stairs, Queen", href: "/product/lane-loft-bed-with-stairs-queen" },
+        ],
+      },
+      {
+        h2: "Full, Queen and Twin XL loft beds",
+        body: "Full loft beds are 56.75 to 75.25 inches wide, depending on the frame. The Lane is a loft bed for adults: Twin XL at 41 inches wide, or Queen at 62.25 inches wide.",
         links: [
           { label: "Bunk beds", href: "/category/bunk-beds" },
           { label: "Single beds", href: "/category/single-beds" },
@@ -71,29 +76,29 @@ const BED_SEO: Record<string, CategorySeo> = {
       },
       {
         h2: "How tall is a loft bed?",
-        body: "Low loft beds are about 50 inches high and high loft beds about 68 inches. Under a standard 8-foot ceiling, which is 96 inches, a 50-inch low loft leaves about 46 inches above the frame and a 68.5-inch high loft leaves 27.5 inches. Measure your ceiling before choosing a high loft.",
+        body: "Our loft beds are 67.75 to 72.75 inches high overall. Under a standard 8-foot ceiling, which is 96 inches, that leaves about 23 to 28 inches above the frame. Measure your ceiling first.",
       },
     ],
     faqs: [
-      { q: "How tall is a loft bed?", a: "The low loft beds here are 34.75 to 50.3 inches high and the high loft beds are 68.25 to 70 inches." },
-      { q: "What ceiling height do you need for a loft bed?", a: "A 68.5-inch high loft leaves 27.5 inches between the top of the frame and a standard 96-inch ceiling. A 50-inch low loft leaves about 46 inches, which is the better choice under a lower ceiling." },
-      { q: "How much weight does a loft bed hold?", a: "Most of the loft beds list a 400 lb weight capacity. Check the product page for the model you choose." },
-      { q: "Do you have Full size loft beds?", a: "Yes. Three of the high loft beds are Full size, from $1,009. All of the low loft beds are Twin." },
-      { q: "Do loft beds need a box spring?", a: "No. Slats are included, so the mattress sits directly on the frame." },
+      { q: "How tall is a loft bed?", a: "The loft beds here are 67.75 to 72.75 inches high overall." },
+      { q: "What ceiling height do you need for a loft bed?", a: "Under a standard 96-inch ceiling, a 68.5-inch loft bed leaves 27.5 inches above the frame. The tallest, at 72.75 inches, leaves 23.25." },
+      { q: "How much weight does a loft bed hold?", a: "Most of the loft beds list a 400 lb weight capacity. The Lane lofts are tested to hold up to 800 lbs." },
+      { q: "Do you have Full and Queen loft beds?", a: "Yes. Loft beds come in Twin, Twin XL, Full and Queen." },
+      { q: "Do loft beds need a box spring?", a: "Most do not. Where slats are included, the mattress sits directly on them. The product page lists what comes with each bed." },
       { q: "Is shipping free?", a: "Yes. Every loft bed ships free, with 30-day returns on unused items." },
     ],
   },
   "bunk-beds": {
     seoTitle: "Bunk Beds Canada - Solid Wood Twin, Full & Queen | Forgali",
     seoDescription:
-      "Solid wood bunk beds in twin over twin, twin over full, full over full and queen, with stairs, storage or a trundle. Free shipping and 30-day returns.",
+      "Solid wood bunk beds in twin over twin, twin over full, full over full and queen, with storage, a desk or a trundle. Free shipping and 30-day returns.",
     h1: "Bunk Beds Canada",
-    lead: "Solid wood bunk beds in every size, with stairs, storage and trundle options.",
-    intro: "These 61 bunk beds are solid wood, most of them solid New Zealand pine, with low-VOC finishes. Sizes run from twin over twin for a shared bedroom up to queen over queen for teens, adults and guest rooms, and most of them list a 400 lb weight capacity per bed.\n\nChoose by size, by height and by how you get to the top bunk: a ladder on the front, a ladder on the end, or a staircase. Trundle and storage versions use the space under the bottom bunk, and L-shaped bunk beds fit into a corner.",
+    lead: "Solid wood bunk beds in every size, with storage, desk and trundle options.",
+    intro: "A bunk bed stacks two beds in the floor space of one. Ours run from twin over twin for a shared bedroom up to queen over queen for teens, adults and guest rooms.\n\nMost have solid wood frames, mainly pine, with low-VOC finishes. The Lane bunk beds are high-grade plywood, and some of the others pair pine with engineered wood or melamine parts. Choose the size first, then the layout: a straight bunk bed against one wall, or an L-shaped bunk bed in a corner.",
     sections: [
       {
         h2: "Bunk beds by size",
-        body: "There are 30 twin over twin bunk beds, from $656, and 22 twin over full bunk beds, from $893, with a full size bed on the bottom. The two full over full bunk beds start at $1,265. Seven queen bunk beds, from $1,186, come as twin XL over queen, full over queen and queen over queen. A standard twin over twin is about 81.5 inches long and 42.5 inches wide, and a twin over full is about 57.5 inches wide.",
+        body: "The Classic Twin over Twin is 81.5 inches long and 42.5 inches wide. A twin over full is about 58 inches wide and gives the lower sleeper a full size bed. Full over full keeps both beds full size. Queen bunk beds come as twin over queen, twin XL over queen and queen over queen.",
         links: [
           { label: "Twin over twin bunk beds", href: "/category/bunk-beds?subcategory=twin-over-twin" },
           { label: "Twin over full bunk beds", href: "/category/bunk-beds?subcategory=twin-over-full" },
@@ -103,99 +108,99 @@ const BED_SEO: Record<string, CategorySeo> = {
       },
       {
         h2: "Wooden bunk beds in white, natural and wood tones",
-        body: "The frames are solid pine, most of them knot-free New Zealand pine. The classic bunk beds come in White, Grey, Natural, Espresso, Clay, Blue, Pecan and Walnut, depending on the model. The Modern Farmhouse bunk beds come in Driftwood, White Wash, Barnwood Brown and Pecan, and the Mid-Century Modern bunk beds pair white with a wood tone.",
+        body: "The Classic bunk beds come in White, Blue, Natural, Pecan and Walnut, depending on the model. The Modern Farmhouse and Rustic bunk beds have a textured finish, mostly in Driftwood and White Wash. The Harbor bunk beds come in Blonde or Pecan, and the Mid-Century Modern bunk beds pair white with a wood tone.",
       },
       {
-        h2: "Bunk beds with stairs, a trundle or storage",
-        body: "Nineteen bunk beds have a staircase in place of the ladder, from $955. Nine have a trundle, from $963, which is a third bed that pulls out from under the bottom bunk. Nine have storage, from $1,069, in drawers under the bottom bunk or built into the staircase.",
+        h2: "Bunk beds with a trundle, storage or a desk",
+        body: "A trundle is a third bed that rolls out from under the bottom bunk. Storage models use the same space for drawers. Several L-shaped bunk beds come with a desk or a bookcase.",
         links: [
-          { label: "Bunk beds with stairs", href: "/category/bunk-beds?subcategory=with-stairs" },
+          { label: "Bunk beds with a trundle", href: "/category/bunk-beds?subcategory=with-trundle" },
           { label: "L-shaped bunk beds", href: "/category/bunk-beds?subcategory=l-shaped" },
         ],
       },
       {
         h2: "How tall is a bunk bed?",
-        body: "The standard bunk beds here are 63.25 to 70 inches high overall, and 65 inches is the most common height. Under a standard 8-foot ceiling, which is 96 inches, a 65-inch bunk bed leaves 31 inches above the frame. The 12 low bunk beds are 48.25 to 50.5 inches high, which leaves about 46 inches and suits a lower ceiling.",
+        body: "Our bunk beds are 63.25 to 72.75 inches high overall. Under a standard 8-foot ceiling, which is 96 inches, a 65-inch bunk bed leaves 31 inches above the frame. The Lane, the tallest, leaves 23.25.",
         links: [
-          { label: "Low bunk beds", href: "/category/bunk-beds?subcategory=low-bunk" },
           { label: "Loft beds", href: "/category/loft-beds" },
         ],
       },
     ],
     faqs: [
-      { q: "How tall is a bunk bed?", a: "63.25 to 70 inches overall for the standard bunk beds here, and 48.25 to 50.5 inches for the low bunk beds." },
-      { q: "Will a bunk bed fit under an 8-foot ceiling?", a: "Yes. A 65-inch bunk bed leaves 31 inches between the top of the frame and a 96-inch ceiling. For more room on the top bunk, a low bunk bed leaves about 46 inches." },
-      { q: "How much weight does a bunk bed hold?", a: "Most of the bunk beds list a 400 lb weight capacity per bed. Check the product page for the model you choose." },
-      { q: "Do you have queen bunk beds?", a: "Yes. Seven bunk beds have a queen on the bottom, from $1,186: twin XL over queen, full over queen and queen over queen." },
-      { q: "Which bunk beds have a trundle?", a: "Nine of them, from $963, in twin over twin and twin over full. The trundle is a third bed that pulls out from under the bottom bunk." },
+      { q: "How tall is a bunk bed?", a: "The bunk beds here are 63.25 to 72.75 inches high overall." },
+      { q: "Will a bunk bed fit under an 8-foot ceiling?", a: "Yes. A 65-inch bunk bed leaves 31 inches between the top of the frame and a 96-inch ceiling." },
+      { q: "How much weight does a bunk bed hold?", a: "Most of the bunk beds list a 400 lb weight capacity per bed. The Lane bunk beds are tested to hold up to 800 lbs per bed." },
+      { q: "Do you have queen bunk beds?", a: "Yes, with a queen on the bottom or on both levels: twin over queen, twin XL over queen and queen over queen." },
+      { q: "Which bunk beds have a trundle?", a: "Trundle bunk beds come in twin over twin and twin over full. The trundle is a third bed that rolls out from under the bottom bunk." },
       { q: "Is shipping free?", a: "Yes. Every bunk bed ships free, with 30-day returns on unused items." },
     ],
   },
   "single-beds": {
-    seoTitle: "Single Beds Canada - Solid Wood Twin, Full & Queen | Forgali",
+    seoTitle: "Single Beds Canada - Twin, Full, Queen & King | Forgali",
     seoDescription:
-      "24 solid wood single bed frames in Twin, Full and Queen from $268: platform, panel, upholstered, storage and trundle beds. Free shipping and 30-day returns.",
+      "Single bed frames in Twin, Full, Queen and King: platform, panel, canopy, upholstered, storage and trundle beds. Free shipping and 30-day returns.",
     h1: "Single Beds Canada",
-    lead: "Solid wood beds in Twin, Full and Queen, from simple platforms to storage and trundle frames.",
-    intro: "A single bed here is one bed frame on its own, as opposed to a bunk bed or a loft bed. In Canada, single is also another name for the twin size, and ten of these 24 beds are Twin. Nine are Full and five are Queen.\n\nMost of the frames are solid New Zealand pine with low-VOC finishes, and the slats are included. Styles run from a plain platform bed to panel headboards, house beds and chenille upholstered beds.",
+    lead: "Bed frames in Twin, Full, Queen and King, from simple platforms to canopy and upholstered beds.",
+    intro: "A single bed here is one bed frame on its own, as opposed to a bunk bed or a loft bed. In Canada, single is also another name for the twin size, and these beds come in Twin, Full, Queen and King.\n\nMost of the frames are solid pine, some with engineered wood parts. The Hadley beds have an engineered wood frame under the upholstery. Styles run from a plain platform bed to panel headboards, canopy frames, woven rattan and chenille.",
     sections: [
       {
         h2: "Is a single bed the same as a twin bed?",
-        body: "Yes. Single and twin are two names for the same mattress size, 38 or 39 inches wide and 75 inches long. The Twin bed frames here are about 78 to 82 inches long and 42 to 44 inches wide, and start at $310 for the Classic twin floor bed and $331 for the Mid-Century Modern twin bed.",
+        body: "Yes. Single and twin are two names for the same mattress size, 38 or 39 inches wide and 75 inches long. Our Twin bed frames are 78.5 to 81.5 inches long and 42 to 44.25 inches wide.",
         links: [
           { label: "Platform beds", href: "/category/single-beds?subcategory=platform" },
-          { label: "Toddler and floor beds", href: "/category/single-beds?subcategory=floor-bed" },
-          { label: "House beds", href: "/category/single-beds?subcategory=house-bed" },
         ],
       },
       {
-        h2: "Single bed frames in Full and Queen",
-        body: "The nine Full bed frames start at $268 for the Full size platform bed and are about 57.5 to 59.25 inches wide. The five Queen bed frames start at $304 for the Queen size platform bed and are about 62 to 66 inches wide. Both sizes come as a plain platform, with a panel headboard, or in Mid-Century Modern and Modern Farmhouse styles.",
+        h2: "Bed frames in Full, Queen and King",
+        body: "Full bed frames are 56.25 to 62.25 inches wide, Queen frames 62.25 to 68.5 inches and King frames 78.25 to 84.25 inches. The Ashland, Elio, Hadley, Harbor, Haven, Linea and Sera beds all come in King.",
+      },
+      {
+        h2: "Canopy, rattan and upholstered beds",
+        body: "The Haven and Harbor canopy beds stand 79.5 and 75.5 inches high, so check your ceiling and any light fixture above the bed. The Elio has a woven rattan headboard. The Ashland, Hadley, Kenzie, Nicholas and Modern Upholstered beds are covered in chenille that spot cleans with a damp cloth.",
+        links: [
+          { label: "Haven Canopy Bed, Queen", href: "/product/haven-canopy-bed-queen" },
+          { label: "Elio Bed, Queen", href: "/product/elio-bed-queen" },
+          { label: "Ashland Bed, Queen", href: "/product/ashland-bed-queen" },
+        ],
       },
       {
         h2: "Single beds with storage or a trundle",
-        body: "For storage under the bed, there is the Twin bed with slatted headboard and storage at $699, the Full platform bed with storage drawers at $739, and the Kenzie and Nicholas upholstered beds with storage, from $570. The Modern Farmhouse Twin and Full panel beds can be ordered with storage or a trundle. The Twin size trundle bed, at $636, is a pull-out second bed sold on its own.",
+        body: "For drawers under the bed, look at the Peyton beds with storage in Twin and Full, the Rustic beds with storage in Full, and the Classic and Panel beds with storage in Queen. For a spare bed, the Rustic beds in Full, the Lind daybed and the Morgan daybed come with a twin trundle.",
         links: [
           { label: "Trundle beds", href: "/category/single-beds?subcategory=trundle-bed" },
-          { label: "Bunk beds with a trundle", href: "/category/bunk-beds" },
+          { label: "Bunk beds with a trundle", href: "/category/bunk-beds?subcategory=with-trundle" },
         ],
-      },
-      {
-        h2: "Upholstered single beds",
-        body: "The Kenzie and Nicholas beds have chenille upholstery on a solid pine and engineered wood frame, in Twin and Full, from $522. Kenzie comes in Dusty Rose or Cream, and Nicholas in Navy, Cream or Green.",
       },
     ],
     faqs: [
       { q: "Is a single bed the same as a twin?", a: "Yes. Both names mean a mattress 38 or 39 inches wide and 75 inches long." },
-      { q: "What sizes do the single beds come in?", a: "Twin, Full and Queen. Ten are Twin from $310, nine are Full from $268 and five are Queen from $304." },
-      { q: "Do the beds need a box spring?", a: "No. Slats are included with the frame, so the mattress sits directly on them." },
-      { q: "How much weight does a single bed hold?", a: "Several of the frames list a 400 lb weight capacity. Check the product page for the model you choose." },
-      { q: "Which single beds have storage?", a: "The Twin bed with slatted headboard and storage, the Full platform bed with storage drawers, the Kenzie and Nicholas upholstered beds with storage, and the Modern Farmhouse panel beds ordered with the storage option." },
+      { q: "What sizes do the single beds come in?", a: "Twin, Full, Queen and King. Not every style comes in every size, so check the product page." },
+      { q: "Do the beds need a box spring?", a: "Most do not. Where slats are included, the mattress sits directly on them. The product page lists what comes with each bed." },
+      { q: "How much weight does a single bed hold?", a: "Many of the frames list a 400 lb weight capacity, and some list more. Check the product page for the bed you choose." },
+      { q: "Which single beds have storage?", a: "The Peyton, Rustic, Classic and Panel beds with storage, the Kenzie and Nicholas upholstered beds with storage, and the Modern Upholstered bed ordered with drawers." },
       { q: "Is shipping free?", a: "Yes. Every bed ships free, with 30-day returns on unused items." },
     ],
   },
   "bedroom": {
     seoTitle: "Solid Wood Beds Canada - Bunk, Loft & Single | Forgali",
     seoDescription:
-      "111 solid wood beds from $268: 61 bunk beds, 26 loft beds and 24 single beds in Twin, Full and Queen. Free shipping and 30-day returns.",
+      "Solid wood beds from Twin to King: bunk beds, loft beds, platform, canopy and upholstered beds, plus dressers and nightstands. Free shipping and 30-day returns.",
     h1: "Solid Wood Beds",
     lead: "Solid wood bunk beds, loft beds and single beds, built to last.",
-    intro: "The bedroom range is 111 solid wood beds: 61 bunk beds, 26 loft beds and 24 single beds. Most of the frames are solid New Zealand pine with low-VOC finishes, and slats are included, so a mattress goes straight on the frame.\n\nStart with the type of bed, then the size. Bunk beds sleep two or three in one footprint, loft beds free up the floor under one bed, and single beds run from a plain platform frame to panel, house and upholstered styles.",
+    intro: "Start with the type of bed, then the size. Bunk beds sleep two or three in one footprint, loft beds free up the floor under one bed, and single beds run from a plain platform frame to canopy, panel and upholstered styles.\n\nMost of the frames are solid pine, some with engineered wood parts. The Lane bunk and loft beds are high-grade plywood, and the upholstered Hadley beds have an engineered wood frame. The product page lists the materials for each bed.",
     sections: [
       {
         h2: "Shop by bed type",
-        body: "Bunk beds start at $656, from twin over twin up to queen over queen, with stairs, trundle and storage options. Loft beds start at $544, in low and high heights, with desk, bookcase and slide options. Single beds start at $268 in Twin, Full and Queen.",
+        body: "Bunk beds go from twin over twin up to queen over queen, with trundle, storage and desk options. Loft beds come in Twin, Twin XL, Full and Queen, with a ladder or a staircase. Single beds come in Twin, Full, Queen and King.",
         links: [
           { label: "Bunk beds", href: "/category/bunk-beds" },
           { label: "Loft beds", href: "/category/loft-beds" },
           { label: "Single beds", href: "/category/single-beds" },
-          { label: "Low bunk beds", href: "/category/bunk-beds?subcategory=low-bunk" },
-          { label: "Low loft beds", href: "/category/loft-beds?subcategory=low-loft" },
         ],
       },
       {
-        h2: "Solid wood beds in Twin, Full and Queen",
-        body: "Twin is the most common size across the range. Full is available in single beds from $268, in twin over full and full over full bunk beds, and in three high loft beds. Queen is available in five single beds from $304 and in seven bunk beds with a queen on the bottom, from $1,186.",
+        h2: "Beds in Twin, Full, Queen and King",
+        body: "Twin and Full are available in every type of bed. Queen comes in single beds, in the Lane loft bed, and in bunk beds with a queen on the bottom or on both levels. King comes in single beds.",
         links: [
           { label: "Twin over full bunk beds", href: "/category/bunk-beds?subcategory=twin-over-full" },
           { label: "Queen bunk beds", href: "/category/bunk-beds?subcategory=queen-bunk" },
@@ -203,7 +208,7 @@ const BED_SEO: Record<string, CategorySeo> = {
       },
       {
         h2: "Dressers, nightstands and mattresses",
-        body: "To finish the room, there are dressers and storage pieces, nightstands from $333, a desk and bookcases, plus four mattresses from $379.",
+        body: "To finish the room, there are dressers, nightstands, under-bed storage drawers, a desk and mattresses.",
         links: [
           { label: "Bedroom storage and nightstands", href: "/category/accessories" },
           { label: "Mattresses", href: "/category/mattresses" },
@@ -211,251 +216,143 @@ const BED_SEO: Record<string, CategorySeo> = {
       },
     ],
     faqs: [
-      { q: "Are the beds solid wood?", a: "Most of the frames are solid New Zealand pine with low-VOC finishes. The Mid-Century Modern beds pair solid wood with white melamine panels, and the upholstered beds have chenille over a pine and engineered wood frame." },
-      { q: "What sizes do the beds come in?", a: "Twin, Full and Queen, depending on the bed. Twin XL over queen is also available in the bunk beds." },
-      { q: "How much weight do the beds hold?", a: "Most of the bunk and loft beds list a 400 lb weight capacity per bed. Check the product page for the model you choose." },
-      { q: "Do the beds need a box spring?", a: "No. Slats are included with the frame." },
+      { q: "Are the beds solid wood?", a: "Most of the frames are solid pine, some with engineered wood or melamine parts. The Lane beds are high-grade plywood, and the Hadley beds have an engineered wood frame. The product page lists the materials for each bed." },
+      { q: "What sizes do the beds come in?", a: "Twin, Twin XL, Full, Queen and King, depending on the bed." },
+      { q: "How much weight do the beds hold?", a: "Most of the bunk and loft beds list a 400 lb weight capacity per bed. The Lane bunk and loft beds are tested to hold up to 800 lbs." },
+      { q: "Do the beds need a box spring?", a: "Most do not. Where slats are included, the mattress sits directly on them. The product page lists what comes with each bed." },
       { q: "Is shipping free?", a: "Yes. Every bed ships free, with 30-day returns on unused items." },
     ],
   },
-  "loft-beds|low-loft": {
-    seoTitle: "Low Loft Beds Canada - Solid Wood Twin | Forgali",
-    seoDescription:
-      "16 solid wood twin low loft beds, 35 to 50 inches high, with a ladder, stairs, slide, desk or storage, from $544. Free shipping and 30-day returns.",
-    h1: "Low Loft Beds",
-    lead: "Low loft beds that keep the climb short and leave room underneath.",
-    intro: "A low loft bed raises one twin bed about four feet off the floor. That is high enough to use the space underneath for storage, a play area or a desk, and low enough for a younger child to climb into and for a parent to reach the mattress.\n\nAll 16 low loft beds here are Twin size and solid wood, most of them solid New Zealand pine. Choose an angled ladder, a staircase, a slide, a pull-out desk, bookcases, or curtains that close off the space below.",
-    sections: [
-      {
-        h2: "How tall is a low loft bed?",
-        body: "Most of the low loft beds stand 48.25 to 50.3 inches high overall. The Play and Store low loft is 41.5 inches and the Soren ultra low loft is 34.75 inches, the lowest in the range. The slide models list more than 33 inches of height under the bed. The high loft beds, for comparison, are 68 to 70 inches.",
-        links: [
-          { label: "High loft beds", href: "/category/loft-beds?subcategory=high-loft" },
-          { label: "Ceiling height and what fits underneath", href: "/blog/low-loft-or-high-loft-ceiling-height-and-what-fits-underneath" },
-        ],
-      },
-      {
-        h2: "Twin low loft beds with stairs, a slide or a desk",
-        body: "Four low lofts have a staircase, from $771, and three have a slide, from $642. Three have a desk: the twin low loft with desk at $697, with a desk and bookcases at $1,216, and with a desk and two dressers at $2,291. The plain twin low loft with angled ladder is the lowest price, at $544.",
-        links: [
-          { label: "Loft beds with a desk", href: "/category/loft-beds?subcategory=loft-with-desk" },
-          { label: "Loft beds with a slide", href: "/category/loft-beds?subcategory=loft-with-slide" },
-          { label: "Low bunk beds", href: "/category/bunk-beds?subcategory=low-bunk" },
-        ],
-      },
-      {
-        h2: "Is there a full size low loft bed?",
-        body: "Not in this range. Every low loft bed here is Twin. The Full size loft beds are the three full high lofts, about 68 inches high, from $1,009.",
-        links: [
-          { label: "All loft beds", href: "/category/loft-beds" },
-        ],
-      },
-    ],
-    faqs: [
-      { q: "How tall is a low loft bed?", a: "48.25 to 50.3 inches overall for most models here, 41.5 inches for the Play and Store low loft and 34.75 inches for the Soren ultra low loft." },
-      { q: "Will a low loft bed fit under an 8-foot ceiling?", a: "Yes. A 50-inch low loft leaves about 46 inches between the top of the frame and a 96-inch ceiling." },
-      { q: "Do low loft beds come in Full size?", a: "No. All 16 low loft beds are Twin. Full size is available in three of the high loft beds." },
-      { q: "How much weight does a low loft bed hold?", a: "Most of the low loft beds list a 400 lb weight capacity. Check the product page for the model you choose." },
-      { q: "What mattress fits a low loft bed?", a: "A standard twin mattress. Several models list 14-inch guardrails and recommend a mattress 8 inches thick or less, so check the product page for yours. No box spring is needed because the slats are included." },
-      { q: "Is shipping free?", a: "Yes. Every loft bed ships free, with 30-day returns on unused items." },
-    ],
-  },
-  "loft-beds|mid-loft": {
-    seoTitle: "Mid Loft Beds - Solid Wood Twin | Forgali",
-    seoDescription:
-      "Mid-height loft beds in solid wood, about 48 to 50 inches high, with room underneath for storage, play or a desk. 16 Twin models from $544. Free shipping.",
-    h1: "Mid Loft Beds",
-    lead: "Mid-height loft beds with usable space underneath.",
-    intro: "A mid loft sits between a floor-level bed and a full-height loft. The loft beds at this height here stand about 48 to 50 inches overall, tall enough to use the space underneath for storage, play or a pull-out desk, and low enough to reach the mattress from the floor. They are the same 16 Twin beds listed as low loft beds.",
-    sections: [
-      {
-        h2: "Mid loft or high loft?",
-        body: "A mid-height loft about 50 inches high leaves about 46 inches above the frame under a standard 96-inch ceiling. A high loft, at 68.25 to 70 inches, gives more room underneath for a desk or dresser and leaves about 27 inches above the frame.",
-        links: [
-          { label: "Low loft beds", href: "/category/loft-beds?subcategory=low-loft" },
-          { label: "High loft beds", href: "/category/loft-beds?subcategory=high-loft" },
-          { label: "Ceiling height and what fits underneath", href: "/blog/low-loft-or-high-loft-ceiling-height-and-what-fits-underneath" },
-        ],
-      },
-    ],
-    faqs: [
-      { q: "How tall is a mid loft bed?", a: "The mid-height loft beds here are about 48 to 50 inches high overall. A few lower models are 41.5 and 34.75 inches." },
-      { q: "What size are the mid loft beds?", a: "All 16 are Twin. Full size is available in three of the high loft beds." },
-      { q: "Is shipping free?", a: "Yes. Every loft bed ships free, with 30-day returns on unused items." },
-    ],
-  },
   "loft-beds|high-loft": {
-    seoTitle: "High Loft Beds Canada - Solid Wood Twin & Full | Forgali",
+    seoTitle: "High Loft Beds Canada - Twin, Full & Queen | Forgali",
     seoDescription:
-      "10 solid wood high loft beds about 68 inches high, in Twin and Full, with bookcase and desk options, from $662. Free shipping and 30-day returns.",
+      "High loft beds about 68 to 73 inches tall in Twin, Twin XL, Full and Queen, with desk and staircase options. Free shipping and 30-day returns.",
     h1: "High Loft Beds",
-    lead: "High loft beds that leave the most room underneath for a desk, bookcase or seating.",
-    intro: "A high loft bed lifts the mattress to its tallest position, so the floor underneath is free for a desk, a dresser or a lounge area. These 10 stand 68.25 to 70 inches high, in solid wood, and each one lists a 400 lb weight capacity. Seven are Twin and three are Full.",
+    lead: "High loft beds with room underneath for a desk, a bookcase or seating.",
+    intro: "A high loft bed lifts the mattress high enough that the floor underneath becomes usable space. Set up a desk, a dresser or a sofa below, and the room does two jobs. The high loft beds here come in Twin, Twin XL, Full and Queen.",
     sections: [
       {
         h2: "How tall is a high loft bed?",
-        body: "The high loft beds here are 68.25 to 70 inches high overall, and most are 68.5 inches. Under a standard 96-inch ceiling that leaves 27.5 inches above the frame, so measure your ceiling first. If it is lower than 8 feet, a low loft is the better fit.",
-        links: [
-          { label: "Low loft beds", href: "/category/loft-beds?subcategory=low-loft" },
-          { label: "Ceiling height and what fits underneath", href: "/blog/low-loft-or-high-loft-ceiling-height-and-what-fits-underneath" },
-        ],
+        body: "Overall height runs from 67.75 to 72.75 inches. Under a standard 96-inch ceiling, a 68.5-inch loft bed leaves 27.5 inches above the frame, and the 72.75-inch Lane leaves 23.25. Measure your ceiling first.",
       },
       {
-        h2: "High loft beds with a desk or a bookcase",
-        body: "The Twin high loft with bookcase starts at $662. With a desk, there is the Twin high loft with the desk option from $773, the Twin high loft with desk at $953, the Twin high loft with bookcase and desk at $955, and the Modern Farmhouse Twin high loft with the desk option from $934.",
+        h2: "How much height is under the bed?",
+        body: "The Peyton lofts have 51.5 inches under the bed, the Parker lofts 53.25, the Harbor lofts 54.25 and the Lane lofts about 57.",
         links: [
           { label: "Loft beds with a desk", href: "/category/loft-beds?subcategory=loft-with-desk" },
         ],
       },
       {
-        h2: "Full size high loft beds",
-        body: "Three high loft beds are Full size: the Full high loft with bookcase from $1,009, the Mid-Century Modern Full high loft at $1,136, and the Full high loft with bookcase and desk from $1,226. They are 70.25 to 75.25 inches wide.",
+        h2: "High loft beds for adults",
+        body: "The Lane loft is made for adults. It takes a Twin XL or Queen mattress up to 8 inches thick, is tested to hold up to 800 lbs, and comes with an angled ladder or a storage staircase.",
         links: [
+          { label: "Lane Loft Bed, Queen", href: "/product/lane-loft-bed-queen" },
+          { label: "Lane Loft Bed, Twin XL", href: "/product/lane-loft-bed-twin-xl" },
           { label: "All loft beds", href: "/category/loft-beds" },
         ],
       },
     ],
     faqs: [
-      { q: "How tall is a high loft bed?", a: "68.25 to 70 inches overall. Most of the high loft beds here are 68.5 inches." },
-      { q: "What ceiling height does a high loft bed need?", a: "A 68.5-inch high loft leaves 27.5 inches between the top of the frame and a standard 96-inch ceiling. Under a lower ceiling, choose a low loft bed." },
-      { q: "How much weight does a high loft bed hold?", a: "Each of the high loft beds lists a 400 lb weight capacity." },
-      { q: "Do high loft beds come in Full size?", a: "Yes. Three of the 10 are Full, from $1,009." },
+      { q: "How tall is a high loft bed?", a: "67.75 to 72.75 inches overall." },
+      { q: "What ceiling height does a high loft bed need?", a: "Under a standard 96-inch ceiling, a 68.5-inch loft bed leaves 27.5 inches above the frame. The 72.75-inch Lane leaves 23.25." },
+      { q: "How much weight does a high loft bed hold?", a: "Most list a 400 lb weight capacity. The Lane lofts are tested to hold up to 800 lbs." },
+      { q: "Do high loft beds come in Full and Queen?", a: "Yes. They come in Twin, Twin XL, Full and Queen." },
       { q: "Is shipping free?", a: "Yes. Every loft bed ships free, with 30-day returns on unused items." },
     ],
   },
   "loft-beds|loft-with-desk": {
     seoTitle: "Loft Beds With Desk Canada - Solid Wood | Forgali",
     seoDescription:
-      "Solid wood loft beds with a desk, in low and high heights, Twin and Full, from $697. Desk, bookcase and dresser combinations. Free shipping and 30-day returns.",
+      "Loft beds with a desk in Twin and Full: freestanding, wraparound and built-in desks under a solid wood frame. Free shipping and 30-day returns.",
     h1: "Loft Beds With Desk",
-    lead: "Loft beds with a built-in desk, so sleep and study share one footprint.",
-    intro: "A loft bed with a desk puts the bed and the study space in one footprint, which is the usual answer for a small or shared bedroom. Nine loft beds here come with a desk or can be ordered with one, in solid wood, alongside the bookcase lofts shown on this page.",
+    lead: "Loft beds with a desk, so sleep and study share one footprint.",
+    intro: "A loft bed with a desk puts the bed and the work space in one footprint, which is the usual answer for a small or shared bedroom. The loft beds here come in Twin and Full, most with solid pine frames, alongside the bookcase loft shown on this page.",
     sections: [
       {
-        h2: "Low loft beds with a desk",
-        body: "The Twin low loft with desk is $697 and has a pull-out desk under a bed about 50 inches high. The same bed comes with a desk and two bookcases at $1,216, or with a desk and two dressers at $2,291. The Modern Farmhouse Twin low loft can be ordered with a desk from $885.",
+        h2: "Twin loft beds with a desk",
+        body: "The Harbor loft comes with a freestanding desk 38 inches long. The Rustic loft includes a desk and measures 94.5 inches long. The Parker loft comes with a desk and bookcase or with a wraparound desk, and the Modern Farmhouse loft has a desk option.",
         links: [
-          { label: "Low loft beds", href: "/category/loft-beds?subcategory=low-loft" },
+          { label: "Harbor Loft Bed with Desk, Twin", href: "/product/harbor-loft-bed-with-desk-twin" },
+          { label: "Rustic Loft Bed with Desk, Twin", href: "/product/rustic-loft-bed-with-desk-twin" },
+          { label: "Parker Loft Bed with Wraparound Desk, Twin", href: "/product/parker-loft-bed-with-wraparound-desk-twin" },
         ],
       },
       {
-        h2: "High loft beds with a desk",
-        body: "The high lofts are about 68 inches high. The Twin high loft with the desk option starts at $773, and the Twin high loft with desk is $953, with a desk that attaches to the outside of the bed. The Twin high loft with bookcase and desk is $955. The Modern Farmhouse Twin high loft has a desk option from $934, and the Full high loft with bookcase and desk starts at $1,226.",
+        h2: "Full size loft beds with a desk",
+        body: "In Full, the Harbor desk is 53 inches long and stands on its own, so it can tuck under the bed or face the window. The Peyton has a wraparound desk with two storage shelves on each side. The Full high loft with bookcase and desk is the widest, at 75.25 inches.",
         links: [
-          { label: "High loft beds", href: "/category/loft-beds?subcategory=high-loft" },
+          { label: "Harbor Loft Bed with Desk, Full", href: "/product/harbor-loft-bed-with-desk-full" },
+          { label: "Peyton Loft Bed with Wraparound Desk, Full", href: "/product/peyton-loft-bed-with-wraparound-desk-full" },
+        ],
+      },
+      {
+        h2: "Is there room to sit at the desk?",
+        body: "The Harbor lofts have 54.25 inches of height under the bed, the Parker lofts 53.25 and the Peyton lofts 51.5. The Harbor desk is 29.75 inches high.",
+        links: [
+          { label: "All loft beds", href: "/category/loft-beds" },
           { label: "Desks", href: "/category/accessories?subcategory=desks" },
         ],
       },
     ],
     faqs: [
-      { q: "Which loft beds have a desk?", a: "Nine: four low lofts and five high lofts, from $697 for the Twin low loft with desk." },
-      { q: "Is there a Full size loft bed with a desk?", a: "Yes. The Full high loft with bookcase and desk, from $1,226." },
-      { q: "How tall is a loft bed with a desk?", a: "The low lofts with a desk are about 48 to 50 inches high and the high lofts are 68.5 to 70 inches." },
-      { q: "How much weight does a loft bed with a desk hold?", a: "Most of the loft beds list a 400 lb weight capacity. Check the product page for the model you choose." },
+      { q: "Which loft beds have a desk?", a: "The Harbor, Rustic and Parker lofts come with a desk. The Peyton is available with a wraparound desk, the Modern Farmhouse has a desk option, and there is a Full high loft with a bookcase and desk." },
+      { q: "Is there a Full size loft bed with a desk?", a: "Yes. The Harbor and Peyton lofts both come in Full with a desk, and so does the Full high loft with bookcase and desk." },
+      { q: "How tall is a loft bed with a desk?", a: "67.75 to 70 inches overall." },
+      { q: "How much weight does a loft bed with a desk hold?", a: "These loft beds list a 400 lb weight capacity." },
       { q: "Is shipping free?", a: "Yes. Every loft bed ships free, with 30-day returns on unused items." },
-    ],
-  },
-  "bunk-beds|low-bunk": {
-    seoTitle: "Low Bunk Beds Canada - Solid Wood, Twin & Full | Forgali",
-    seoDescription:
-      "12 solid wood low bunk beds about 50 inches high, in twin over twin and twin over full, with a ladder or stairs, from $656. Free shipping and 30-day returns.",
-    h1: "Low Bunk Beds",
-    lead: "Low bunk beds with a shorter climb, made for rooms with lower ceilings.",
-    intro: "A low bunk bed, sometimes called a lowline bunk bed, stacks two beds in a frame about 50 inches high, where the standard bunk beds in the range stand 63 to 70 inches. The top bunk is easier to climb into and easier to make, the frame fits under a lower ceiling, and the bottom bed sits close to the floor.\n\nThese 12 low bunks are solid wood, most of them solid New Zealand pine. Ten are twin over twin and two are twin over full. Choose a ladder on the front or on the end, a staircase, an L-shaped layout, or curtains that turn the bottom bunk into a hideaway.",
-    sections: [
-      {
-        h2: "How low is a low bunk bed?",
-        body: "The low bunk beds here stand 48.25 to 50.5 inches high overall, more than a foot lower than a standard bunk bed. On most of the Max & Lily low bunks the bottom bed sits about 2 inches off the floor and the top bunk has guardrails about 14 inches tall. That lower height is why a low bunk is the usual first bunk bed for younger children.",
-        links: [
-          { label: "All bunk beds", href: "/category/bunk-beds" },
-          { label: "Twin over twin bunk beds", href: "/category/bunk-beds?subcategory=twin-over-twin" },
-          { label: "Low loft beds", href: "/category/loft-beds?subcategory=low-loft" },
-        ],
-      },
-      {
-        h2: "Low bunk beds for low ceilings and small rooms",
-        body: "A standard 8-foot ceiling is 96 inches, so a 50-inch low bunk leaves about 46 inches between the top of the frame and the ceiling. The classic twin over twin low bunk measures 81.5 by 54.25 inches. For a narrow room, the ladder-on-end low bunk is 42.8 inches wide and 89.8 inches long, and the Modern Farmhouse low bunk is 43.5 inches wide, so either one sits flat along a wall.",
-        links: [
-          { label: "Ceiling height and what fits under a loft", href: "/blog/low-loft-or-high-loft-ceiling-height-and-what-fits-underneath" },
-        ],
-      },
-      {
-        h2: "Low bunk beds with stairs",
-        body: "Four of the low bunks have a staircase in place of the ladder, from $955. Stairs are easier to climb than rungs, and the staircase on the twin over twin and twin over full models has storage built in. Allow for the extra length: the twin over twin low bunk with staircase is 99.5 inches long and 42.5 inches wide.",
-        links: [
-          { label: "Bunk beds with stairs", href: "/category/bunk-beds?subcategory=with-stairs" },
-          { label: "L-shaped bunk beds", href: "/category/bunk-beds?subcategory=l-shaped" },
-        ],
-      },
-      {
-        h2: "Twin over twin or twin over full?",
-        body: "Ten of the 12 low bunks are twin over twin, from $656. The two twin over full low bunks, from $899, put a full size bed on the bottom for an older child or a guest, and are about 56 inches wide.",
-        links: [
-          { label: "Twin over full bunk beds", href: "/category/bunk-beds?subcategory=twin-over-full" },
-        ],
-      },
-    ],
-    faqs: [
-      { q: "How tall is a low bunk bed?", a: "The low bunk beds in this range are 48.25 to 50.5 inches high overall. The standard height bunk beds are 63 to 70 inches." },
-      { q: "What is a lowline bunk bed?", a: "Lowline is another name for a low bunk bed: a bunk with a shorter frame, about 50 inches high here, and a bottom bed that sits close to the floor." },
-      { q: "Will a low bunk bed fit under an 8-foot ceiling?", a: "Yes. A low bunk about 50 inches high leaves about 46 inches between the top of the frame and a 96-inch ceiling." },
-      { q: "How much weight does a low bunk bed hold?", a: "Most of the low bunk beds list a 400 lb weight capacity per bed. Check the product page for the model you choose." },
-      { q: "Do low bunk beds need a box spring?", a: "No. Slat rolls are included, and the mattresses sit directly on the slats." },
-      { q: "Is shipping free?", a: "Yes. Every bunk bed ships free, with 30-day returns on unused items." },
     ],
   },
   "bunk-beds|twin-over-twin": {
     seoTitle: "Twin Over Twin Bunk Beds Canada - Solid Wood | Forgali",
     seoDescription:
-      "Solid wood twin over twin bunk beds at standard and low heights, with a ladder, stairs, storage drawers or a trundle. Free shipping and 30-day returns.",
+      "Solid wood twin over twin bunk beds: straight or L-shaped, with storage drawers, a trundle or a desk. Free shipping and 30-day returns.",
     h1: "Twin Over Twin Bunk Beds",
     lead: "Two twin beds stacked in the floor space of one.",
-    intro: "A twin over twin bunk bed stacks two twin mattresses in one frame, which makes it the most compact way to sleep two in a shared room. The twin over twin bunk beds here are solid wood, most of them solid New Zealand pine with low-VOC finishes.\n\nStart with the height, then choose how to climb: a ladder on the front, a ladder on the end, or a staircase. Storage drawers or a trundle use the space under the bottom bunk.",
+    intro: "A twin over twin bunk bed stacks two twin mattresses in one frame, which makes it the most compact way to sleep two in a shared room. The twin over twin bunk beds here have solid wood frames, most of them pine.\n\nChoose a straight frame for one wall or an L-shaped frame for a corner. Storage drawers or a trundle use the space under the bottom bunk.",
     sections: [
       {
         h2: "How big is a twin over twin bunk bed?",
-        body: "The classic twin over twin bunk bed measures 81.5 inches long, 42.5 inches wide and 65 inches high. The ladder-on-end version is 83 inches long and 42.8 inches wide. The Mid-Century Modern and Modern Farmhouse twin over twin bunk beds are a little shorter, 77.75 and 78.5 inches long, and stand 64 and 63.25 inches high.",
+        body: "The Classic Twin over Twin Bunk Bed is 81.5 inches long, 42.5 inches wide and 65 inches high. The Modern Farmhouse is 78.5 by 43.5 inches and 63.25 inches high. The Harbor, with an upholstered headboard on each bunk, is 78.75 by 42 inches and 69 inches high.",
         links: [
           { label: "All bunk beds", href: "/category/bunk-beds" },
           { label: "Twin over full bunk beds", href: "/category/bunk-beds?subcategory=twin-over-full" },
+        ],
+      },
+      {
+        h2: "Storage, a trundle or a desk",
+        body: "Models with storage add two drawers under the bottom bunk, and trundle models add a third twin bed that rolls out for a guest. The L-shaped Rustic twin over twin comes with a desk and is 94.5 inches long.",
+        links: [
+          { label: "Bunk beds with a trundle", href: "/category/bunk-beds?subcategory=with-trundle" },
           { label: "L-shaped bunk beds", href: "/category/bunk-beds?subcategory=l-shaped" },
         ],
       },
       {
-        h2: "Low twin over twin bunk beds",
-        body: "The low twin over twin bunk beds stand 48.25 to 50.3 inches high, more than a foot lower than the standard frames, with the bottom bed close to the floor. They suit younger children and rooms with lower ceilings.",
+        h2: "A longer bunk bed for adults",
+        body: "If a twin is too short, the Lane Bunk Bed is twin XL over twin XL, for mattresses 80 inches long. It is high-grade plywood, 92.5 inches long and 72.75 inches high, with 47.25 inches between the bunks.",
         links: [
-          { label: "Low bunk beds", href: "/category/bunk-beds?subcategory=low-bunk" },
-        ],
-      },
-      {
-        h2: "Stairs, storage and a trundle",
-        body: "A staircase in place of the ladder brings a twin over twin bunk bed to about 99.5 inches long. Models with storage add two drawers under the bottom bunk, and trundle models add a third twin bed that rolls out for a guest.",
-        links: [
-          { label: "Bunk beds with stairs", href: "/category/bunk-beds?subcategory=with-stairs" },
-          { label: "Bunk beds with a trundle", href: "/category/bunk-beds?subcategory=with-trundle" },
+          { label: "Lane Bunk Bed, Twin XL over Twin XL", href: "/product/lane-bunk-bed-twin-xl-over-twin-xl" },
         ],
       },
     ],
     faqs: [
-      { q: "What are the dimensions of a twin over twin bunk bed?", a: "The classic twin over twin bunk bed is 81.5 inches long, 42.5 inches wide and 65 inches high. Staircase models are about 99.5 inches long." },
-      { q: "How much weight does the bed hold?", a: "Most of these bunk beds list a 400 lb weight capacity per bed. Check the product page for the model you choose." },
-      { q: "Can a twin over twin bunk bed be separated into two beds?", a: "Some models can. The Twin Over Twin Bunk Bed With Storage separates into two free-standing beds. The product page says whether a model separates." },
-      { q: "Do I need a box spring?", a: "No. Slat rolls are included, and the mattresses sit directly on the slats." },
+      { q: "What are the dimensions of a twin over twin bunk bed?", a: "The Classic Twin over Twin Bunk Bed is 81.5 inches long, 42.5 inches wide and 65 inches high." },
+      { q: "How much weight does the bed hold?", a: "The twin over twin bunk beds list a 400 lb weight capacity per bed." },
+      { q: "Can a twin over twin bunk bed be separated into two beds?", a: "Some models can. The Classic Twin over Twin Bunk Bed and the Twin Over Twin Bunk Bed With Storage both separate into two freestanding beds. The product page says whether a model separates." },
+      { q: "Do I need a box spring?", a: "Most do not need one. Where slats are included, the mattresses sit directly on them." },
       { q: "Is shipping free?", a: "Yes. Every bunk bed ships free, with 30-day returns on unused items." },
     ],
   },
   "bunk-beds|twin-over-full": {
     seoTitle: "Twin Over Full Bunk Beds Canada - Solid Wood | Forgali",
     seoDescription:
-      "Solid wood twin over full bunk beds with a full size bottom bunk: standard, low and L-shaped, with stairs, storage or a trundle. Free shipping.",
+      "Solid wood twin over full bunk beds with a full size bottom bunk: straight or L-shaped, with storage, a trundle or a desk. Free shipping and 30-day returns.",
     h1: "Twin Over Full Bunk Beds",
     lead: "A twin on top and a full size bed underneath.",
-    intro: "A twin over full bunk bed puts a twin mattress on top and a full size mattress on the bottom. The wider bottom bunk suits an older child, a teenager or a guest, and the frame still takes up one bed's worth of floor.\n\nThe twin over full bunk beds here are solid wood, most of them solid New Zealand pine. Choose a ladder or a staircase, a straight or L-shaped layout, and storage drawers or a trundle under the bottom bunk.",
+    intro: "A twin over full bunk bed puts a twin mattress on top and a full size mattress on the bottom. The wider bottom bunk suits an older child, a teenager or a guest, and the frame still takes up one bed's worth of floor.\n\nMost of the twin over full bunk beds here are solid pine, some with engineered wood parts. Choose a straight or L-shaped layout, then storage drawers, a trundle or a desk if you need one.",
     sections: [
       {
         h2: "How big is a twin over full bunk bed?",
-        body: "The classic twin over full bunk bed measures 81.5 inches long, 57.75 inches wide and 65 inches high, about 15 inches wider than a twin over twin. The Modern Farmhouse twin over full is 78.5 by 58.5 inches and 63.25 inches high. Staircase models are 98.5 to 99.5 inches long.",
+        body: "The Twin Over Full Bunk Bed is 81.5 inches long, 57.75 inches wide and 65 inches high, about 15 inches wider than a twin over twin. The Modern Farmhouse twin over full is 78.5 by 58.5 inches and 63.25 inches high.",
         links: [
           { label: "All bunk beds", href: "/category/bunk-beds" },
           { label: "Twin over twin bunk beds", href: "/category/bunk-beds?subcategory=twin-over-twin" },
@@ -463,44 +360,52 @@ const BED_SEO: Record<string, CategorySeo> = {
         ],
       },
       {
-        h2: "Low and L-shaped twin over full bunk beds",
-        body: "The twin over full low bunk beds stand 50.5 inches high. In an L-shaped twin over full, the full size bottom bed sits at a right angle to the top bunk, which leaves floor under the top bunk for a bookcase or a desk. Those frames are 68.25 to 70 inches high.",
+        h2: "L-shaped twin over full bunk beds",
+        body: "In an L-shaped twin over full, the full size bottom bed sits at a right angle to the top bunk, which leaves floor under the top bunk for a bookcase or a desk. Those frames are 68.25 to 70 inches high. The Harbor, Modern Farmhouse and Peyton are all available with a desk.",
         links: [
-          { label: "Low bunk beds", href: "/category/bunk-beds?subcategory=low-bunk" },
           { label: "L-shaped bunk beds", href: "/category/bunk-beds?subcategory=l-shaped" },
         ],
       },
       {
-        h2: "Twin over full with stairs or a trundle",
-        body: "A staircase is easier to climb than a ladder and adds about 18 inches to the length. A trundle under the full size bottom bunk adds a third bed for a guest.",
+        h2: "Twin over full with storage or a trundle",
+        body: "The Classic and Rustic twin over full bunk beds come with drawers under the bottom bunk. A trundle in the same spot adds a third bed for a guest.",
         links: [
-          { label: "Bunk beds with stairs", href: "/category/bunk-beds?subcategory=with-stairs" },
           { label: "Bunk beds with a trundle", href: "/category/bunk-beds?subcategory=with-trundle" },
         ],
       },
     ],
     faqs: [
-      { q: "What are the dimensions of a twin over full bunk bed?", a: "The classic twin over full bunk bed is 81.5 inches long, 57.75 inches wide and 65 inches high. Staircase models are 98.5 to 99.5 inches long." },
+      { q: "What are the dimensions of a twin over full bunk bed?", a: "The Twin Over Full Bunk Bed is 81.5 inches long, 57.75 inches wide and 65 inches high." },
       { q: "What size mattresses does a twin over full bunk bed take?", a: "A standard twin mattress on top and a standard full mattress on the bottom, sold separately." },
-      { q: "How much weight does the bed hold?", a: "Most of these bunk beds list a 400 lb weight capacity per bed. Check the product page for the model you choose." },
-      { q: "Do I need a box spring?", a: "No. Slat rolls are included, and the mattresses sit directly on the slats." },
+      { q: "How much weight does the bed hold?", a: "The twin over full bunk beds list a 400 lb weight capacity per bed." },
+      { q: "Do I need a box spring?", a: "Most do not need one. Where slats are included, the mattresses sit directly on them." },
       { q: "Is shipping free?", a: "Yes. Every bunk bed ships free, with 30-day returns on unused items." },
     ],
   },
   "bunk-beds|full-over-full": {
     seoTitle: "Full Over Full Bunk Beds Canada - Solid Wood | Forgali",
     seoDescription:
-      "Solid wood full over full bunk beds: two full size beds in one frame, with storage drawers or Mid-Century Modern styling. Free shipping and 30-day returns.",
+      "Solid wood full over full bunk beds: two full size beds in one frame, straight or L-shaped, with a desk or bookcase. Free shipping and 30-day returns.",
     h1: "Full Over Full Bunk Beds",
     lead: "Two full size beds in one solid wood frame.",
-    intro: "A full over full bunk bed stacks two full size mattresses, so both sleepers get a wider bed. It suits teenagers, guest rooms and cottages where a twin feels small.\n\nThe full over full bunk beds here are solid wood.",
+    intro: "A full over full bunk bed stacks two full size mattresses, so both sleepers get a wider bed. It suits teenagers, guest rooms and cottages where a twin feels small.\n\nThe full over full bunk beds here have solid wood frames, in a straight or L-shaped layout.",
     sections: [
       {
         h2: "Full over full bunk bed sizes",
-        body: "The Classic Full over Full Bunk Bed measures 81.5 inches long, 57.5 inches wide and 65 inches high, and separates into two freestanding beds. The Mid-Century Modern Full Over Full Bunk Bed is 77.75 inches long, 70.25 inches wide and 63.75 inches high.",
+        body: "The Classic Full over Full Bunk Bed is 81.5 inches long, 57.5 inches wide and 65 inches high, and separates into two freestanding beds. The Harbor is 78.75 by 56.75 inches and 69 inches high. The Mid-Century Modern is 77.75 by 70.25 inches and 63.75 inches high.",
         links: [
           { label: "Classic Full over Full Bunk Bed", href: "/product/classic-full-over-full-bunk-bed" },
+          { label: "Harbor Bunk Bed, Full over Full", href: "/product/harbor-bunk-bed-full-over-full" },
           { label: "Mid-Century Modern Full Over Full Bunk Bed", href: "/product/mid-century-modern-full-over-full-bunk-bed" },
+        ],
+      },
+      {
+        h2: "L-shaped full over full bunk beds",
+        body: "The Harbor L-shaped bunk bed measures 80 by 78.75 inches and is also sold with a freestanding desk 53 inches long. The Classic L-shaped bunk bed measures 81.5 inches along each wall and comes with a three-shelf bookcase.",
+        links: [
+          { label: "Harbor L-Shaped Bunk Bed with Desk", href: "/product/harbor-l-shaped-bunk-bed-with-desk-full-over-full" },
+          { label: "Classic L-Shaped Bunk Bed + Bookcase", href: "/product/classic-full-over-full-l-shaped-bunk-bed-with-bookcase" },
+          { label: "L-shaped bunk beds", href: "/category/bunk-beds?subcategory=l-shaped" },
         ],
       },
       {
@@ -514,24 +419,24 @@ const BED_SEO: Record<string, CategorySeo> = {
       },
     ],
     faqs: [
-      { q: "How big is a full over full bunk bed?", a: "The Full Over Full Bunk Bed with Storage is 81.5 inches long, 57.5 inches wide and 65 inches high. The Mid-Century Modern Full Over Full Bunk Bed is 77.75 by 70.25 inches and 63.75 inches high." },
-      { q: "How much weight does a full over full bunk bed hold?", a: "The Full Over Full Bunk Bed with Storage lists a 400 lb weight capacity per bed. Check the product page for the model you choose." },
-      { q: "Can a full over full bunk bed be separated?", a: "The Full Over Full Bunk Bed with Storage separates into two free-standing beds." },
-      { q: "Do I need a box spring?", a: "No. Slat rolls are included, and the mattresses sit directly on the slats." },
+      { q: "How big is a full over full bunk bed?", a: "The Classic Full over Full Bunk Bed is 81.5 inches long, 57.5 inches wide and 65 inches high." },
+      { q: "How much weight does a full over full bunk bed hold?", a: "The full over full bunk beds list a 400 lb weight capacity per bed." },
+      { q: "Can a full over full bunk bed be separated?", a: "The Classic Full over Full Bunk Bed separates into two freestanding beds. The product page says whether a model separates." },
+      { q: "Do I need a box spring?", a: "Most do not need one. Where slats are included, the mattresses sit directly on them." },
       { q: "Is shipping free?", a: "Yes. Every bunk bed ships free, with 30-day returns on unused items." },
     ],
   },
   "bunk-beds|queen-bunk": {
     seoTitle: "Queen Bunk Beds Canada - Solid Wood | Forgali",
     seoDescription:
-      "Solid wood queen bunk beds: queen over queen, twin XL over queen and an L-shaped full over queen, with a ladder or stairs. Free shipping and 30-day returns.",
+      "Solid wood queen bunk beds: queen over queen, twin XL over queen and L-shaped twin over queen, with drawers or a desk. Free shipping and 30-day returns.",
     h1: "Queen Bunk Beds",
     lead: "Bunk beds with a queen size bed on the bottom, or on both levels.",
-    intro: "A queen bunk bed puts a queen mattress on the bottom bunk or on both levels. It is the bunk bed for teenagers, guest rooms and cottages, where the frame has to sleep grown sleepers comfortably.\n\nThe queen bunk beds here are solid wood. Three layouts are available: queen over queen, twin XL over queen, and an L-shaped full over queen.",
+    intro: "A queen bunk bed puts a queen mattress on the bottom bunk or on both levels. It is the bunk bed for teenagers, guest rooms and cottages, where the frame has to sleep grown sleepers comfortably.\n\nThe queen bunk beds here are solid wood, in three layouts: queen over queen, twin XL over queen, and an L-shaped twin over queen.",
     sections: [
       {
         h2: "Queen over queen bunk beds",
-        body: "The Queen Over Queen Bunk Bed measures 85.5 inches long, 65.25 inches wide and 65 inches high, and separates into two free-standing beds. The Modern Farmhouse version is 83.25 by 64.75 inches and 63.25 inches high, and is also available with a staircase.",
+        body: "The Queen Over Queen Bunk Bed is 85.5 inches long, 65.25 inches wide and 65 inches high, and separates into two freestanding beds. The Modern Farmhouse version is 83.25 by 64.75 inches and 63.25 inches high.",
         links: [
           { label: "All bunk beds", href: "/category/bunk-beds" },
           { label: "Full over full bunk beds", href: "/category/bunk-beds?subcategory=full-over-full" },
@@ -539,18 +444,14 @@ const BED_SEO: Record<string, CategorySeo> = {
       },
       {
         h2: "Twin XL over queen bunk beds",
-        body: "A twin XL over queen bunk bed pairs a longer twin on top with a queen below. The Twin XL-Over-Queen Bunk Bed is 84 inches long, 63.3 inches wide and 65 inches high. The Modern Farmhouse version is 83.75 by 64.75 inches and 63.25 inches high, with a staircase option.",
-      },
-      {
-        h2: "Queen bunk beds with stairs",
-        body: "The Modern Farmhouse queen bunk beds with stairs are 103.75 inches long, so allow almost nine feet of wall. On the queen over queen model the stairs attach to either side of the bed.",
+        body: "A twin XL over queen pairs a longer twin on top with a queen below. The Twin XL-Over-Queen Bunk Bed is 84 inches long, 63.3 inches wide and 65 inches high, and the Classic version adds two drawers under the queen. The Modern Farmhouse is 83.75 by 64.75 inches and 63.25 inches high.",
         links: [
-          { label: "Bunk beds with stairs", href: "/category/bunk-beds?subcategory=with-stairs" },
+          { label: "Classic Twin XL over Queen + Storage Drawers", href: "/product/classic-twin-xl-over-queen-bunk-bed-with-storage-drawers" },
         ],
       },
       {
-        h2: "L-shaped full over queen",
-        body: "The Full Over Queen L-Shaped Bunk Bed sets a full size top bunk at a right angle over a queen. It measures 98.3 by 85.5 inches and 67.8 inches high.",
+        h2: "L-shaped twin over queen",
+        body: "The Rustic L-shaped bunk bed sets a twin top bunk at a right angle over a queen. It measures 78.75 by 83.5 inches and 70 inches high. With a desk, it is 94.5 inches long.",
         links: [
           { label: "L-shaped bunk beds", href: "/category/bunk-beds?subcategory=l-shaped" },
         ],
@@ -558,23 +459,23 @@ const BED_SEO: Record<string, CategorySeo> = {
     ],
     faqs: [
       { q: "How big is a queen over queen bunk bed?", a: "The Queen Over Queen Bunk Bed is 85.5 inches long, 65.25 inches wide and 65 inches high. The Modern Farmhouse version is 83.25 by 64.75 inches and 63.25 inches high." },
-      { q: "How much weight does a queen bunk bed hold?", a: "The queen over queen bunk beds list a 400 lb weight capacity per bed. Check the product page for the model you choose." },
+      { q: "How much weight does a queen bunk bed hold?", a: "The queen bunk beds list a 400 lb weight capacity per bed." },
       { q: "How thick can the mattress be on a queen bunk bed?", a: "It depends on the model. On the Modern Farmhouse Queen Over Queen Bunk Bed the top bunk mattress must not exceed 7 inches. The Queen Over Queen Bunk Bed has 14 inch guardrails that work with mattresses up to 9 inches thick." },
-      { q: "Will a queen bunk bed fit under an 8-foot ceiling?", a: "Yes. The queen bunk beds are 63.25 to 67.8 inches high, which leaves about 28 to 33 inches between the top of the frame and a 96-inch ceiling." },
+      { q: "Will a queen bunk bed fit under an 8-foot ceiling?", a: "Yes. The queen bunk beds are 63.25 to 70 inches high, which leaves 26 to 32.75 inches between the top of the frame and a 96-inch ceiling." },
       { q: "Is shipping free?", a: "Yes. Every bunk bed ships free, with 30-day returns on unused items." },
     ],
   },
   "bunk-beds|l-shaped": {
     seoTitle: "L-Shaped Bunk Beds Canada - Solid Wood Corner Bunks | Forgali",
     seoDescription:
-      "Solid wood L-shaped bunk beds for a corner: twin over twin, twin over full and full over queen, with a bookcase or a desk. Free shipping and 30-day returns.",
+      "Solid wood L-shaped bunk beds for a corner, from twin over twin to full over full and twin over queen, with a desk or bookcase. Free shipping.",
     h1: "L-Shaped Bunk Beds",
     lead: "Corner bunk beds with the bottom bed set at a right angle.",
-    intro: "An L-shaped bunk bed turns the bottom bed at a right angle to the top bunk, so the two beds form a corner. The floor under the top bunk stays open for a bookcase, a desk or play space, and the lower sleeper is not boxed in.\n\nThe L-shaped bunk beds here are solid wood, in twin over twin, twin over full and full over queen.",
+    intro: "An L-shaped bunk bed turns the bottom bed at a right angle to the top bunk, so the two beds form a corner. The floor under the top bunk stays open for a bookcase, a desk or a place to sit, and the lower sleeper is not boxed in.\n\nThe L-shaped bunk beds here come in twin over twin, twin over full, full over full and twin over queen. Most have solid pine frames, some with engineered wood parts.",
     sections: [
       {
         h2: "How much space does an L-shaped bunk bed need?",
-        body: "An L-shaped bunk bed needs two walls. The frames here take about 78 to 99 inches along one wall and 78 to 85.5 inches along the other, and the standard height models stand 67.8 to 70 inches high.",
+        body: "An L-shaped bunk bed needs two walls. Without a desk, the frames here take about 78 to 81.5 inches along one wall and 78 to 83.5 inches along the other. Some models with a desk are longer, up to 96.25 inches. They stand 68.25 to 70 inches high.",
         links: [
           { label: "All bunk beds", href: "/category/bunk-beds" },
           { label: "Twin over twin bunk beds", href: "/category/bunk-beds?subcategory=twin-over-twin" },
@@ -583,84 +484,74 @@ const BED_SEO: Record<string, CategorySeo> = {
       },
       {
         h2: "L-shaped bunk beds with a desk or bookcase",
-        body: "Some models fill the open corner for you. The L-shaped bunk beds with a bookcase add shelves under the top bunk, and the models with a desk add a study spot. On the Twin Over Twin L-Shaped Bunk Bed With Desk the height under the top bunk is 51.5 inches.",
+        body: "The Harbor comes with a freestanding desk that can go anywhere in the room. The Rustic and Modern Farmhouse have a desk option, and the Peyton fits a desk and a three-shelf bookcase beside the beds. For shelves only, there is a twin over full and a Classic full over full with a bookcase.",
         links: [
+          { label: "Harbor L-Shaped Bunk Bed with Desk, Twin over Full", href: "/product/harbor-l-shaped-bunk-bed-with-desk-twin-over-full" },
           { label: "Loft beds with a desk", href: "/category/loft-beds?subcategory=loft-with-desk" },
         ],
       },
       {
-        h2: "L-shaped low bunk beds",
-        body: "The twin over twin L-shaped low bunk bed keeps the frame at 50 inches high, and is also available with a staircase.",
+        h2: "Full and queen size corner bunks",
+        body: "For older sleepers, the Harbor and Classic L-shaped bunk beds are full over full, and the Rustic puts a queen on the bottom.",
         links: [
-          { label: "Low bunk beds", href: "/category/bunk-beds?subcategory=low-bunk" },
-          { label: "Bunk beds with stairs", href: "/category/bunk-beds?subcategory=with-stairs" },
+          { label: "Full over full bunk beds", href: "/category/bunk-beds?subcategory=full-over-full" },
+          { label: "Queen bunk beds", href: "/category/bunk-beds?subcategory=queen-bunk" },
         ],
       },
     ],
     faqs: [
       { q: "What is an L-shaped bunk bed?", a: "A bunk bed where the bottom bed sits at a right angle to the top bunk, so the two beds form an L in the corner of a room." },
-      { q: "Can the bottom bed be moved?", a: "On several models it can. On the L-shaped bunk beds with a desk, the free-standing bottom bed can be placed wherever it suits the room." },
+      { q: "Can the bottom bed be moved?", a: "On some models it can. On the Classic full over full with a bookcase, the bottom bed stands on its own and can go anywhere in the room." },
       { q: "Will an L-shaped bunk bed fit under an 8-foot ceiling?", a: "Yes. The tallest L-shaped bunk bed here is 70 inches high, which leaves 26 inches under a 96-inch ceiling." },
-      { q: "How much weight does the bed hold?", a: "Most of these bunk beds list a 400 lb weight capacity per bed. Check the product page for the model you choose." },
+      { q: "How much weight does the bed hold?", a: "The L-shaped bunk beds list a 400 lb weight capacity per bed." },
       { q: "Is shipping free?", a: "Yes. Every bunk bed ships free, with 30-day returns on unused items." },
     ],
   },
   "bunk-beds|with-stairs": {
-    seoTitle: "Bunk Beds with Stairs Canada - Solid Wood | Forgali",
+    seoTitle: "Bunk Beds with Stairs Canada | Forgali",
     seoDescription:
-      "Solid wood bunk beds with stairs: staircase bunk beds in twin over twin, twin over full and queen, with storage drawers or a trundle. Free shipping.",
+      "A bunk bed with stairs in place of a ladder: the Lane, twin XL over twin XL, with storage built into the steps. Free shipping and 30-day returns.",
     h1: "Bunk Beds with Stairs",
-    lead: "Staircase bunk beds with steps in place of a ladder.",
-    intro: "A bunk bed with stairs replaces the ladder with a staircase at one end. Steps are easier to climb than rungs, especially at night, and the banister gives a child something to hold.\n\nThe staircase bunk beds here are solid wood, in twin over twin, twin over full and queen sizes, at standard and low heights.",
+    lead: "A staircase in place of a ladder, with storage in the steps.",
+    intro: "A bunk bed with stairs replaces the ladder with a staircase, which makes for an easier climb. The Lane Bunk Bed with Stairs is twin XL over twin XL, made from high-grade plywood, with storage built into the steps.",
     sections: [
       {
         h2: "How long is a bunk bed with stairs?",
-        body: "The staircase adds length. A straight twin over twin bunk bed with stairs is 98.5 to 99.5 inches long and 42.5 to 43.5 inches wide, about 18 inches longer than the same bunk bed with a ladder. Twin over full staircase bunk beds are 55.5 to 58.5 inches wide, and the queen staircase bunk beds are 103.75 inches long.",
+        body: "The staircase adds length. The Lane Bunk Bed with Stairs is 102.75 inches long, 41 inches wide and 72.75 inches high, about 10 inches longer than the Lane with a ladder.",
         links: [
+          { label: "Lane Bunk Bed with Stairs", href: "/product/lane-bunk-bed-with-stairs-twin-xl-over-twin-xl" },
+          { label: "Lane Bunk Bed with a ladder", href: "/product/lane-bunk-bed-twin-xl-over-twin-xl" },
           { label: "All bunk beds", href: "/category/bunk-beds" },
-          { label: "Twin over twin bunk beds", href: "/category/bunk-beds?subcategory=twin-over-twin" },
-          { label: "Twin over full bunk beds", href: "/category/bunk-beds?subcategory=twin-over-full" },
-          { label: "Queen bunk beds", href: "/category/bunk-beds?subcategory=queen-bunk" },
         ],
       },
       {
-        h2: "Stairs with storage",
-        body: "On the Twin Over Twin Bunk Bed with Stairs and Storage the staircase has built-in cubbies, and two drawers fit under the bottom bunk.",
-      },
-      {
-        h2: "Low bunk beds with stairs",
-        body: "The low staircase bunk beds keep the frame at 50 to 50.5 inches high, with the same staircase at the end.",
+        h2: "Loft beds with stairs",
+        body: "If you need one bed instead of two, the Peyton loft comes with a storage staircase in Full, and the Lane loft comes with one in Twin XL and Queen.",
         links: [
-          { label: "Low bunk beds", href: "/category/bunk-beds?subcategory=low-bunk" },
-        ],
-      },
-      {
-        h2: "Stairs and a trundle",
-        body: "Staircase bunk beds are also available with a twin trundle under the bottom bunk, for a third sleeper.",
-        links: [
-          { label: "Bunk beds with a trundle", href: "/category/bunk-beds?subcategory=with-trundle" },
+          { label: "Peyton Loft Bed with Stairs, Full", href: "/product/peyton-loft-bed-with-stairs-full" },
+          { label: "Lane Loft Bed with Stairs, Queen", href: "/product/lane-loft-bed-with-stairs-queen" },
+          { label: "Loft beds", href: "/category/loft-beds" },
         ],
       },
     ],
     faqs: [
-      { q: "How long is a twin over twin bunk bed with stairs?", a: "98.5 to 99.5 inches long, about 18 inches longer than the same bunk bed with a ladder." },
-      { q: "Which side do the stairs go on?", a: "On the Modern Farmhouse Queen Over Queen Bunk Bed With Stairs the stairs attach to either side of the bed. Check the product page for other models." },
-      { q: "How much weight does the bed hold?", a: "Most of these bunk beds list a 400 lb weight capacity per bed. Check the product page for the model you choose." },
-      { q: "Do I need a box spring?", a: "No. Slat rolls are included, and the mattresses sit directly on the slats." },
+      { q: "How long is a bunk bed with stairs?", a: "The Lane Bunk Bed with Stairs is 102.75 inches long." },
+      { q: "How much weight does the bed hold?", a: "Each bunk on the Lane is tested to hold up to 800 lbs." },
+      { q: "What mattress fits?", a: "Both bunks take a standard twin XL mattress, 38 by 80 inches. On the top bunk it should be 8 inches thick or less." },
       { q: "Is shipping free?", a: "Yes. Every bunk bed ships free, with 30-day returns on unused items." },
     ],
   },
   "bunk-beds|with-trundle": {
     seoTitle: "Bunk Beds with Trundle Canada - Solid Wood | Forgali",
     seoDescription:
-      "Solid wood bunk beds with a trundle: sleep three with a twin trundle under a twin over twin or twin over full bunk bed, with a ladder or stairs. Free shipping.",
+      "Solid wood bunk beds with a trundle: sleep three with a twin trundle under a twin over twin or twin over full bunk bed. Free shipping and 30-day returns.",
     h1: "Bunk Beds with a Trundle",
     lead: "A third bed that rolls out from under the bottom bunk.",
-    intro: "A bunk bed with a trundle sleeps three in the footprint of one bed. The trundle is a low twin bed that stores under the bottom bunk and rolls out when a guest stays over.\n\nThe trundle bunk beds here are solid wood, in twin over twin and twin over full, with a ladder or a staircase.",
+    intro: "A bunk bed with a trundle sleeps three in the footprint of one bed. The trundle is a low twin bed that stores under the bottom bunk and rolls out when a guest stays over.\n\nThe trundle bunk beds here are solid New Zealand pine, in twin over twin and twin over full.",
     sections: [
       {
         h2: "How big is a bunk bed with a trundle?",
-        body: "The trundle does not change the footprint while it is stored. The Twin Over Twin Bunk Bed With Trundle is 81.5 inches long, 42.5 inches wide and 65 inches high, and the twin over full version is 57.5 inches wide. Leave clear floor beside the bed to roll the trundle out.",
+        body: "The trundle does not change the footprint while it is stored. The Twin Over Twin Bunk Bed With Trundle is 81.5 inches long, 42.5 inches wide and 65 inches high, and the twin over full version is 57.5 inches wide. The Modern Farmhouse versions are 78.5 inches long and 63.25 inches high. Leave clear floor beside the bed to roll the trundle out.",
         links: [
           { label: "All bunk beds", href: "/category/bunk-beds" },
           { label: "Twin over twin bunk beds", href: "/category/bunk-beds?subcategory=twin-over-twin" },
@@ -669,27 +560,20 @@ const BED_SEO: Record<string, CategorySeo> = {
       },
       {
         h2: "Which side does the trundle open on?",
-        body: "On the twin over twin trundle bunk beds the trundle sits on whichever side of the bed suits the room.",
+        body: "On most of these bunk beds, the trundle can go on whichever side of the bed suits the room.",
       },
       {
-        h2: "Stairs and a trundle",
-        body: "The staircase bunk beds with a trundle are 98.5 to 99.5 inches long.",
+        h2: "Single beds with a trundle",
+        body: "If you need two beds instead of three, the Lind and Morgan daybeds and the Rustic full beds also come with a twin trundle.",
         links: [
-          { label: "Bunk beds with stairs", href: "/category/bunk-beds?subcategory=with-stairs" },
-        ],
-      },
-      {
-        h2: "Adding a trundle to a bed you own",
-        body: "The Twin Size Trundle Bed is sold on its own and is built to fit underneath Max & Lily beds and bunk beds. It rolls on casters, measures 74.5 by 40.75 inches and 10.5 inches high, and fits a standard twin mattress no more than 5 inches thick.",
-        links: [
-          { label: "Twin Size Trundle Bed", href: "/product/max-and-lily-twin-size-trundle-bed" },
+          { label: "Trundle beds", href: "/category/single-beds?subcategory=trundle-bed" },
         ],
       },
     ],
     faqs: [
       { q: "What size is the trundle on a bunk bed?", a: "The trundle is twin size." },
-      { q: "How thick a mattress fits a trundle?", a: "The Twin Size Trundle Bed fits a standard twin mattress no more than 5 inches thick. Check the product page of a trundle bunk bed for its own limit." },
-      { q: "How much weight does a bunk bed with a trundle hold?", a: "The twin over twin trundle bunk beds list 400 lb per sleeping surface. Check the product page for the model you choose." },
+      { q: "How thick a mattress fits a trundle?", a: "On the Modern Farmhouse twin over full, the trundle takes a twin mattress no more than 5 inches thick. Check the product page for the limit on the bed you choose." },
+      { q: "How much weight does a bunk bed with a trundle hold?", a: "The trundle bunk beds list a 400 lb weight capacity per bed. Check the product page for the model you choose." },
       { q: "Is shipping free?", a: "Yes. Every bunk bed ships free, with 30-day returns on unused items." },
     ],
   },

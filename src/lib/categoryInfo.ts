@@ -7,7 +7,7 @@
 export const categoryInfoMap: Record<string, { title: string; description: string }> = {
   "bunk-beds": {
     title: "Bunk Beds",
-    description: "Premium solid wood bunk beds built to last. From twin over twin to quad bunks, find the perfect space-saving solution for your family."
+    description: "Premium solid wood bunk beds built to last. From twin over twin to queen over queen, find the perfect space-saving solution for your family."
   },
   "loft-beds": {
     title: "Loft Beds",
@@ -15,7 +15,7 @@ export const categoryInfoMap: Record<string, { title: string; description: strin
   },
   "single-beds": {
     title: "Single Beds",
-    description: "Classic single beds in timeless designs in twin, full, and queen sizes. Solid wood construction for lasting quality."
+    description: "Classic single beds in timeless designs in twin, full, queen and king sizes. Solid wood construction for lasting quality."
   },
   "mattresses": {
     title: "Mattresses",
