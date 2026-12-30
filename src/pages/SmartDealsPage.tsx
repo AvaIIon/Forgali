@@ -99,7 +99,8 @@ const SmartDealsPage = () => {
       <CategoryHeader
         title={t(copy.theme ? copy.sale : "deals.title")}
         description={t("deals.lead")}
-        label={<SaleLabel text="common.saleTape" className="mb-3 md:mb-5" />}
+        label={<SaleLabel text="common.saleTape" className="mb-3" />}
+        compact
       />
 
       <section className="py-8 px-4">
