@@ -8,6 +8,7 @@ import {
   ConvertedProduct,
   ProductCategory,
 } from '@/services/shopifyService';
+import { isBedroomFurniture } from '@/lib/bedroomOrder.mjs';
 
 // Cache for products to avoid refetching
 let productsCache: ConvertedProduct[] | null = null;
@@ -248,7 +249,8 @@ export const useFeaturedProducts = (count: number = 8) => {
   return { products: featured, loading, error };
 };
 
-// "bedroom" is an aggregate storefront category spanning the bed categories
+// "bedroom" is an aggregate storefront category spanning the bed categories,
+// plus dressers and nightstands (which also stay under Storage)
 const BEDROOM_CATEGORIES: ProductCategory[] = ["bunk-beds", "loft-beds", "single-beds"];
 
 // Hook for fetching products by category
@@ -258,7 +260,7 @@ export const useShopifyProductsByCategory = (category: ProductCategory | "bedroo
   const filteredProducts = useMemo(() => {
     if (!category) return products;
     if (category === "bedroom") {
-      return products.filter(p => BEDROOM_CATEGORIES.includes(p.category));
+      return products.filter(p => BEDROOM_CATEGORIES.includes(p.category) || isBedroomFurniture(p.productType));
     }
     return products.filter(p => p.category === category);
   }, [products, category]);
