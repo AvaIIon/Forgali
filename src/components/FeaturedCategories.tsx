@@ -62,7 +62,8 @@ const categories: Array<{
     href: "/category/accessories",
     match: ["accessories"],
     sub: ["nav.dressersStorage", "nav.nightstands", "nav.desks"],
-    image: "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/99a332ac-solid-wood-max-and-lily-6-drawer-dresser-in-white-finish.jpg?v=1773961846",
+    // Mid-Century Modern Cubby Night Stand, Pecan: same photo as the menu (Header.tsx).
+    image: "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/e1d031d8-2000210000-007__2.jpg?v=1773962158",
     sizes: QUARTER_TILE,
   },
 ];

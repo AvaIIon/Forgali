@@ -109,7 +109,8 @@ const navItems: NavItem[] = [
   {
     label: "nav.storage",
     href: "/category/accessories",
-    image: "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/99a332ac-solid-wood-max-and-lily-6-drawer-dresser-in-white-finish.jpg?v=1773961846",
+    // Mid-Century Modern Cubby Night Stand, Pecan.
+    image: "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/e1d031d8-2000210000-007__2.jpg?v=1773962158",
     shopAll: "nav.storage.shopAll",
     shop: "nav.storage.shop",
     alt: "nav.storage.alt",
@@ -124,9 +125,9 @@ const navItems: NavItem[] = [
   { label: "nav.smartDeals", href: "/smart-deals", highlight: true },
 ];
 
-// Dropdown panel width: 860px, or 92% of the window when that is narrower. The
+// Dropdown panel width: 680px, or 92% of the window when that is narrower. The
 // panel's own style and the centering math in handleNavValueChange both use it.
-const PANEL_WIDTH = 860;
+const PANEL_WIDTH = 680;
 const PANEL_WINDOW_SHARE = 0.92;
 
 interface HeaderProps {
@@ -418,22 +419,22 @@ export const Header = ({ largeLogo = false }: HeaderProps) => {
                       <NavigationMenuContent>
                         {/* border/shadow/rounding come from the shared viewport */}
                         <div
-                          className="p-8 bg-background"
+                          className="p-6 bg-background"
                           style={{ width: PANEL_WIDTH, maxWidth: `${PANEL_WINDOW_SHARE * 100}vw` }}
                         >
-                          <div className="grid grid-cols-[2fr_3fr] gap-10">
+                          <div className="grid grid-cols-[2fr_3fr] gap-8">
                             {/* Subcategories */}
                             <div className="flex flex-col">
-                              <h3 className="text-2xl font-semibold text-foreground">
+                              <h3 className="text-xl font-semibold text-foreground">
                                 {navLabel(item.label)}
                               </h3>
-                              <ul className="my-4 space-y-1">
+                              <ul className="my-3 space-y-0.5">
                                 {item.subcategories.map((sub) => (
                                   <li key={sub.name}>
                                     <NavigationMenuLink asChild>
                                       <Link
                                         to={sub.href}
-                                        className="block text-lg py-2 hover:text-brand-accent transition-colors"
+                                        className="block text-base py-1.5 hover:text-brand-accent transition-colors"
                                       >
                                         {t(sub.name)}
                                       </Link>
@@ -443,7 +444,7 @@ export const Header = ({ largeLogo = false }: HeaderProps) => {
                               </ul>
                               <Link
                                 to={item.href}
-                                className="mt-auto border-t border-border pt-4 text-base font-semibold text-brand-accent hover:underline"
+                                className="mt-auto border-t border-border pt-3 text-sm font-semibold text-brand-accent hover:underline"
                               >
                                 {t(item.shopAll)}
                               </Link>
@@ -453,18 +454,18 @@ export const Header = ({ largeLogo = false }: HeaderProps) => {
                               <NavigationMenuLink asChild>
                                 <Link
                                   to={item.href}
-                                  className="relative block aspect-[11/10] rounded-lg overflow-hidden group"
+                                  className="relative block aspect-[6/5] rounded-lg overflow-hidden group"
                                 >
                                   <img
-                                    src={cdnImage(item.image, 900)}
-                                    srcSet={cdnSrcSet(item.image, [600, 900, 1200])}
-                                    sizes="(min-width: 935px) 454px, 50vw"
+                                    src={cdnImage(item.image, 600)}
+                                    srcSet={cdnSrcSet(item.image, [400, 600, 900])}
+                                    sizes="360px"
                                     alt={t(item.alt)}
                                     className="absolute inset-0 w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
                                   />
                                   <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-black/70 to-transparent" />
-                                  <div className="absolute bottom-6 left-6 right-6 text-white">
-                                    <p className="text-xl font-semibold group-hover:underline">{t(item.shop)}</p>
+                                  <div className="absolute bottom-5 left-5 right-5 text-white">
+                                    <p className="text-lg font-semibold group-hover:underline">{t(item.shop)}</p>
                                   </div>
                                 </Link>
                               </NavigationMenuLink>
