@@ -450,6 +450,12 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
     : 0;
 
   const isMattress = product.category === "mattresses";
+  // Plywood, engineered wood or melamine pieces (Lane, Hadley, Loar) must not
+  // carry the "Solid wood" badge. The FR storefront may translate the material.
+  const material = product.specs?.material ?? "";
+  const isSolidWood =
+    !isMattress &&
+    (/solid|massif/i.test(material) || !/plywood|engineered|melamine|contreplaqu|ingénierie|mélamin/i.test(material));
   const size = mainSize(product, selections);
 
   // The rating under the title: Forgali's own reviews plus the Plank & Beam
@@ -837,7 +843,7 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
                 <span className="flex items-center gap-1.5 pt-2">
                   <Shield className="w-4 h-4" /> {t("pdp.warranty5")}
                 </span>
-                {!isMattress && (
+                {isSolidWood && (
                   <span className="flex items-center gap-1.5 pt-2">
                     <Check className="w-4 h-4" /> {t("pdp.solidWood")}
                   </span>

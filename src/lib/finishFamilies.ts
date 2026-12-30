@@ -15,6 +15,11 @@ const FAMILY_ALIASES: Record<string, string> = {
   'white wash': 'White',
   'white sand': 'White',
   'antique white': 'White',
+  'linen white': 'White',
+  'rustic pecan': 'Pecan',
+  'embossed pecan': 'Pecan',
+  'embossed natural': 'Natural',
+  'embossed brown': 'Brown',
 };
 
 export const finishFamily = (finish: string): string => {

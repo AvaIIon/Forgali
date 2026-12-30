@@ -497,9 +497,9 @@ const BED_SEO: Record<string, CategorySeo> = {
     sections: [
       {
         h2: "Full over full bunk bed sizes",
-        body: "The Full Over Full Bunk Bed with Storage measures 81.5 inches long, 57.5 inches wide and 65 inches high, with two storage drawers under the bottom bunk. The Mid-Century Modern Full Over Full Bunk Bed is 77.75 inches long, 70.25 inches wide and 63.75 inches high.",
+        body: "The Classic Full over Full Bunk Bed measures 81.5 inches long, 57.5 inches wide and 65 inches high, and separates into two freestanding beds. The Mid-Century Modern Full Over Full Bunk Bed is 77.75 inches long, 70.25 inches wide and 63.75 inches high.",
         links: [
-          { label: "Full Over Full Bunk Bed with Storage", href: "/product/max-and-lily-full-over-full-bunk-bed-with-storage" },
+          { label: "Classic Full over Full Bunk Bed", href: "/product/classic-full-over-full-bunk-bed" },
           { label: "Mid-Century Modern Full Over Full Bunk Bed", href: "/product/mid-century-modern-full-over-full-bunk-bed" },
         ],
       },

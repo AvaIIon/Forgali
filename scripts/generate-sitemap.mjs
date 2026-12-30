@@ -22,11 +22,8 @@ const STATIC_ROUTES = [
   ["/category/mattresses", "0.8"],
   // Subcategory pages with their own SEO (self-canonical, distinct titles +
   // buying-guide copy) — surfaced so Google can discover and rank each term.
-  ["/category/loft-beds?subcategory=low-loft", "0.7"],
-  ["/category/loft-beds?subcategory=mid-loft", "0.7"],
   ["/category/loft-beds?subcategory=high-loft", "0.7"],
   ["/category/loft-beds?subcategory=loft-with-desk", "0.7"],
-  ["/category/bunk-beds?subcategory=low-bunk", "0.7"],
   ["/category/bunk-beds?subcategory=twin-over-twin", "0.7"],
   ["/category/bunk-beds?subcategory=twin-over-full", "0.7"],
   ["/category/bunk-beds?subcategory=full-over-full", "0.7"],
