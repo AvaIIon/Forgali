@@ -437,7 +437,7 @@ const SUB_TAG_PATTERNS = {
   "loft-with-slide": ["slide"],
   "corner-loft": ["corner loft"],
   "platform": ["platform"],
-  "house-bed": ["castle", "house"],
+  "house-bed": ["castle", "house bed"],
   "floor-bed": ["toddler", "floor"],
   "traditional": ["traditional"],
   "trundle-bed": ["trundle"],
