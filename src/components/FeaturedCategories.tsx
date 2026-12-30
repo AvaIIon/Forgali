@@ -53,7 +53,8 @@ const categories: Array<{
     href: "/category/bedroom",
     match: ["bunk-beds", "loft-beds", "single-beds"],
     sub: ["nav.bunkBeds", "nav.loftBeds", "nav.singleBeds"],
-    image: "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/88ebbdad-195271-181__2.jpg?v=1773962026",
+    // Harbor Canopy Bed, King, Walnut: same photo as the Bedroom menu (Header.tsx).
+    image: "https://cdn.shopify.com/s/files/1/0972/6492/6995/files/3700225300-458__2.jpg?v=1787945313",
     sizes: QUARTER_TILE,
   },
   {
