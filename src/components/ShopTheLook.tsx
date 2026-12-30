@@ -4,6 +4,7 @@ import { Link } from "@/i18n/router";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { useShopifyProducts, getProductByHandle } from "@/hooks/useShopifyProducts";
 import { cdnImage, getProxiedImage } from "@/lib/imageProxy";
+import { cardPhoto } from "@/lib/cardPhoto";
 import type { MessageKey } from "@/i18n/messages";
 // The look photo is cropped by Shopify's CDN (crop=region) straight from the
 // Risa Banquette's own product image, so no copy lives in src/assets.
@@ -201,7 +202,7 @@ export const ShopTheLook = () => {
           title: live.name,
           price: live.price,
           originalPrice: live.originalPrice,
-          image: live.image || spot.image,
+          image: cardPhoto(live) || spot.image,
         }
       : {
           spot,
@@ -293,6 +294,8 @@ export const ShopTheLook = () => {
         <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
           {ROOMS.map((room) => {
             const live = getProductByHandle(products, room.handle);
+            // The room photo stays while the colour in it can be bought.
+            const photo = live ? cardPhoto({ ...live, image: room.image }) : room.image;
             return (
               <Link
                 key={room.handle}
@@ -301,7 +304,7 @@ export const ShopTheLook = () => {
               >
                 <div className="relative aspect-[16/9] overflow-hidden rounded-xl bg-brand-tint">
                   <img
-                    src={roomImage(room.image, 800)}
+                    src={roomImage(photo, 800)}
                     alt={t(room.room)}
                     loading="lazy"
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"

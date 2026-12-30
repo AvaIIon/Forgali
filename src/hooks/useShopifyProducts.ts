@@ -316,7 +316,7 @@ export const getRelatedProducts = (
   limit = 4
 ): ConvertedProduct[] => {
   return products
-    .filter(p => p.id !== currentProduct.id && p.category === currentProduct.category)
+    .filter(p => p.availableForSale && p.id !== currentProduct.id && p.category === currentProduct.category)
     .slice(0, limit);
 };
 
