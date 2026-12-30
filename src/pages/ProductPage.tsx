@@ -13,7 +13,7 @@ import { useCart } from "@/context/CartContext";
 import { useShopifyProduct, useShopifyProducts, getRelatedProducts } from "@/hooks/useShopifyProducts";
 import { getVariantImages, ConvertedProduct } from "@/services/shopifyService";
 import { getFinishColor } from "@/lib/finishColors";
-import { choiceSoldOut, selectionAfterClick, valueSoldOut } from "@/lib/variantStock";
+import { choiceSoldOut, selectionAfterClick, soldOutLast, valueSoldOut } from "@/lib/variantStock";
 import { SoldOutCross } from "@/components/SoldOutCross";
 import { mainSize } from "@/lib/mainSize";
 import { findSizeSiblings, isSizeLikeOption, sizeLabel } from "@/lib/sizeSiblings";
@@ -699,7 +699,7 @@ const ProductView = ({ product, detailLoaded }: { product: ConvertedProduct; det
                       <span className="text-muted-foreground">{valueLabel(option.name, selectedValue)}</span>
                     </div>
                     <div className="flex flex-wrap gap-2">
-                      {option.values.map(value => {
+                      {soldOutLast(option.values, v => valueSoldOut(product.variants, option.name, v)).map(value => {
                         const soldOut = valueSoldOut(product.variants, option.name, value);
                         const label = `${valueLabel(option.name, value)}${soldOut ? `, ${t("pdp.outOfStock")}` : ""}`;
                         return (
