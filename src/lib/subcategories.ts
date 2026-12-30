@@ -97,7 +97,8 @@ const subcategoryTagPatterns: Record<string, string[]> = {
   'corner-loft': ['corner loft'],
   // Single beds
   'platform': ['platform'],
-  'house-bed': ['castle', 'house'],
+  // 'house bed', not 'house': every Modern Farmhouse bed contains "house".
+  'house-bed': ['castle', 'house bed'],
   'floor-bed': ['toddler', 'floor'],
   'traditional': ['traditional'],
   'trundle-bed': ['trundle'],

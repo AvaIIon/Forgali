@@ -730,7 +730,7 @@ const en = {
     "Two rooms, done properly, instead of a little of everything. Beds that grow with a child, and dining and living furniture built to the same standard.",
   "about.carry1Title": "Bunk, Loft & Platform Beds",
   "about.carry1Body":
-    "Roughly 100 bunk and loft configurations (twin over twin right up to queen over queen, L-shaped, with stairs, trundles, desks, slides or under-bed drawers) plus platform beds in twin, full and queen.",
+    "Bunk and loft beds from twin over twin right up to queen over queen, with L-shaped layouts, trundles, desks and under-bed drawers, plus platform, canopy and upholstered beds up to king.",
   "about.carry1Cta": "Shop bunk beds",
   "about.carry1Alt": "Solid wood Modern Farmhouse twin over twin bunk bed",
   "about.carry2Title": "Plank & Beam Dining & Living",
@@ -1513,7 +1513,7 @@ const fr: Record<keyof typeof en, string> = {
     "Deux pièces, faites comme il faut, plutôt qu'un peu de tout. Des lits qui grandissent avec l'enfant, et des meubles de salle à manger et de salon construits selon la même norme.",
   "about.carry1Title": "Lits superposés, mezzanine et plateforme",
   "about.carry1Body":
-    "Une centaine de configurations de lits superposés et de lits mezzanine (simple sur simple jusqu'à grand lit sur grand lit, en L, avec escalier, lit gigogne, bureau, glissoire ou tiroirs sous le lit), plus des lits plateforme en format simple, double et grand lit (queen).",
+    "Des lits superposés et des lits mezzanine, de simple sur simple jusqu'à grand lit sur grand lit, avec modèles en L, lit gigogne, bureau ou tiroirs sous le lit, plus des lits plateforme, à baldaquin et rembourrés jusqu'au très grand lit (king).",
   "about.carry1Cta": "Magasiner les lits superposés",
   "about.carry1Alt": "Lit superposé simple sur simple Modern Farmhouse en bois massif",
   "about.carry2Title": "Salle à manger et salon Plank & Beam",
