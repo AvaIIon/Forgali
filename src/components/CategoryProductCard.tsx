@@ -6,6 +6,7 @@ import type { ConvertedProduct } from "@/services/shopifyService";
 import { getVariantImages } from "@/services/shopifyService";
 import { optionValueLabel } from "@/i18n/messages";
 import { getFinishColor } from "@/lib/finishColors";
+import { cardPhoto } from "@/lib/cardPhoto";
 import { soldOutLast, valueSoldOut } from "@/lib/variantStock";
 import { SoldOutCross } from "@/components/SoldOutCross";
 import { cdnImage, cdnSrcSet, CARD_SIZES } from "@/lib/imageProxy";
@@ -21,17 +22,11 @@ export const CategoryProductCard = ({ product }: CategoryProductCardProps) => {
   // Use finishes array for color swatches
   const finishes = product.finishes || [];
   
-  const [imageError, setImageError] = useState(false);
-  const [imageSrc, setImageSrc] = useState(product.image);
-
-  const handleImageError = () => {
-    if (!imageError && product.images && product.images.length > 0 && product.images[0] !== product.image) {
-      setImageSrc(product.images[0]);
-      setImageError(true);
-    } else if (imageSrc && !imageSrc.includes('placeholder')) {
-      setImageSrc('/placeholder.svg');
-    }
-  };
+  // Photos that failed to load, so the card moves on to the next one.
+  const [brokenSrcs, setBrokenSrcs] = useState<string[]>([]);
+  const usable = (src?: string | null): src is string => !!src && !brokenSrcs.includes(src);
+  const imageSrc =
+    [cardPhoto(product), product.image, product.images?.[0]].find(usable) ?? "/placeholder.svg";
 
   // Use handle for the product link
   const productUrl = `/product/${product.handle}`;
@@ -66,7 +61,7 @@ export const CategoryProductCard = ({ product }: CategoryProductCardProps) => {
     const first = value ? getVariantImages(product, value)[0] : undefined;
     setPreviewSrc(first || null);
   };
-  const shownSrc = previewSrc || imageSrc;
+  const shownSrc = usable(previewSrc) ? previewSrc : imageSrc;
 
   // Same rating the product page shows (own reviews plus the maker's).
   const rating = displaySummary(product.handle);
@@ -101,7 +96,7 @@ export const CategoryProductCard = ({ product }: CategoryProductCardProps) => {
             className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-300 ${
               !product.availableForSale ? "opacity-60 blur-[1px]" : ""
             }`}
-            onError={handleImageError}
+            onError={() => setBrokenSrcs(prev => (prev.includes(shownSrc) ? prev : [...prev, shownSrc]))}
             loading="lazy"
           />
           {/* Out of stock overlay */}
