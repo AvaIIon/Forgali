@@ -126,7 +126,13 @@ const navItems: NavItem[] = [
   { label: "nav.smartDeals", href: "/smart-deals", highlight: true },
 ];
 
-export const Header = () => {
+interface HeaderProps {
+  /** The homepage's bigger logo. Every other page keeps the compact one so its
+      content stays high on the screen. */
+  largeLogo?: boolean;
+}
+
+export const Header = ({ largeLogo = false }: HeaderProps) => {
   const { getTotalItems, setIsCartOpen } = useCart();
   const { customer, logout: customerLogout } = useCustomer();
   const [isLoginDialogOpen, setIsLoginDialogOpen] = useState(false);
@@ -201,7 +207,7 @@ export const Header = () => {
 
       {/* Main header */}
       <div className="border-b border-border">
-        <div className="max-w-[1920px] mx-auto px-4 py-4 flex items-center justify-between gap-3">
+        <div className={`max-w-[1920px] mx-auto px-4 py-4 flex items-center justify-between gap-3 ${largeLogo ? "sm:py-3 md:gap-8" : ""}`}>
           {/* Left: mobile menu button + desktop search */}
           <div className="flex items-center gap-2 flex-1 min-w-0">
             {/* Mobile menu */}
@@ -296,16 +302,22 @@ export const Header = () => {
             </form>
           </div>
 
-          {/* Logo - Center */}
+          {/* Logo - Center. Large: on phones it fills the room between the menu
+              and account buttons (40px tall at most, so the bar stays 73px).
+              Keep the middleware.ts fg-logo in step. */}
           <Link to="/" className="flex flex-col items-center justify-center gap-1 shrink-0" aria-label={t("header.home")}>
             <img
               src="/forgali-logo-dark.png"
               alt="Forgali"
-              className="h-7 sm:h-8 w-auto"
+              className={
+                largeLogo
+                  ? "h-auto w-[calc(100vw-196px)] min-w-[140px] max-w-[200px] sm:w-[240px] sm:max-w-none lg:w-[280px]"
+                  : "h-7 sm:h-8 w-auto"
+              }
               width={1670}
               height={335}
             />
-            <p className="hidden sm:block text-[10px] text-muted-foreground tracking-[0.2em]">
+            <p className={`hidden sm:block text-muted-foreground ${largeLogo ? "text-xs tracking-[0.3em]" : "text-[10px] tracking-[0.2em]"}`}>
               {t("common.tagline")}
             </p>
           </Link>
