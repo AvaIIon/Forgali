@@ -16,6 +16,12 @@ const matches = (v: StockVariant, selections: Record<string, string>) =>
 export const valueSoldOut = (variants: StockVariant[], name: string, value: string): boolean =>
   !variants.some(v => v.availableForSale && has(v, name, value));
 
+/** In-stock values first, sold-out ones at the end. Each group keeps its own order. */
+export const soldOutLast = <T>(values: T[], soldOut: (value: T) => boolean): T[] => [
+  ...values.filter(v => !soldOut(v)),
+  ...values.filter(soldOut),
+];
+
 /** True when this value is sold out together with everything else that is selected. */
 export const choiceSoldOut = (
   variants: StockVariant[],
