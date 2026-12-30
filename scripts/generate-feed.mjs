@@ -28,6 +28,7 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, join } from "node:path";
+import { isBedroomFurniture, mixBedroom, photoFinish } from "../src/lib/bedroomOrder.mjs";
 
 const SITE = "https://www.forgali.com";
 
@@ -98,7 +99,7 @@ async function fetchProducts() {
         seo { title description }
         featuredImage { url }
         images(first: 11) { nodes { url } }
-        variants(first: 25) { nodes { sku price { amount currencyCode } availableForSale } }
+        variants(first: 25) { nodes { sku price { amount currencyCode } availableForSale image { url } selectedOptions { name value } } }
         specs: metafields(identifiers: [{namespace: "specs", key: "overview"}, {namespace: "specs", key: "highlights"}, {namespace: "specs", key: "dimension_table"}, {namespace: "specs", key: "material"}]) { key value }
         related: metafield(namespace: "custom", key: "related_products") { references(first: 4) { nodes { ... on Product { handle } } } }
       } } }`;
@@ -294,13 +295,31 @@ ${feedProducts.map((p) => renderItem(p, idOf(p))).join("\n")}
   for (const p of sorted) {
     const c = categorize(p);
     (cats[c] ??= []).push(p.handle);
-    // The /category/bedroom aggregate = bunk + loft + single, built in the SAME
-    // globally-sorted pass so its order matches the SPA's single OOS-sink over
-    // catalog order (concatenating the three lists would float OOS bunks above
-    // in-stock lofts).
-    if (c === "bunk-beds" || c === "loft-beds" || c === "single-beds") {
-      (cats["bedroom"] ??= []).push(p.handle);
-    }
+  }
+  // The /category/bedroom aggregate = bunk + loft + single, plus dressers and
+  // nightstands, in the mixed order CategoryPage shows: in-stock first, each
+  // group mixed on its own (mixedBedroom in CategoryPage.tsx).
+  const bedroom = sorted.filter(
+    (p) => ["bunk-beds", "loft-beds", "single-beds"].includes(categorize(p)) || isBedroomFurniture(p.productType)
+  );
+  const mix = (list) =>
+    mixBedroom(list, (p) => ({
+      title: p.title,
+      productType: p.productType,
+      finish: photoFinish(
+        p.featuredImage?.url,
+        p.variants.nodes.map((v) => ({
+          sku: v.sku,
+          image: v.image?.url,
+          finish: (v.selectedOptions || []).find((o) => ["finish", "color", "wood finish"].includes(o.name.toLowerCase()))?.value,
+        }))
+      ),
+    }));
+  if (bedroom.length) {
+    cats["bedroom"] = [
+      ...mix(bedroom.filter((p) => p.availableForSale === true)),
+      ...mix(bedroom.filter((p) => p.availableForSale !== true)),
+    ].map((p) => p.handle);
   }
   // Subcategory lists, same file, keyed "<category>|<subcategory>". The
   // subcategory views are the site's worst-ranking indexed pages (GSC 2026-08-11:
