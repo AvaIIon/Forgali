@@ -6,6 +6,8 @@ import type { ConvertedProduct } from "@/services/shopifyService";
 import { getVariantImages } from "@/services/shopifyService";
 import { optionValueLabel } from "@/i18n/messages";
 import { getFinishColor } from "@/lib/finishColors";
+import { valueSoldOut } from "@/lib/variantStock";
+import { SoldOutCross } from "@/components/SoldOutCross";
 import { cdnImage, cdnSrcSet, CARD_SIZES } from "@/lib/imageProxy";
 import { displaySummary, formatAverage } from "@/lib/reviews";
 import { SaleIcon } from "@/components/SaleTheme";
@@ -118,7 +120,8 @@ export const CategoryProductCard = ({ product }: CategoryProductCardProps) => {
         <div className="flex items-center gap-1 mb-2" onMouseLeave={() => setPreviewSrc(null)}>
           {displayFinishes.map((finish, index) => {
             const value = optionValueFor(finish);
-            const label = finishLabel(value || finish);
+            const soldOut = !!value && !!finishOption && valueSoldOut(product.variants, finishOption, value);
+            const label = `${finishLabel(value || finish)}${soldOut ? `, ${t("pdp.outOfStock")}` : ""}`;
             return (
               <Link
                 key={index}
@@ -130,9 +133,11 @@ export const CategoryProductCard = ({ product }: CategoryProductCardProps) => {
                 className="p-0.5 rounded-full hover:ring-2 hover:ring-brand focus-visible:ring-2 focus-visible:ring-brand transition-shadow"
               >
                 <span
-                  className="block w-6 h-6 rounded-full border border-border"
+                  className="relative block w-6 h-6 rounded-full border border-border"
                   style={{ backgroundColor: getFinishColor(finish) }}
-                />
+                >
+                  {soldOut && <SoldOutCross />}
+                </span>
               </Link>
             );
           })}
