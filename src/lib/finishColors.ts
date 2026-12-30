@@ -51,6 +51,19 @@ const FINISH_COLORS: Record<string, string> = {
   "Rustic Barnwood": "#9C8468",
   "Rustic Honey": "#C8933B",
   "Rustic Char": "#4A4038",
+  // Plank & Beam beds: finishes and upholstery sampled from their own product
+  // photos ("Fog" is a soft blue, not a grey)
+  "Rustic Pecan": "#A37849",
+  "Linen White": "#DFD9C7",
+  "Embossed Pecan": "#946649",
+  "Embossed Natural": "#D1BAA2",
+  "Embossed Brown": "#87634D",
+  "Indigo": "#223343",
+  "Oatmeal": "#D6D0C0",
+  "Alabaster": "#E5DAC8",
+  "Dove": "#D3CABA",
+  "Fog": "#7D8B97",
+  "Peony": "#CEA28C",
   // two-tone combos (frame tone shown)
   "Black and Black": "#222222",
   "Black and Ivory": "#3A3A36",
@@ -59,6 +72,7 @@ const FINISH_COLORS: Record<string, string> = {
   "Pecan and Ivory": "#D9C39A",
   "Pecan and Toffee": "#BE9560",
   "Pecan and Black": "#A9814F",
+  "Blonde and Black": "#D6BA9C",
   "Pecan and Terracotta": "#BE8A5E",
   "Pecan and Marine": "#A98A5C",
   "Pecan and Cream Microsuede": "#CDA972",
