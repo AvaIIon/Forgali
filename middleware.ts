@@ -68,6 +68,7 @@ import {
   type StaticPagePath,
 } from "./src/lib/staticPageSeo";
 import { EN_MESSAGES, interpolate } from "./src/i18n/messages";
+import { retiredProductTarget } from "./src/lib/retiredProducts";
 import syndicatedReviewHeads from "./src/data/syndicated-review-heads.json";
 import {
   REVIEWS_PAUSED,
@@ -1420,6 +1421,31 @@ async function notFound(origin: string): Promise<Response> {
   });
 }
 
+// A product taken off the store (src/lib/retiredProducts.ts) → 301 to its
+// closest category. Only called for handles missing from the live list, so a
+// product that comes back is never hidden behind its own redirect.
+function retiredRedirect(handle: string, url: string, locale: Locale): Response | null {
+  const to = retiredProductTarget(handle);
+  if (!to) return null;
+  const target = new URL(url);
+  target.pathname = localizePath(`/category/${to.category}`, locale);
+  // These named an option of the old product; ad and email tags stay.
+  target.searchParams.delete("variant");
+  target.searchParams.delete("finish");
+  target.searchParams.delete("subcategory");
+  // An emptied view would only redirect again, so go straight to its parent.
+  if (to.subcategory && !(CATS_OK && !hasOwn(CATS, `${to.category}|${to.subcategory}`))) {
+    target.searchParams.set("subcategory", to.subcategory);
+  }
+  return new Response(null, {
+    status: 301,
+    headers: {
+      location: target.pathname + target.search,
+      "cache-control": "public, max-age=0, s-maxage=3600",
+    },
+  });
+}
+
 export default async function middleware(request: Request) {
   try {
     if (request.method !== "GET" && request.method !== "HEAD") return;
@@ -1475,6 +1501,8 @@ export default async function middleware(request: Request) {
       const handle = segmentAfter("/product/", pathname);
       if (!handle) return;
       if (!KNOWN.has(handle)) {
+        const moved = HANDLES_OK ? retiredRedirect(handle, request.url, locale) : null;
+        if (moved) return moved;
         // Deleted/unknown product → real 404 (unless the handle list looks
         // degraded, in which case do nothing rather than 404 real pages).
         return HANDLES_OK ? notFound(origin) : undefined;
