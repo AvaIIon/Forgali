@@ -1697,7 +1697,6 @@ const SUBCATEGORY_NAMES_FR: Record<string, string> = {
   "corner-loft": "Mezzanine en coin",
   platform: "Plateforme",
   "house-bed": "Château et maisonnette",
-  "floor-bed": "Tout-petits et au sol",
   traditional: "Classique",
   "trundle-bed": "Gigogne",
   storage: "Commodes et rangement",

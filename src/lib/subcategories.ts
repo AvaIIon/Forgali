@@ -30,7 +30,6 @@ export const categorySubcategories: Record<string, Array<{ slug: string; name: s
   'single-beds': [
     { slug: 'platform', name: 'Platform' },
     { slug: 'house-bed', name: 'Castle & House' },
-    { slug: 'floor-bed', name: 'Toddler & Floor' },
     { slug: 'traditional', name: 'Traditional' },
     { slug: 'trundle-bed', name: 'Trundle' },
   ],
@@ -99,7 +98,6 @@ const subcategoryTagPatterns: Record<string, string[]> = {
   'platform': ['platform'],
   // 'house bed', not 'house': every Modern Farmhouse bed contains "house".
   'house-bed': ['castle', 'house bed'],
-  'floor-bed': ['toddler', 'floor'],
   'traditional': ['traditional'],
   'trundle-bed': ['trundle'],
   // Accessories

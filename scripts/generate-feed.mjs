@@ -415,7 +415,7 @@ function categorize(p) {
 const SUBCATEGORIES = {
   "bunk-beds": ["twin-over-twin", "twin-over-full", "full-over-full", "queen-bunk", "l-shaped", "multi-bunk", "low-bunk", "with-slide", "with-stairs", "with-trundle"],
   "loft-beds": ["low-loft", "mid-loft", "high-loft", "loft-with-desk", "loft-with-slide", "corner-loft"],
-  "single-beds": ["platform", "house-bed", "floor-bed", "traditional", "trundle-bed"],
+  "single-beds": ["platform", "house-bed", "traditional", "trundle-bed"],
   "accessories": ["storage", "desks", "bookcases-shelves", "nightstands"],
   "dining": ["dining-tables", "dining-chairs", "dining-benches", "bar-counter-chairs", "dining-sets", "round-dining-tables", "kitchen-tables", "counter-stools", "bar-stools", "mid-century-modern", "dining-chair-sets", "upholstered-dining-chairs", "large-dining-tables", "counter-height-tables"],
   "living": ["coffee-tables", "console-tables", "side-tables", "sideboards", "tv-stands", "shelves", "entryway", "round-coffee-tables", "console-tables-with-storage", "mid-century-modern", "small-console-tables"],
@@ -438,7 +438,6 @@ const SUB_TAG_PATTERNS = {
   "corner-loft": ["corner loft"],
   "platform": ["platform"],
   "house-bed": ["castle", "house bed"],
-  "floor-bed": ["toddler", "floor"],
   "traditional": ["traditional"],
   "trundle-bed": ["trundle"],
   "storage": ["dresser", "storage", "drawer"],
