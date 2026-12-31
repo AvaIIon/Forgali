@@ -1,4 +1,4 @@
-// Edge middleware, two jobs (DEV_CHANGES item 19, shape "c"):
+// Edge middleware, three jobs (DEV_CHANGES item 19, shape "c"):
 //
 // 1. Serve each page's REAL head in the initial HTML. Every route serves one
 //    generic shell (the SPA sets title/meta/JSON-LD only after JS runs), so
@@ -21,6 +21,10 @@
 //    Storefront list; category slugs are a closed set that lives in the same
 //    repo as the SPA's own routing, so neither can drift.
 //
+// 3. Keep price and stock current between deploys (src/lib/liveStock.ts): the
+//    two product feeds and each product page's head/body are built with the
+//    values of the last deploy, so the live ones are laid over them here.
+//
 // Fail-open by design, everywhere. Generated data missing or implausibly
 // small, markers absent from the shell, shell fetch failing, ANY exception:
 // the request passes through and serves exactly what it serves today. A
@@ -36,6 +40,7 @@ import { faqPageJsonLd, getBedSeo } from "./src/lib/categorySeo";
 import { categorySubcategories } from "./src/lib/subcategories";
 import { SITE_FAQS } from "./src/lib/siteFaqs";
 import { SALE_CODE_END, saleCode, saleCodeActive, saleCopy } from "./src/lib/saleCode";
+import { fetchLiveCatalog, fetchLiveProduct, refreshFeed } from "./src/lib/liveStock";
 import { OFFER_TERMS_JSONLD } from "./src/lib/merchantPolicy";
 import { findSizeSiblings, sizeLabel } from "./src/lib/sizeSiblings";
 import {
@@ -110,6 +115,10 @@ import {
 export const config = {
   matcher: [
     "/",
+    // Product feeds: Google Merchant Center and Pinterest read these on their
+    // own schedule, so stock has to be right between deploys too.
+    "/google-feed.xml",
+    "/google-merchant-feed.xml",
     "/product/:path*",
     "/category/:path*",
     // Static routes. They were left out of the original matcher and so kept
@@ -1407,6 +1416,34 @@ async function fetchShell(origin: string): Promise<string | null> {
   return text;
 }
 
+const FEED_PATHS = ["/google-feed.xml", "/google-merchant-feed.xml"];
+const LIVE_CATALOG_MS = 6000;
+// Short: a shopper is waiting on this one, and the built value is the fallback.
+const LIVE_PRODUCT_MS = 1500;
+
+// The feed file from this build with live prices and stock. Any failure throws
+// into the handler's catch → the built file is served as is.
+async function liveFeed(origin: string, path: string): Promise<Response | undefined> {
+  const [built, live] = await Promise.all([
+    fetch(`${origin}${path}?build=${encodeURIComponent(BUILD_ID || "x")}`, {
+      headers: { [SHELL_FETCH_HEADER]: "1" },
+      signal: timeoutSignal(LIVE_CATALOG_MS),
+    }),
+    fetchLiveCatalog(LIVE_CATALOG_MS),
+  ]);
+  if (!built.ok) return;
+  const xml = await built.text();
+  if (!xml.includes("<item>")) return;
+  return new Response(refreshFeed(xml, live), {
+    status: 200,
+    headers: {
+      "content-type": "application/xml; charset=utf-8",
+      "cache-control": "public, max-age=0, s-maxage=600",
+      "x-live-stock": "1", // canary: price and stock were read live
+    },
+  });
+}
+
 async function notFound(origin: string): Promise<Response> {
   // Serve the site's own 404 page, but with the status code Google needs.
   // public/404.html is a static asset, so this can't recurse through middleware.
@@ -1453,11 +1490,13 @@ export default async function middleware(request: Request) {
     if (request.headers.get(SHELL_FETCH_HEADER)) return;
 
     const { pathname: rawPathname, origin, searchParams } = new URL(request.url);
+    if (FEED_PATHS.includes(rawPathname)) return await liveFeed(origin, rawPathname);
     // "/fr/…" → locale fr + the English-shaped path every builder below expects.
     const { locale, path: pathname } = stripLocale(rawPathname);
 
     let head: Head | null = null;
     let body: string | null = null;
+    let liveStock = false;
 
     if (pathname === "/" && locale === "en") {
       head = homeHead();
@@ -1507,8 +1546,22 @@ export default async function middleware(request: Request) {
         // degraded, in which case do nothing rather than 404 real pages).
         return HANDLES_OK ? notFound(origin) : undefined;
       }
-      const m = META_OK && hasOwn(META, handle) ? META[handle] : undefined;
-      if (!m) return; // known product, no meta (or degraded meta) → today's shell
+      const built = META_OK && hasOwn(META, handle) ? META[handle] : undefined;
+      if (!built) return; // known product, no meta (or degraded meta) → today's shell
+      // A slow or failed read keeps the values from the last deploy.
+      const live = await fetchLiveProduct(handle, LIVE_PRODUCT_MS).catch(() => null);
+      liveStock = live !== null;
+      const m: ProductMeta = live
+        ? {
+            ...built,
+            p: live.price,
+            c: live.currency,
+            k: live.sku || undefined,
+            a: live.available,
+            l: live.listPrice,
+            f: live.pricesVary,
+          }
+        : built;
       head = productHead(handle, m);
       body = productBody(handle, m);
     } else if (pathname.startsWith("/category/")) {
@@ -1591,6 +1644,7 @@ export default async function middleware(request: Request) {
         "x-routehead": "1", // deploy canary: proves this response was rewritten
         ...(BUILD_ID ? { "x-shell-build": BUILD_ID } : {}), // canary: which build's shell this is
         ...(bodyInjected ? { "x-routebody": "1" } : {}), // canary: body SSR ran
+        ...(liveStock ? { "x-live-stock": "1" } : {}), // canary: price and stock were read live
       },
     });
   } catch {
