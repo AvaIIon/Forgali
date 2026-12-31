@@ -21,7 +21,7 @@ const Index = () => {
         description={t("home.seoDescription")}
         path="/"
       />
-      <Header largeLogo />
+      <Header />
       <main>
         <Hero />
         <GuaranteeStrip />
