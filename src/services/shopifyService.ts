@@ -1064,7 +1064,6 @@ export const getSubcategoryFromProduct = (product: ShopifyProduct): string => {
   // Single bed subcategories
   if (tags.some(t => t.includes('platform'))) return 'platform';
   if (tags.some(t => t.includes('castle') || t.includes('house'))) return 'house-bed';
-  if (tags.some(t => t.includes('toddler') || t.includes('floor'))) return 'floor-bed';
   if (tags.some(t => t.includes('traditional'))) return 'traditional';
   if (tags.some(t => t.includes('trundle'))) return 'trundle-bed';
   
